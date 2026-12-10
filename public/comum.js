@@ -1,0 +1,129 @@
+// Código compartilhado por todas as páginas da loja (window.C10).
+(function () {
+  var C = (window.C10 = {});
+  C.$ = function (id) { return document.getElementById(id); };
+  C.brl = function (v) { return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); };
+  C.brlc = function (centavos) { return C.brl(centavos / 100); };
+  C.esc = function (s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+
+  // localStorage pode falhar (janela privada, bloqueio de cookies): sempre dentro de try/catch.
+  C.ler = function (chave, padrao) {
+    try { var v = localStorage.getItem(chave); return v === null ? padrao : JSON.parse(v); } catch (e) { return padrao; }
+  };
+  C.guardar = function (chave, valor) {
+    try { localStorage.setItem(chave, JSON.stringify(valor)); } catch (e) { /* ignora */ }
+  };
+  C.apagar = function (chave) { try { localStorage.removeItem(chave); } catch (e) { /* ignora */ } };
+
+  // Chamada à API da loja. Lança Error com .status e mensagem em português vinda do servidor.
+  C.api = function (caminho, corpo, opcoes) {
+    opcoes = opcoes || {};
+    var init = { method: corpo ? "POST" : "GET", headers: Object.assign({ Accept: "application/json" }, opcoes.headers || {}) };
+    if (corpo) { init.headers["Content-Type"] = "application/json"; init.body = JSON.stringify(corpo); }
+    return fetch(caminho, init).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) { var e = new Error(j.erro || "Algo deu errado. Tente novamente."); e.status = r.status; throw e; }
+        return j;
+      });
+    }, function () { throw new Error("Sem conexão. Verifique a internet e tente de novo."); });
+  };
+
+  C.catalogo = fetch("/products.json").then(function (r) { return r.json(); }).then(function (j) {
+    C.dados = j; C.loja = j.loja; return j;
+  });
+
+  C.produto = function (id) {
+    return (C.dados && C.dados.products.filter(function (p) { return p.id === Number(id); })[0]) || null;
+  };
+  C.tamanhos = function (p) { return p.k === "Infantil" ? ["4", "6", "8", "10"] : ["P", "M", "G", "GG"]; };
+
+  C.zap = function (texto) {
+    return "https://wa.me/" + C.loja.whatsapp + (texto ? "?text=" + encodeURIComponent(texto) : "");
+  };
+  C.zapFormatado = function () {
+    var n = String(C.loja.whatsapp).replace(/\D/g, "");
+    return n.length === 13 ? "(" + n.slice(2, 4) + ") " + n.slice(4, 9) + "-" + n.slice(9) : n;
+  };
+
+  // Desenho vetorial da camisa (mesmo do site original).
+  C.jersey = function (x, u) {
+    var L = x.k === "Manga longa", K = x.k === "Conjunto", i, o = "",
+      d = L ? "M60 20 L20 52 L12 152 L36 156 L56 104 V182 H144 V104 L164 156 L188 152 L180 52 L140 20 C128 36 72 36 60 20Z"
+            : "M60 20 L20 52 L36 88 L56 76 L56 182 H144 V76 L164 88 L180 52 L140 20 C128 36 72 36 60 20Z",
+      kit = K ? '<path d="M64 128H100L98 170H60Z M100 128H136L140 170H102Z" fill="' + (x.c || "#f4f4f0") + '" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><rect x="66" y="174" width="20" height="22" rx="4" fill="' + x.b + '"/><rect x="114" y="174" width="20" height="22" rx="4" fill="' + x.b + '"/>' : "",
+      tf = K ? ' transform="translate(30,0) scale(.7)"' : "";
+    if (x.s === "stripes") for (i = 0; i < 4; i++) o += '<rect x="' + (20 + i * 40) + '" y="0" width="20" height="200"/>';
+    if (x.s === "hoops") for (i = 0; i < 4; i++) o += '<rect x="0" y="' + (52 + i * 34) + '" width="200" height="17"/>';
+    if (x.s === "sash") o = '<polygon points="30,20 80,20 170,190 120,190"/>';
+    if (x.s === "half") o = '<rect x="100" y="0" width="100" height="200"/>';
+    if (x.s === "chest") o = '<rect x="0" y="70" width="200" height="24"/>';
+    if (x.s === "pin") for (i = 0; i < 9; i++) o += '<rect x="' + (24 + i * 17) + '" y="0" width="4" height="200"/>';
+    return '<svg viewBox="0 0 200 200" role="img" aria-label="' + C.esc(x.n + " " + x.k) + '"><defs><clipPath id="c' + u + x.id + '"><path d="' + d + '"/></clipPath></defs>' +
+      kit + '<g' + tf + '><path d="' + d + '" fill="' + x.a + '"/><g clip-path="url(#c' + u + x.id + ')" fill="' + x.b + '" opacity=".95">' + o + '</g>' +
+      '<path d="M82 22 C90 40 110 40 118 22" fill="none" stroke="' + x.b + '" stroke-width="6"/>' +
+      '<circle cx="124" cy="66" r="8" fill="' + x.b + '" stroke="' + x.a + '" stroke-width="2"/>' +
+      '<path d="' + d + '" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/></g></svg>';
+  };
+
+  // Rodapé comum: links das políticas e dados da empresa (se preenchidos em products.json).
+  C.rodape = function (el) {
+    C.catalogo.then(function () {
+      var L = C.loja, partes = [];
+      if (L.razaoSocial) partes.push(C.esc(L.razaoSocial) + (L.cnpj ? " — CNPJ " + C.esc(L.cnpj) : ""));
+      if (L.enderecoEmpresa) partes.push(C.esc(L.enderecoEmpresa));
+      var contato = "Atendimento pelo WhatsApp: " + C.esc(C.zapFormatado()) + (L.emailContato ? " · " + C.esc(L.emailContato) : "");
+      el.innerHTML =
+        '<nav aria-label="Políticas e ajuda"><a href="/rastreio.html">Rastrear pedido</a> · <a href="/trocas.html">Trocas e devoluções</a> · <a href="/privacidade.html">Privacidade</a> · <a href="/termos.html">Termos de uso</a></nav>' +
+        "<p>" + C.esc(L.nome) + ". " + contato + "</p>" + (partes.length ? "<p>" + partes.join(" · ") + "</p>" : "");
+    });
+  };
+
+  // Métricas (Google Analytics 4 / Meta Pixel): só carregam se os IDs estiverem preenchidos
+  // em products.json E o visitante aceitar o aviso de cookies (LGPD).
+  function carregarMetricas(a) {
+    if (a.ga4 && /^G-[A-Z0-9]{4,}$/.test(a.ga4)) {
+      var s = document.createElement("script");
+      s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + a.ga4;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date()); window.gtag("config", a.ga4);
+    }
+    if (a.metaPixel && /^\d{8,20}$/.test(a.metaPixel)) {
+      /* eslint-disable */
+      !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+      /* eslint-enable */
+      window.fbq("init", a.metaPixel); window.fbq("track", "PageView");
+    }
+  }
+  C.evento = function (nome, dados) {
+    try {
+      if (window.gtag) window.gtag("event", nome, dados || {});
+      if (window.fbq) {
+        var mapa = { add_to_cart: "AddToCart", begin_checkout: "InitiateCheckout" };
+        if (mapa[nome]) window.fbq("track", mapa[nome], dados && dados.value ? { value: dados.value, currency: "BRL" } : {});
+      }
+    } catch (e) { /* ignora */ }
+  };
+  C.catalogo.then(function (j) {
+    var a = (j.loja && j.loja.analytics) || {};
+    if (!a.ga4 && !a.metaPixel) return;
+    var escolha = C.ler("c10cookies", null);
+    if (escolha === "sim") return carregarMetricas(a);
+    if (escolha === "nao") return;
+    var b = document.createElement("div");
+    b.className = "cookies"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "Aviso de cookies");
+    b.innerHTML = '<p>Usamos cookies de métricas para entender como o site é usado e melhorar a loja. Veja a <a href="/privacidade.html">Política de Privacidade</a>.</p><div><button type="button" data-c="nao">Recusar</button><button type="button" data-c="sim" class="ok">Aceitar</button></div>';
+    b.addEventListener("click", function (e) {
+      var v = e.target && e.target.getAttribute && e.target.getAttribute("data-c");
+      if (!v) return;
+      C.guardar("c10cookies", v); b.remove();
+      if (v === "sim") carregarMetricas(a);
+    });
+    document.body.appendChild(b);
+  });
+})();

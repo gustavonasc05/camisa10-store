@@ -1,0 +1,849 @@
+{
+ "loja": {
+  "nome": "Camisa 10 Store",
+  "whatsapp": "5591981000901",
+  "freteGratis": 299,
+  "parcelas": 6,
+  "trocaDias": 7,
+  "envioDiasUteis": 2,
+  "razaoSocial": "",
+  "cnpj": "",
+  "enderecoEmpresa": "",
+  "emailContato": "",
+  "analytics": {
+   "ga4": "",
+   "metaPixel": ""
+  }
+ },
+ "kinds": [
+  "Todos",
+  "Mandante",
+  "Visitante",
+  "Retrô",
+  "Manga longa",
+  "Conjunto",
+  "Goleiro",
+  "Treino",
+  "Infantil"
+ ],
+ "desc": {
+  "Mandante": "Camisa principal do uniforme, nas cores de casa.",
+  "Visitante": "Segunda camisa do uniforme, em cores alternativas.",
+  "Retrô": "Inspirada nos clássicos de antanho, para quem gosta de história.",
+  "Manga longa": "Mesmo visual da camisa de jogo, com mangas compridas.",
+  "Conjunto": "Camisa, calção e meiões para vestir o uniforme completo.",
+  "Goleiro": "Cores vivas para se destacar debaixo das traves.",
+  "Treino": "Confortável para treinar, jogar com os amigos ou usar no dia a dia.",
+  "Infantil": "Para os pequenos torcedores. Tamanhos 4, 6, 8 e 10."
+ },
+ "products": [
+  {
+   "id": 1,
+   "n": "Furacão do Norte",
+   "k": "Mandante",
+   "p": 249.9,
+   "a": "#c8102e",
+   "b": "#111111",
+   "s": "stripes",
+   "t": "Novo",
+   "cor": [
+    "vermelho",
+    "preto"
+   ]
+  },
+  {
+   "id": 2,
+   "n": "Furacão do Norte",
+   "k": "Visitante",
+   "p": 249.9,
+   "a": "#f4f4f0",
+   "b": "#c8102e",
+   "s": "solid",
+   "cor": [
+    "branco",
+    "vermelho"
+   ]
+  },
+  {
+   "id": 3,
+   "n": "Leões da Serra",
+   "k": "Mandante",
+   "p": 239.9,
+   "a": "#0b3d91",
+   "b": "#ffffff",
+   "s": "hoops",
+   "cor": [
+    "azul",
+    "branco"
+   ]
+  },
+  {
+   "id": 4,
+   "n": "Estrela Verde",
+   "k": "Mandante",
+   "p": 259.9,
+   "a": "#0a7d3e",
+   "b": "#ffd400",
+   "s": "sash",
+   "t": "Novo",
+   "cor": [
+    "verde",
+    "amarelo"
+   ]
+  },
+  {
+   "id": 5,
+   "n": "Tubarões do Cais",
+   "k": "Visitante",
+   "p": 229.9,
+   "a": "#101820",
+   "b": "#19b5c9",
+   "s": "half",
+   "cor": [
+    "preto",
+    "turquesa"
+   ]
+  },
+  {
+   "id": 6,
+   "n": "Aurora FC",
+   "k": "Retrô",
+   "p": 289.9,
+   "a": "#f2a900",
+   "b": "#1b1b1b",
+   "s": "hoops",
+   "d": 15,
+   "cor": [
+    "amarelo",
+    "preto"
+   ]
+  },
+  {
+   "id": 7,
+   "n": "Trovão Azul",
+   "k": "Retrô",
+   "p": 279.9,
+   "a": "#58a6e8",
+   "b": "#ffffff",
+   "s": "stripes",
+   "d": 15,
+   "cor": [
+    "azul claro",
+    "branco"
+   ]
+  },
+  {
+   "id": 8,
+   "n": "Maré Alta",
+   "k": "Mandante",
+   "p": 244.9,
+   "a": "#6a1b9a",
+   "b": "#f4f4f0",
+   "s": "half",
+   "cor": [
+    "roxo",
+    "branco"
+   ]
+  },
+  {
+   "id": 9,
+   "n": "Corsários do Rio",
+   "k": "Mandante",
+   "p": 239.9,
+   "a": "#111111",
+   "b": "#e4002b",
+   "s": "hoops",
+   "d": 10,
+   "cor": [
+    "preto",
+    "vermelho"
+   ]
+  },
+  {
+   "id": 10,
+   "n": "Raio Dourado",
+   "k": "Mandante",
+   "p": 249.9,
+   "a": "#ffd400",
+   "b": "#0a4d2e",
+   "s": "chest",
+   "t": "Novo",
+   "cor": [
+    "amarelo",
+    "preto"
+   ]
+  },
+  {
+   "id": 11,
+   "n": "Guardiões do Cerrado",
+   "k": "Mandante",
+   "p": 234.9,
+   "a": "#1b5e20",
+   "b": "#ffffff",
+   "s": "pin",
+   "cor": [
+    "verde",
+    "branco"
+   ]
+  },
+  {
+   "id": 12,
+   "n": "Leões da Serra",
+   "k": "Visitante",
+   "p": 239.9,
+   "a": "#ffffff",
+   "b": "#0b3d91",
+   "s": "hoops",
+   "d": 10,
+   "cor": [
+    "branco",
+    "azul"
+   ]
+  },
+  {
+   "id": 13,
+   "n": "Estrela Verde",
+   "k": "Visitante",
+   "p": 259.9,
+   "a": "#f4f4f0",
+   "b": "#0a7d3e",
+   "s": "sash",
+   "t": "Novo",
+   "cor": [
+    "branco",
+    "verde"
+   ]
+  },
+  {
+   "id": 14,
+   "n": "Corsários do Rio",
+   "k": "Visitante",
+   "p": 239.9,
+   "a": "#e4002b",
+   "b": "#111111",
+   "s": "chest",
+   "cor": [
+    "vermelho",
+    "preto"
+   ]
+  },
+  {
+   "id": 15,
+   "n": "Maré Alta",
+   "k": "Visitante",
+   "p": 244.9,
+   "a": "#f4f4f0",
+   "b": "#6a1b9a",
+   "s": "pin",
+   "cor": [
+    "branco",
+    "roxo"
+   ]
+  },
+  {
+   "id": 16,
+   "n": "Raio Dourado",
+   "k": "Retrô",
+   "p": 289.9,
+   "a": "#ffd400",
+   "b": "#0a4d2e",
+   "s": "stripes",
+   "d": 15,
+   "cor": [
+    "amarelo",
+    "preto"
+   ]
+  },
+  {
+   "id": 17,
+   "n": "Corsários do Rio",
+   "k": "Retrô",
+   "p": 279.9,
+   "a": "#111111",
+   "b": "#e4002b",
+   "s": "hoops",
+   "cor": [
+    "preto",
+    "vermelho"
+   ]
+  },
+  {
+   "id": 18,
+   "n": "Guardiões do Cerrado",
+   "k": "Retrô",
+   "p": 284.9,
+   "a": "#ffffff",
+   "b": "#1b5e20",
+   "s": "sash",
+   "cor": [
+    "branco",
+    "verde"
+   ]
+  },
+  {
+   "id": 19,
+   "n": "Furacão do Norte",
+   "k": "Manga longa",
+   "p": 269.9,
+   "a": "#c8102e",
+   "b": "#111111",
+   "s": "stripes",
+   "cor": [
+    "vermelho",
+    "preto"
+   ]
+  },
+  {
+   "id": 20,
+   "n": "Leões da Serra",
+   "k": "Manga longa",
+   "p": 259.9,
+   "a": "#0b3d91",
+   "b": "#ffffff",
+   "s": "chest",
+   "cor": [
+    "azul",
+    "branco"
+   ]
+  },
+  {
+   "id": 21,
+   "n": "Aurora FC",
+   "k": "Manga longa",
+   "p": 269.9,
+   "a": "#f2a900",
+   "b": "#1b1b1b",
+   "s": "hoops",
+   "cor": [
+    "amarelo",
+    "preto"
+   ]
+  },
+  {
+   "id": 22,
+   "n": "Trovão Azul",
+   "k": "Manga longa",
+   "p": 259.9,
+   "a": "#f4f4f0",
+   "b": "#58a6e8",
+   "s": "pin",
+   "cor": [
+    "branco",
+    "azul claro"
+   ]
+  },
+  {
+   "id": 23,
+   "n": "Furacão do Norte",
+   "k": "Conjunto",
+   "p": 329.9,
+   "a": "#c8102e",
+   "b": "#111111",
+   "s": "stripes",
+   "c": "#111111",
+   "d": 10,
+   "cor": [
+    "vermelho",
+    "preto"
+   ]
+  },
+  {
+   "id": 24,
+   "n": "Leões da Serra",
+   "k": "Conjunto",
+   "p": 319.9,
+   "a": "#0b3d91",
+   "b": "#ffffff",
+   "s": "hoops",
+   "c": "#ffffff",
+   "cor": [
+    "azul",
+    "branco"
+   ]
+  },
+  {
+   "id": 25,
+   "n": "Estrela Verde",
+   "k": "Conjunto",
+   "p": 339.9,
+   "a": "#0a7d3e",
+   "b": "#ffd400",
+   "s": "sash",
+   "c": "#f4f4f0",
+   "t": "Novo",
+   "cor": [
+    "verde",
+    "amarelo"
+   ]
+  },
+  {
+   "id": 26,
+   "n": "Tubarões do Cais",
+   "k": "Conjunto",
+   "p": 309.9,
+   "a": "#101820",
+   "b": "#19b5c9",
+   "s": "half",
+   "c": "#101820",
+   "cor": [
+    "preto",
+    "turquesa"
+   ]
+  },
+  {
+   "id": 27,
+   "n": "Maré Alta",
+   "k": "Conjunto",
+   "p": 319.9,
+   "a": "#6a1b9a",
+   "b": "#f4f4f0",
+   "s": "chest",
+   "c": "#f4f4f0",
+   "cor": [
+    "roxo",
+    "branco"
+   ]
+  },
+  {
+   "id": 28,
+   "n": "Muralha",
+   "k": "Goleiro",
+   "p": 219.9,
+   "a": "#ff6a00",
+   "b": "#111111",
+   "s": "chest",
+   "cor": [
+    "laranja",
+    "preto"
+   ]
+  },
+  {
+   "id": 29,
+   "n": "Muralha",
+   "k": "Goleiro",
+   "p": 219.9,
+   "a": "#1fb5ad",
+   "b": "#0b2e5e",
+   "s": "half",
+   "cor": [
+    "turquesa",
+    "azul claro"
+   ]
+  },
+  {
+   "id": 30,
+   "n": "Muralha",
+   "k": "Goleiro",
+   "p": 219.9,
+   "a": "#7be000",
+   "b": "#111111",
+   "s": "pin",
+   "cor": [
+    "verde",
+    "preto"
+   ]
+  },
+  {
+   "id": 31,
+   "n": "Sol Nascente",
+   "k": "Mandante",
+   "p": 239.9,
+   "a": "#ff8c00",
+   "b": "#ffffff",
+   "s": "stripes",
+   "d": 10,
+   "cor": [
+    "laranja",
+    "branco"
+   ]
+  },
+  {
+   "id": 32,
+   "n": "Jaguar Negro",
+   "k": "Mandante",
+   "p": 249.9,
+   "a": "#111111",
+   "b": "#ffd400",
+   "s": "pin",
+   "t": "Novo",
+   "cor": [
+    "preto",
+    "amarelo"
+   ]
+  },
+  {
+   "id": 33,
+   "n": "Vento Sul",
+   "k": "Mandante",
+   "p": 234.9,
+   "a": "#00a3e0",
+   "b": "#ffffff",
+   "s": "hoops",
+   "cor": [
+    "azul claro",
+    "branco"
+   ]
+  },
+  {
+   "id": 34,
+   "n": "Cometa",
+   "k": "Mandante",
+   "p": 239.9,
+   "a": "#b71c1c",
+   "b": "#ffffff",
+   "s": "chest",
+   "cor": [
+    "vermelho",
+    "branco"
+   ]
+  },
+  {
+   "id": 35,
+   "n": "Sol Nascente",
+   "k": "Visitante",
+   "p": 239.9,
+   "a": "#ffffff",
+   "b": "#ff8c00",
+   "s": "hoops",
+   "cor": [
+    "branco",
+    "laranja"
+   ]
+  },
+  {
+   "id": 36,
+   "n": "Jaguar Negro",
+   "k": "Visitante",
+   "p": 249.9,
+   "a": "#ffd400",
+   "b": "#111111",
+   "s": "half",
+   "cor": [
+    "amarelo",
+    "preto"
+   ]
+  },
+  {
+   "id": 37,
+   "n": "Vento Sul",
+   "k": "Visitante",
+   "p": 234.9,
+   "a": "#ffffff",
+   "b": "#00a3e0",
+   "s": "sash",
+   "cor": [
+    "branco",
+    "azul claro"
+   ]
+  },
+  {
+   "id": 38,
+   "n": "Vento Sul",
+   "k": "Retrô",
+   "p": 279.9,
+   "a": "#00a3e0",
+   "b": "#ffffff",
+   "s": "stripes",
+   "cor": [
+    "azul claro",
+    "branco"
+   ]
+  },
+  {
+   "id": 39,
+   "n": "Cometa",
+   "k": "Retrô",
+   "p": 284.9,
+   "a": "#b71c1c",
+   "b": "#ffffff",
+   "s": "hoops",
+   "d": 15,
+   "cor": [
+    "vermelho",
+    "branco"
+   ]
+  },
+  {
+   "id": 40,
+   "n": "Sol Nascente",
+   "k": "Retrô",
+   "p": 279.9,
+   "a": "#ff8c00",
+   "b": "#111111",
+   "s": "chest",
+   "cor": [
+    "laranja",
+    "preto"
+   ]
+  },
+  {
+   "id": 41,
+   "n": "Jaguar Negro",
+   "k": "Manga longa",
+   "p": 269.9,
+   "a": "#111111",
+   "b": "#ffd400",
+   "s": "chest",
+   "cor": [
+    "preto",
+    "amarelo"
+   ]
+  },
+  {
+   "id": 42,
+   "n": "Sol Nascente",
+   "k": "Manga longa",
+   "p": 259.9,
+   "a": "#ffffff",
+   "b": "#ff8c00",
+   "s": "stripes",
+   "cor": [
+    "branco",
+    "laranja"
+   ]
+  },
+  {
+   "id": 43,
+   "n": "Estrela Verde",
+   "k": "Manga longa",
+   "p": 269.9,
+   "a": "#0a7d3e",
+   "b": "#ffffff",
+   "s": "hoops",
+   "cor": [
+    "verde",
+    "branco"
+   ]
+  },
+  {
+   "id": 44,
+   "n": "Jaguar Negro",
+   "k": "Conjunto",
+   "p": 339.9,
+   "a": "#111111",
+   "b": "#ffd400",
+   "s": "pin",
+   "c": "#111111",
+   "t": "Novo",
+   "cor": [
+    "preto",
+    "amarelo"
+   ]
+  },
+  {
+   "id": 45,
+   "n": "Vento Sul",
+   "k": "Conjunto",
+   "p": 319.9,
+   "a": "#00a3e0",
+   "b": "#ffffff",
+   "s": "hoops",
+   "c": "#ffffff",
+   "cor": [
+    "azul claro",
+    "branco"
+   ]
+  },
+  {
+   "id": 46,
+   "n": "Cometa",
+   "k": "Conjunto",
+   "p": 319.9,
+   "a": "#b71c1c",
+   "b": "#ffffff",
+   "s": "chest",
+   "c": "#ffffff",
+   "cor": [
+    "vermelho",
+    "branco"
+   ]
+  },
+  {
+   "id": 47,
+   "n": "Muralha",
+   "k": "Goleiro",
+   "p": 219.9,
+   "a": "#ffd400",
+   "b": "#111111",
+   "s": "hoops",
+   "cor": [
+    "amarelo",
+    "preto"
+   ]
+  },
+  {
+   "id": 48,
+   "n": "Muralha",
+   "k": "Goleiro",
+   "p": 219.9,
+   "a": "#e91e63",
+   "b": "#111111",
+   "s": "chest",
+   "cor": [
+    "rosa",
+    "preto"
+   ]
+  },
+  {
+   "id": 49,
+   "n": "Furacão do Norte",
+   "k": "Treino",
+   "p": 149.9,
+   "a": "#2b2b2b",
+   "b": "#c8102e",
+   "s": "chest",
+   "d": 20,
+   "cor": [
+    "preto",
+    "vermelho"
+   ]
+  },
+  {
+   "id": 50,
+   "n": "Leões da Serra",
+   "k": "Treino",
+   "p": 149.9,
+   "a": "#0b3d91",
+   "b": "#58a6e8",
+   "s": "pin",
+   "d": 20,
+   "cor": [
+    "azul",
+    "azul claro"
+   ]
+  },
+  {
+   "id": 51,
+   "n": "Estrela Verde",
+   "k": "Treino",
+   "p": 149.9,
+   "a": "#0a7d3e",
+   "b": "#ffd400",
+   "s": "half",
+   "cor": [
+    "verde",
+    "amarelo"
+   ]
+  },
+  {
+   "id": 52,
+   "n": "Jaguar Negro",
+   "k": "Treino",
+   "p": 149.9,
+   "a": "#111111",
+   "b": "#ffd400",
+   "s": "stripes",
+   "t": "Novo",
+   "cor": [
+    "preto",
+    "amarelo"
+   ]
+  },
+  {
+   "id": 53,
+   "n": "Vento Sul",
+   "k": "Treino",
+   "p": 149.9,
+   "a": "#ffffff",
+   "b": "#00a3e0",
+   "s": "chest",
+   "cor": [
+    "branco",
+    "azul claro"
+   ]
+  },
+  {
+   "id": 54,
+   "n": "Cometa",
+   "k": "Treino",
+   "p": 149.9,
+   "a": "#b71c1c",
+   "b": "#111111",
+   "s": "half",
+   "cor": [
+    "vermelho",
+    "preto"
+   ]
+  },
+  {
+   "id": 55,
+   "n": "Furacão do Norte",
+   "k": "Infantil",
+   "p": 179.9,
+   "a": "#c8102e",
+   "b": "#111111",
+   "s": "stripes",
+   "d": 10,
+   "cor": [
+    "vermelho",
+    "preto"
+   ]
+  },
+  {
+   "id": 56,
+   "n": "Leões da Serra",
+   "k": "Infantil",
+   "p": 179.9,
+   "a": "#0b3d91",
+   "b": "#ffffff",
+   "s": "hoops",
+   "cor": [
+    "azul",
+    "branco"
+   ]
+  },
+  {
+   "id": 57,
+   "n": "Estrela Verde",
+   "k": "Infantil",
+   "p": 179.9,
+   "a": "#0a7d3e",
+   "b": "#ffd400",
+   "s": "sash",
+   "t": "Novo",
+   "cor": [
+    "verde",
+    "amarelo"
+   ]
+  },
+  {
+   "id": 58,
+   "n": "Tubarões do Cais",
+   "k": "Infantil",
+   "p": 179.9,
+   "a": "#101820",
+   "b": "#19b5c9",
+   "s": "half",
+   "cor": [
+    "preto",
+    "turquesa"
+   ]
+  },
+  {
+   "id": 59,
+   "n": "Sol Nascente",
+   "k": "Infantil",
+   "p": 179.9,
+   "a": "#ff8c00",
+   "b": "#ffffff",
+   "s": "stripes",
+   "cor": [
+    "laranja",
+    "branco"
+   ]
+  },
+  {
+   "id": 60,
+   "n": "Vento Sul",
+   "k": "Infantil",
+   "p": 179.9,
+   "a": "#00a3e0",
+   "b": "#ffffff",
+   "s": "hoops",
+   "cor": [
+    "azul claro",
+    "branco"
+   ]
+  }
+ ]
+}

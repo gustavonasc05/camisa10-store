@@ -1,0 +1,19 @@
+{
+  "name": "camisa10-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Loja de camisas de time (Netlify + Mercado Pago + Melhor Envio + Claude API)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "netlify dev",
+    "test": "node tests/run.mjs",
+    "preview": "node tests/e2e-server.mjs 8888",
+    "descricoes": "node scripts/gerar-descricoes.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}

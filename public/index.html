@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Camisa 10 Store — Camisas de time</title>
+<meta name="description" content="Camisas de time mandante, visitante, retrô, manga longa, conjuntos, goleiro, treino e infantil. Pague com Pix, cartão em até 6x ou boleto e receba em casa.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Camisa 10 Store">
+<meta property="og:title" content="Camisa 10 Store — Camisas de time">
+<meta property="og:description" content="Vista a camisa do seu time. Pix, cartão em até 6x ou boleto, com envio para todo o Brasil.">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#0a4d2e">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Camisa 10 Store","description":"Loja online de camisas de time.","telephone":"+5591981000901","areaServed":"BR","priceRange":"R$ 149 – R$ 340","paymentAccepted":"Pix, cartão de crédito, boleto","currenciesAccepted":"BRL"}</script>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./estilo.css">
+<link rel="stylesheet" href="./loja.css">
+</head>
+<body>
+<div class="topbar" id="tb"></div>
+<header>
+  <span class="logo disp">CAMISA 10 STORE</span>
+  <button class="cartbtn" id="open" aria-label="Abrir carrinho">Carrinho (<span id="cnt">0</span>)</button>
+</header>
+
+<section class="hero">
+  <span class="num" aria-hidden="true">10</span>
+  <div>
+    <h1>Vista a camisa do seu time.</h1>
+    <p>Mandante, visitante e retrô. Escolha o tamanho, monte o carrinho e pague pelo site ou feche o pedido pelo WhatsApp.</p>
+    <a class="cta" href="#catalogo">Ver camisas</a>
+  </div>
+</section>
+
+<main id="catalogo">
+  <h2 class="disp" style="font-size:44px">Catálogo</h2>
+  <div class="bar" id="filters" role="group" aria-label="Filtrar por modelo"></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Time, modelo ou cor" aria-label="Buscar camisa" autocomplete="off" maxlength="200">
+    <button class="ia" id="ia" type="button" hidden title="Descreva o que procura, por exemplo: camisa azul para presente até R$ 250">Busca inteligente</button>
+    <select id="sort" aria-label="Ordenar"><option value="">Ordem padrão</option><option value="a">Menor preço</option><option value="d">Maior preço</option><option value="n">Nome (A-Z)</option></select>
+    <span id="found" aria-live="polite"></span>
+  </div>
+  <div id="iaresumo" hidden aria-live="polite"></div>
+  <div class="grid" id="grid"></div>
+  <div class="perks">
+    <div><h3>Envio para todo o Brasil</h3><p>Pedido enviado em até 2 dias úteis após a confirmação do pagamento.</p></div>
+    <div><h3>Troca de tamanho</h3><p>Não serviu? Troque em até 7 dias após o recebimento.</p></div>
+    <div><h3>Pague como preferir</h3><p>Pix, cartão em até 6x ou boleto, pelo site ou combinado no WhatsApp.</p></div>
+  </div>
+  <section class="how"><h2 class="disp">Como comprar</h2><ol><li><b>Escolha</b> o modelo e o tamanho. Toque na camisa para ver detalhes, medidas e avaliações.</li><li><b>Adicione</b> ao carrinho, informe o CEP para ver o frete e, se tiver, o cupom.</li><li><b>Pague</b> com Pix, cartão ou boleto em ambiente seguro do Mercado Pago, ou toque em “Finalizar pelo WhatsApp”.</li><li><b>Acompanhe</b> o pedido em “Rastrear pedido”, no rodapé.</li></ol></section>
+  <section class="faq"><h2 class="disp">Dúvidas frequentes</h2>
+  <details><summary>Como funciona o pedido?</summary><p>Você monta o carrinho aqui, calcula o frete pelo CEP e paga pelo site. Também é possível enviar o pedido pelo WhatsApp, e confirmamos disponibilidade, frete e pagamento por lá.</p></details>
+  <details><summary>Como escolho o tamanho?</summary><p>Toque na camisa para ver a tabela de medidas. Se estiver entre dois tamanhos, pergunte ao assistente do site ou chame a gente no WhatsApp.</p></details>
+  <details><summary>Qual é o prazo de entrega?</summary><p>O prazo aparece no carrinho depois que você informa o CEP. O pedido é enviado em até 2 dias úteis após a confirmação do pagamento.</p></details>
+  <details><summary>Posso trocar?</summary><p>Sim, troca de tamanho em até 7 dias após o recebimento. Veja as regras em <a href="/trocas.html">Trocas e devoluções</a>.</p></details>
+  <details><summary>Quais são as formas de pagamento?</summary><p>Pix, cartão de crédito em até 6x ou boleto, processados pelo Mercado Pago. Seus dados de cartão não passam pela nossa loja.</p></details>
+  <details><summary>Como acompanho meu pedido?</summary><p>Use “Rastrear pedido” no rodapé, com o número do pedido e o e-mail da compra.</p></details></section>
+</main>
+<footer id="rodape">Camisa 10 Store. Atendimento pelo WhatsApp: (91) 98100-0901.</footer>
+
+<a id="fab" href="#" target="_blank" rel="noopener">Fale conosco</a>
+<button id="chatbtn" type="button" hidden aria-haspopup="dialog">Assistente</button>
+<section id="chat" role="dialog" aria-label="Assistente virtual da loja" hidden>
+  <header><b>ASSISTENTE DA LOJA</b><button type="button" id="chatx" aria-label="Fechar assistente">×</button></header>
+  <div id="chatlog" role="log" aria-live="polite"></div>
+  <form id="chatform" autocomplete="off">
+    <input id="chatin" type="text" maxlength="600" placeholder="Digite sua dúvida" aria-label="Mensagem para o assistente">
+    <button type="submit">Enviar</button>
+  </form>
+</section>
+
+<div id="modal" role="dialog" aria-modal="true" aria-label="Detalhes do produto" hidden></div>
+<div id="pedido-modal" role="dialog" aria-modal="true" aria-label="Finalizar pedido" hidden></div>
+<div id="shade"></div>
+<aside id="drawer" aria-label="Carrinho" aria-hidden="true">
+  <button class="close" id="close" aria-label="Fechar carrinho">×</button>
+  <h2>Seu carrinho</h2>
+  <div id="items"></div>
+  <div id="ship"></div>
+  <div class="caixa" id="calc" hidden>
+    <div id="cepbox">
+      <label for="cep">Calcular frete e prazo</label>
+      <div class="linha"><input id="cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="CEP (00000-000)" maxlength="9"><button class="mini" id="cepok" type="button">Calcular</button></div>
+      <div class="msg" id="cepmsg" aria-live="polite"></div>
+      <div class="fretes" id="fretes" role="radiogroup" aria-label="Opções de frete"></div>
+    </div>
+    <label for="cupom" style="margin-top:10px">Cupom de desconto</label>
+    <div class="linha"><input id="cupom" type="text" placeholder="Código do cupom" maxlength="30" autocapitalize="characters"><button class="mini" id="cupomok" type="button">Aplicar</button></div>
+    <div class="msg" id="cupommsg" aria-live="polite"></div>
+  </div>
+  <div class="pagar">
+    <div id="resumo"></div>
+    <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+    <button class="btn pri" id="pagar" type="button" hidden disabled>Pagar com Pix, cartão ou boleto</button>
+    <a class="btn sec" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true">Finalizar pelo WhatsApp</a>
+  </div>
+</aside>
+
+<script src="./comum.js" defer></script>
+<script src="./loja.js" defer></script>
+</body>
+</html>
