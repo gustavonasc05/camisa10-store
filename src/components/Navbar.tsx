@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useStore } from "../context/StoreContext";
 import { zapUrl } from "../lib/format";
+import { BrandLogo } from "./BrandLogo";
 
 const NAV_ITEMS = [
   { label: "Camisas", value: "Todas" },
@@ -83,10 +84,7 @@ export function Navbar() {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link className="logo" href="/">
-          <span className="logo-mark" aria-hidden="true">10</span>
-          <span>CAMISA 10</span>
-        </Link>
+        <BrandLogo size="sm" />
 
         <nav className="main-nav" aria-label="Categorias principais">
           {NAV_ITEMS.map((item) => (

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useStore } from "../context/StoreContext";
 import { zapFormatado, zapUrl } from "../lib/format";
+import { BrandLogo } from "./BrandLogo";
 
 export function Footer() {
   const { catalog, setCatFilter, setOnlyFavs } = useStore();
@@ -28,10 +29,7 @@ export function Footer() {
     <footer className="site-footer" id="rodape">
       <div className="footer-inner">
         <div className="footer-brand">
-          <Link className="logo" href="/">
-            <span className="logo-mark" aria-hidden="true">10</span>
-            <span>CAMISA 10</span>
-          </Link>
+          <BrandLogo size="lg" />
           <p>
             Camisas de futebol selecionadas — clubes brasileiros, gigantes europeus, seleções e retrô com entrega em todo o Brasil.
           </p>
