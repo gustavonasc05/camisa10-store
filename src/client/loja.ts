@@ -5,8 +5,9 @@
 
   var P: any[] = [], KINDS: string[] = [], CATS: string[] = [], DESC: Record<string, string> = {}, LOJA: Record<string, any> = {};
   var status = { pagamento: false, frete: false, assistente: false };
-  var CART_KEY = "c10cart", MAX_QTD = 10;
-  var sel = {}, cart = [], filter = "Todos", catFilter = "Todas", ia = null;
+  var CART_KEY = "c10cart", FAVS_KEY = "c10favs", CONTA_KEY = "c10conta", MAX_QTD = 10;
+  var sel = {}, cart = [], favs: number[] = [], conta: Record<string, string> | null = null;
+  var filter = "Todos", catFilter = "Todas", onlyFavs = false, ia = null;
   var heroList = [], heroIdx = 0, heroTimer = null;
   var cot = null, cep = "", cupom = "", freteId = null, seq = 0, cotTimer = null, cotErro = null;
   var ultimoFoco = null;
@@ -27,6 +28,85 @@
     }).map(function (c) { return { id: Number(c.id), z: String(c.z), q: c.q }; });
   }
   function salvarCarrinho() { C.guardar(CART_KEY, cart); }
+
+  /* ---------- Conta & Favoritos ---------- */
+  function carregarContaEFavs() {
+    var f = C.ler(FAVS_KEY, []);
+    favs = (Array.isArray(f) ? f : []).map(Number).filter(function (id) { return Boolean(rec(id)); });
+    var c = C.ler(CONTA_KEY, null);
+    conta = c && typeof c === "object" && c.nome ? c : null;
+    if (conta && conta.cep && !cep) {
+      var dg = String(conta.cep).replace(/\D/g, "");
+      if (dg.length === 8) { cep = dg; if ($("cep")) $("cep").value = dg.slice(0, 5) + "-" + dg.slice(5); }
+    }
+    atualizarNavbarConta();
+    atualizarBadgeFavs();
+  }
+  function atualizarNavbarConta() {
+    var primeiro = conta && conta.nome ? String(conta.nome).trim().split(/\s+/)[0] : "";
+    if ($("account-greet")) $("account-greet").textContent = primeiro ? "Olá, " + primeiro : "Entre ou cadastre-se";
+    if ($("am-login-txt")) $("am-login-txt").textContent = primeiro ? "Conta: " + primeiro : "Entre ou cadastre-se";
+    if ($("am-logout")) $("am-logout").hidden = !conta;
+  }
+  function atualizarBadgeFavs() {
+    var n = favs.length;
+    if ($("fav-cnt")) { $("fav-cnt").textContent = String(n); $("fav-cnt").hidden = !n; }
+    if ($("am-fav-cnt")) { $("am-fav-cnt").textContent = String(n); $("am-fav-cnt").hidden = !n; }
+    if ($("fav-btn")) $("fav-btn").setAttribute("aria-pressed", String(onlyFavs));
+  }
+  function toggleFav(id: number) {
+    var i = favs.indexOf(id);
+    if (i > -1) favs.splice(i, 1); else favs.push(id);
+    C.guardar(FAVS_KEY, favs);
+    atualizarBadgeFavs();
+    renderGrid();
+  }
+  function setMenuConta(v: boolean) {
+    var w = $("account-wrap"), m = $("account-menu"), b = $("account-btn");
+    if (!w || !m || !b) return;
+    w.classList.toggle("open", v);
+    m.hidden = !v;
+    b.setAttribute("aria-expanded", String(v));
+  }
+  function abrirConta() {
+    setMenuConta(false);
+    var c = conta || { nome: "", email: "", telefone: "", cep: "" };
+    $("conta-modal").innerHTML = '<form class="fbox" id="cform" novalidate><button class="close" type="button" id="cclose" aria-label="Fechar">×</button><h2>' + (conta ? "Meu cadastro" : "Entre ou cadastre-se") + '</h2><p class="muted" style="margin:0 0 14px">Salve seus dados neste dispositivo para agilizar o checkout e o cálculo de frete.</p>' +
+      '<div class="fgrid">' +
+      '<label class="c6">Nome completo<input name="nome" type="text" autocomplete="name" required maxlength="80" value="' + esc(c.nome || "") + '"></label>' +
+      '<label class="c6">E-mail<input name="email" type="email" autocomplete="email" required maxlength="120" value="' + esc(c.email || "") + '"></label>' +
+      '<label class="c3">Telefone com DDD<input name="telefone" type="tel" autocomplete="tel-national" maxlength="16" placeholder="(91) 98888-7777" value="' + esc(c.telefone || "") + '"></label>' +
+      '<label class="c3">CEP padrão (opcional)<input name="cep" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000" value="' + esc(c.cep || "") + '"></label>' +
+      '</div><div class="msg erro" id="cmsg" role="alert"></div>' +
+      '<button class="btn pri" type="submit" style="margin-top:14px">' + (conta ? "Salvar alterações" : "Continuar") + "</button></form>";
+    $("conta-modal").hidden = false;
+    var f = $("cform"); f.nome.focus();
+    f.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var nome = f.nome.value.trim(), email = f.email.value.trim(), telefone = f.telefone.value.trim(), cepVal = f.cep.value.replace(/\D/g, "").slice(0, 8);
+      if (nome.length < 2) { $("cmsg").textContent = "Informe seu nome."; f.nome.focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $("cmsg").textContent = "Informe um e-mail válido."; f.email.focus(); return; }
+      conta = { nome: nome, email: email, telefone: telefone, cep: cepVal.length === 8 ? cepVal.slice(0, 5) + "-" + cepVal.slice(5) : "" };
+      C.guardar(CONTA_KEY, conta);
+      if (cepVal.length === 8) { cep = cepVal; if ($("cep")) $("cep").value = conta.cep; pedirCotacao(); }
+      atualizarNavbarConta();
+      fecharConta();
+    });
+  }
+  function fecharConta() { $("conta-modal").hidden = true; $("conta-modal").innerHTML = ""; }
+  function mostrarFavoritos(ativar: boolean) {
+    onlyFavs = ativar;
+    if (ativar) limparIA();
+    atualizarBadgeFavs();
+    var el = $("iaresumo");
+    if (onlyFavs) {
+      el.innerHTML = "<span>Meus favoritos (" + favs.length + ')</span><button class="mini" type="button" id="iaclear" style="padding:6px 12px">Ver todas</button>';
+      el.hidden = false;
+    } else if (!ia) {
+      el.hidden = true;
+    }
+    renderGrid();
+  }
 
   /* ---------- Vitrine ---------- */
   function badge(x) {
@@ -80,6 +160,8 @@
     var q = norm($("q").value || "").trim(), sv = $("sort").value, l;
     if (ia) {
       l = ia.ids.map(rec).filter(Boolean);
+    } else if (onlyFavs) {
+      l = favs.map(rec).filter(Boolean);
     } else {
       l = P.filter(function (x) {
         var okCat = catFilter === "Todas" || x.cat === catFilter || (catFilter === "Retrô" && x.k === "Retrô");
@@ -96,12 +178,14 @@
 
   function renderGrid() {
     var list = view();
-    $("found").textContent = list.length ? list.length + (list.length === 1 ? " camisa" : " camisas") : "Nenhuma camisa encontrada. Tente outra busca.";
+    $("found").textContent = list.length ? list.length + (list.length === 1 ? " camisa" : " camisas") : (onlyFavs ? "Você ainda não favoritou nenhuma camisa." : "Nenhuma camisa encontrada. Tente outra busca.");
     $("grid").innerHTML = list.map(function (x) {
       var s = sel[x.id] || dz(x);
+      var isFav = favs.indexOf(x.id) > -1;
       var meta = [x.k, x.temporada, x.fabricante].filter(Boolean).join(" · ");
       var wm = x.badge ? '<img class="club-wm" src="' + esc(x.badge) + '" alt="" loading="lazy" aria-hidden="true">' : "";
-      return '<article class="card"><button class="art" data-v="' + x.id + '" aria-label="Ver detalhes de ' + esc(x.n + " " + x.k) + '">' + badge(x) + C.jersey(x, "g") + wm + '</button><div class="info"><div><h3>' + esc(x.n) + '</h3><div class="kind">' + esc(meta) + "</div></div>" +
+      var heart = '<button class="fav-card" type="button" data-fav="' + x.id + '" aria-pressed="' + isFav + '" aria-label="' + (isFav ? "Remover dos favoritos" : "Adicionar aos favoritos") + '"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>';
+      return '<article class="card">' + heart + '<button class="art" data-v="' + x.id + '" aria-label="Ver detalhes de ' + esc(x.n + " " + x.k) + '">' + badge(x) + C.jersey(x, "g") + wm + '</button><div class="info"><div><h3>' + esc(x.n) + '</h3><div class="kind">' + esc(meta) + "</div></div>" +
         '<div class="sizes" role="group" aria-label="Tamanho">' + C.tamanhos(x).map(function (z) { return '<button class="sz" data-id="' + x.id + '" data-z="' + z + '" aria-pressed="' + (z === s) + '">' + z + "</button>"; }).join("") + "</div>" +
         '<div class="card-foot"><div class="price">' + pv(x) + '<span class="parc">' + parc(x) + '</span></div><button class="add" data-add="' + x.id + '">+ Carrinho</button></div></div></article>';
     }).join("");
@@ -269,7 +353,13 @@
       '<button class="btn pri" type="submit" id="penviar" style="margin-top:12px">Ir para o pagamento</button>' +
       '<p class="seguro">Ao continuar, você concorda com os <a href="/termos.html" target="_blank" rel="noopener">Termos de uso</a> e a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p></form>';
     $("pedido-modal").hidden = false;
-    var f = $("pform"); f.nome.focus();
+    var f = $("pform");
+    if (conta) {
+      if (conta.nome) f.nome.value = conta.nome;
+      if (conta.email) f.email.value = conta.email;
+      if (conta.telefone) f.telefone.value = conta.telefone;
+    }
+    f.nome.focus();
     // Preenche rua/bairro/cidade/UF pelo CEP (ViaCEP). Se falhar, a pessoa preenche à mão.
     fetch("https://viacep.com.br/ws/" + cep + "/json/").then(function (r) { return r.json(); }).then(function (d) {
       if (!d || d.erro) return;
@@ -368,18 +458,33 @@
 
   /* ---------- Eventos ---------- */
   document.addEventListener("click", function (e) {
-    var fcat = (e.target as HTMLElement | null)?.closest("[data-footer-cat]") as HTMLElement | null;
+    var alvo = e.target as HTMLElement | null;
+    if ($("account-wrap") && !alvo?.closest("#account-wrap")) setMenuConta(false);
+    var fcat = alvo?.closest("[data-footer-cat]") as HTMLElement | null;
     if (fcat) {
       e.preventDefault();
+      onlyFavs = false; atualizarBadgeFavs();
       catFilter = fcat.getAttribute("data-footer-cat") || "Todas";
       limparIA(); renderCategories(); renderGrid();
       $("catalogo").scrollIntoView({ behavior: "smooth" });
       return;
     }
-    var t = (e.target as HTMLElement | null)?.closest("button, [data-v]") as HTMLElement | null; if (!t) return;
+    var t = alvo?.closest("button, [data-v]") as HTMLElement | null; if (!t) return;
     var d = t.dataset;
-    if (d.nav) { catFilter = d.nav; limparIA(); renderCategories(); renderGrid(); $("catalogo").scrollIntoView({ behavior: "smooth" }); }
-    else if (d.cat) { catFilter = d.cat; limparIA(); renderCategories(); renderGrid(); }
+    if (t.id === "account-btn") { setMenuConta($("account-menu").hidden); return; }
+    if (t.id === "fav-btn") { mostrarFavoritos(!onlyFavs); $("catalogo").scrollIntoView({ behavior: "smooth" }); return; }
+    if (t.id === "cclose") { fecharConta(); return; }
+    if (d.fav) { toggleFav(+d.fav); return; }
+    if (d.acc) {
+      setMenuConta(false);
+      if (d.acc === "login" || d.acc === "profile") abrirConta();
+      else if (d.acc === "favs") { mostrarFavoritos(true); $("catalogo").scrollIntoView({ behavior: "smooth" }); }
+      else if (d.acc === "support") { if (status.assistente) abrirChat(); else window.open(C.zap("Olá! Preciso de atendimento."), "_blank", "noopener"); }
+      else if (d.acc === "logout") { conta = null; C.apagar(CONTA_KEY); atualizarNavbarConta(); }
+      return;
+    }
+    if (d.nav) { onlyFavs = false; atualizarBadgeFavs(); catFilter = d.nav; limparIA(); renderCategories(); renderGrid(); $("catalogo").scrollIntoView({ behavior: "smooth" }); }
+    else if (d.cat) { onlyFavs = false; atualizarBadgeFavs(); catFilter = d.cat; limparIA(); renderCategories(); renderGrid(); }
     else if (d.slide !== undefined) { renderHero(+d.slide); clearInterval(heroTimer); }
     else if (d.k) { filter = d.k; limparIA(); renderFilters(); renderGrid(); }
     else if (t.id === "focus-search") { $("catalogo").scrollIntoView({ behavior: "smooth" }); setTimeout(function () { $("q").focus(); }, 300); }
@@ -400,7 +505,7 @@
     else if (t.id === "pclose") fecharPedido();
     else if (t.id === "pagar") abrirPedido();
     else if (t.id === "ia") buscarIA();
-    else if (t.id === "iaclear") { limparIA(); $("q").value = ""; renderGrid(); }
+    else if (t.id === "iaclear") { onlyFavs = false; atualizarBadgeFavs(); limparIA(); $("q").value = ""; renderGrid(); }
     else if (t.id === "chatbtn") abrirChat();
     else if (t.id === "chatx") fecharChat();
     else if (t.id === "cepok") {
@@ -417,7 +522,9 @@
   $("shade").addEventListener("click", function () { setOpen(false); });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    if (!$("pedido-modal").hidden) fecharPedido();
+    if (!$("account-menu").hidden) setMenuConta(false);
+    else if (!$("conta-modal").hidden) fecharConta();
+    else if (!$("pedido-modal").hidden) fecharPedido();
     else if (!$("modal").hidden) closeModal();
     else if (!$("chat").hidden) fecharChat();
     else setOpen(false);
@@ -434,6 +541,7 @@
     art.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
   });
   $("modal").addEventListener("click", function (e) { if (e.target === this) closeModal(); });
+  $("conta-modal").addEventListener("click", function (e) { if (e.target === this) fecharConta(); });
   $("chatform").addEventListener("submit", function (e) { e.preventDefault(); enviarChat($("chatin").value); });
 
   /* ---------- Início ---------- */
@@ -442,6 +550,7 @@
     var j = r[0]; P = j.products; KINDS = j.kinds; CATS = j.categorias || []; DESC = j.desc; LOJA = j.loja;
     $("drawer").inert = true;
     carregarCarrinho();
+    carregarContaEFavs();
     $("fab").href = C.zap("Olá! Vim pelo site e quero saber mais sobre as camisas.");
     $("tb").textContent = (LOJA.freteGratis ? "Frete grátis acima de " + brl(LOJA.freteGratis) + ". " : "") + "Parcele em até " + LOJA.parcelas + "x. Pague pelo site ou peça pelo WhatsApp.";
     $("ia").hidden = !status.assistente; $("chatbtn").hidden = !status.assistente;

@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./estilo.css?v=3">
-<link rel="stylesheet" href="./loja.css?v=3">
+<link rel="stylesheet" href="./estilo.css?v=4">
+<link rel="stylesheet" href="./loja.css?v=4">
 </head>
 <body>
 <header class="site-header">
@@ -36,9 +36,50 @@
       <button class="icon-btn" id="focus-search" type="button" aria-label="Buscar camisas">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
-      <a class="icon-btn" href="/rastreio.html" aria-label="Rastrear pedido" title="Rastrear pedido">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      </a>
+
+      <div class="account-wrap" id="account-wrap">
+        <button class="account-btn" id="account-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9.5" r="3"/><path d="M6.8 18.6a6.5 6.5 0 0 1 10.4 0"/></svg>
+          <span class="account-copy">
+            <small id="account-greet">Entre ou cadastre-se</small>
+            <strong>Acompanhe seu pedido</strong>
+          </span>
+        </button>
+        <div class="account-menu" id="account-menu" role="menu" hidden>
+          <button class="am-item" type="button" role="menuitem" data-acc="login">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9.5" r="3"/><path d="M6.8 18.6a6.5 6.5 0 0 1 10.4 0"/></svg>
+            <span id="am-login-txt">Entre ou cadastre-se</span>
+          </button>
+          <a class="am-item" href="/rastreio.html" role="menuitem">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            <span>Acompanhe seu pedido</span>
+          </a>
+          <div class="am-sep" role="separator"></div>
+          <button class="am-item" type="button" role="menuitem" data-acc="support">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Atendimento</span>
+          </button>
+          <button class="am-item" type="button" role="menuitem" data-acc="profile">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            <span>Meu cadastro</span>
+          </button>
+          <button class="am-item" type="button" role="menuitem" data-acc="favs">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            <span>Meus favoritos</span>
+            <span class="am-count" id="am-fav-cnt" hidden>0</span>
+          </button>
+          <button class="am-item am-logout" id="am-logout" type="button" role="menuitem" data-acc="logout" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+            <span>Sair da conta</span>
+          </button>
+        </div>
+      </div>
+
+      <button class="icon-btn fav-nav-btn" id="fav-btn" type="button" aria-label="Meus favoritos" aria-pressed="false" title="Meus favoritos">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        <span class="fav-dot" id="fav-cnt" hidden>0</span>
+      </button>
+
       <button class="cartbtn" id="open" type="button" aria-label="Abrir carrinho">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6 5 3H2"/></svg>
         <span class="cart-badge" id="cnt">0</span>
@@ -145,6 +186,7 @@
 </section>
 
 <div id="modal" role="dialog" aria-modal="true" aria-label="Detalhes do produto" hidden></div>
+<div id="conta-modal" role="dialog" aria-modal="true" aria-label="Minha conta e cadastro" hidden></div>
 <div id="pedido-modal" role="dialog" aria-modal="true" aria-label="Finalizar pedido" hidden></div>
 <div id="shade"></div>
 <aside id="drawer" aria-label="Carrinho" aria-hidden="true">
@@ -171,7 +213,7 @@
   </div>
 </aside>
 
-<script src="./comum.js?v=3" defer></script>
-<script src="./loja.js?v=3" defer></script>
+<script src="./comum.js?v=4" defer></script>
+<script src="./loja.js?v=4" defer></script>
 </body>
 </html>

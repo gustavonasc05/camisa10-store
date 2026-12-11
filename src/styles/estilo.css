@@ -144,6 +144,102 @@ body > header:not(.site-header) {
 }
 .icon-btn:hover { border-color: var(--line-hover); background: var(--surface); transform: translateY(-1px); }
 
+/* ---------- Navbar: Conta (dropdown) + Favoritos ---------- */
+.account-wrap { position: relative; }
+.account-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 5px 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 180ms var(--ease), border-color 180ms var(--ease);
+}
+.account-btn:hover,
+.account-wrap.open .account-btn {
+  background: var(--surface);
+  border-color: var(--line-hover);
+}
+.account-btn svg { flex: none; color: var(--accent); }
+.account-copy { display: flex; flex-direction: column; line-height: 1.2; }
+.account-copy small { font-size: 11.5px; color: var(--muted); font-weight: 400; }
+.account-copy strong { font-size: 12.5px; color: var(--text); font-weight: 600; }
+
+.account-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 248px;
+  background: #14171e;
+  border: 1px solid var(--line-hover);
+  border-radius: 14px;
+  padding: 8px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.62);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 50;
+  animation: menuDrop 180ms var(--ease);
+}
+@keyframes menuDrop {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.am-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  text-decoration: none;
+  font: 500 13.5px var(--font-body);
+  cursor: pointer;
+  text-align: left;
+  transition: background 150ms var(--ease), color 150ms var(--ease);
+}
+.am-item svg { flex: none; color: var(--accent); opacity: 0.9; }
+.am-item:hover { background: var(--surface-2); color: var(--text); }
+.am-sep { height: 1px; background: var(--line); margin: 6px 8px; }
+.am-count {
+  margin-left: auto;
+  background: rgba(140, 230, 46, 0.14);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+.am-logout svg { color: var(--danger); }
+
+.fav-nav-btn { position: relative; }
+.fav-nav-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: rgba(140, 230, 46, 0.1); }
+.fav-nav-btn[aria-pressed="true"] svg { fill: var(--accent); }
+.fav-dot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 10.5px;
+  font-weight: 800;
+  display: inline-grid;
+  place-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
 .cartbtn {
   display: inline-flex;
   align-items: center;
@@ -401,6 +497,7 @@ main {
   gap: 24px;
 }
 .card {
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -410,6 +507,26 @@ main {
   animation: cardReveal 360ms var(--ease) both;
   transition: transform 280ms var(--ease), border-color 280ms var(--ease), box-shadow 280ms var(--ease);
 }
+.fav-card {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(11, 12, 15, 0.68);
+  backdrop-filter: blur(8px);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
+}
+.fav-card:hover { color: var(--text); border-color: var(--line-hover); transform: scale(1.08); }
+.fav-card[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.fav-card[aria-pressed="true"] svg { fill: var(--accent); }
 .card:hover {
   transform: translateY(-4px);
   border-color: var(--line-hover);
@@ -883,6 +1000,8 @@ tr.on td { background: rgba(140, 230, 46, 0.12); color: var(--accent); font-weig
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .account-copy { display: none; }
+  .account-btn { padding: 7px; border-radius: 999px; border-color: var(--line); }
 }
 @media (max-width: 780px) {
   .main-nav { display: none; }
