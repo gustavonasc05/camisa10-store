@@ -32,8 +32,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const initialCatalog = await getCatalogServer();
 
   return (
-    <html lang="pt-BR" className={`${archivo.variable} ${dmSans.variable}`}>
-      <body>
+    <html lang="pt-BR" className={`${archivo.variable} ${dmSans.variable}`} suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <StoreProvider initialCatalog={initialCatalog}>
           <Navbar />
           {children}
