@@ -1,5 +1,5 @@
 // /robots.txt e /sitemap.xml gerados com o endereço real do site.
-import { origem } from "../lib/http.js";
+import { origem } from "../lib/http.ts";
 
 const PAGINAS = ["/", "/rastreio.html", "/trocas.html", "/privacidade.html", "/termos.html"];
 

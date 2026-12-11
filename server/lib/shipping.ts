@@ -2,7 +2,7 @@
 //  1) Melhor Envio (cotação real, vários serviços) quando ME_TOKEN e ORIGEM_CEP estão configurados;
 //  2) FRETE_FIXO (valor único em reais) como alternativa/reserva, se você definir essa variável.
 // Sem nenhum dos dois, o site não vende com frete e orienta o cliente a falar no WhatsApp.
-import { EMBALAGEM } from "./config.js";
+import { EMBALAGEM } from "./config.ts";
 
 const baseMelhorEnvio = () =>
   process.env.ME_SANDBOX === "1" ? "https://sandbox.melhorenvio.com.br" : "https://melhorenvio.com.br";

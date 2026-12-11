@@ -1,9 +1,9 @@
 // POST /api/chat — assistente de atendimento (Claude API). A chave nunca vai ao navegador.
-import { erro, ipHash, json, lerJson, limitar } from "../lib/http.js";
-import { CLAUDE, LIMITES } from "../lib/config.js";
-import { produto } from "../lib/catalog.js";
-import { claudeConfigurado, perguntarClaude } from "../lib/claude.js";
-import { SYSTEM_CHAT } from "../lib/prompts.js";
+import { erro, ipHash, json, lerJson, limitar } from "../lib/http.ts";
+import { CLAUDE, LIMITES } from "../lib/config.ts";
+import { produto } from "../lib/catalog.ts";
+import { claudeConfigurado, perguntarClaude } from "../lib/claude.ts";
+import { SYSTEM_CHAT } from "../lib/prompts.ts";
 
 // Mantém só as últimas mensagens, com limite de tamanho, começando pelo cliente e alternando papéis.
 export function prepararMensagens(entrada) {

@@ -1,9 +1,9 @@
 // POST /api/busca — busca em linguagem natural ("camisa vermelha para presente até 250").
-import { erro, ipHash, json, limpar, lerJson, limitar } from "../lib/http.js";
-import { CLAUDE, LIMITES } from "../lib/config.js";
-import { produto } from "../lib/catalog.js";
-import { claudeConfigurado, perguntarClaude } from "../lib/claude.js";
-import { SYSTEM_BUSCA } from "../lib/prompts.js";
+import { erro, ipHash, json, limpar, lerJson, limitar } from "../lib/http.ts";
+import { CLAUDE, LIMITES } from "../lib/config.ts";
+import { produto } from "../lib/catalog.ts";
+import { claudeConfigurado, perguntarClaude } from "../lib/claude.ts";
+import { SYSTEM_BUSCA } from "../lib/prompts.ts";
 
 export function lerResultado(texto) {
   const ini = texto.indexOf("{");

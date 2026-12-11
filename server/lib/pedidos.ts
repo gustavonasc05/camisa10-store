@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { iguais } from "./http.js";
+import { iguais } from "./http.ts";
 
 export const novoId = () => `C10-${randomBytes(6).toString("hex").toUpperCase()}`;
 export const idValido = (id) => /^C10-[0-9A-F]{12}$/.test(String(id ?? ""));

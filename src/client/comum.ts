@@ -1,7 +1,7 @@
 // Código compartilhado por todas as páginas da loja (window.C10).
 (function () {
-  var C = (window.C10 = {});
-  C.$ = function (id) { return document.getElementById(id); };
+  var C: Record<string, any> = ((window as any).C10 = {});
+  C.$ = function (id: string): any { return document.getElementById(id); };
   C.brl = function (v) { return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); };
   C.brlc = function (centavos) { return C.brl(centavos / 100); };
   C.esc = function (s) {
@@ -22,11 +22,11 @@
   // Chamada à API da loja. Lança Error com .status e mensagem em português vinda do servidor.
   C.api = function (caminho, corpo, opcoes) {
     opcoes = opcoes || {};
-    var init = { method: corpo ? "POST" : "GET", headers: Object.assign({ Accept: "application/json" }, opcoes.headers || {}) };
-    if (corpo) { init.headers["Content-Type"] = "application/json"; init.body = JSON.stringify(corpo); }
+    var init: RequestInit = { method: corpo ? "POST" : "GET", headers: Object.assign({ Accept: "application/json" }, opcoes.headers || {}) };
+    if (corpo) { (init.headers as Record<string, string>)["Content-Type"] = "application/json"; init.body = JSON.stringify(corpo); }
     return fetch(caminho, init).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        if (!r.ok) { var e = new Error(j.erro || "Algo deu errado. Tente novamente."); e.status = r.status; throw e; }
+        if (!r.ok) { var e: any = new Error(j.erro || "Algo deu errado. Tente novamente."); e.status = r.status; throw e; }
         return j;
       });
     }, function () { throw new Error("Sem conexão. Verifique a internet e tente de novo."); });
@@ -92,23 +92,30 @@
       var s = document.createElement("script");
       s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + a.ga4;
       document.head.appendChild(s);
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function () { window.dataLayer.push(arguments); };
-      window.gtag("js", new Date()); window.gtag("config", a.ga4);
+      var w = window as any;
+      w.dataLayer = w.dataLayer || [];
+      w.gtag = function () { w.dataLayer.push(arguments); };
+      w.gtag("js", new Date()); w.gtag("config", a.ga4);
     }
     if (a.metaPixel && /^\d{8,20}$/.test(a.metaPixel)) {
-      /* eslint-disable */
-      !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
-      /* eslint-enable */
-      window.fbq("init", a.metaPixel); window.fbq("track", "PageView");
+      var w2 = window as any;
+      if (!w2.fbq) {
+        var n: any = (w2.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); });
+        if (!w2._fbq) w2._fbq = n;
+        n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
+        var t = document.createElement("script"); t.async = true; t.src = "https://connect.facebook.net/en_US/fbevents.js";
+        var s = document.getElementsByTagName("script")[0]; s.parentNode!.insertBefore(t, s);
+      }
+      w2.fbq("init", a.metaPixel); w2.fbq("track", "PageView");
     }
   }
-  C.evento = function (nome, dados) {
+  C.evento = function (nome: string, dados?: any) {
     try {
-      if (window.gtag) window.gtag("event", nome, dados || {});
-      if (window.fbq) {
-        var mapa = { add_to_cart: "AddToCart", begin_checkout: "InitiateCheckout" };
-        if (mapa[nome]) window.fbq("track", mapa[nome], dados && dados.value ? { value: dados.value, currency: "BRL" } : {});
+      var w = window as any;
+      if (w.gtag) w.gtag("event", nome, dados || {});
+      if (w.fbq) {
+        var mapa: Record<string, string> = { add_to_cart: "AddToCart", begin_checkout: "InitiateCheckout" };
+        if (mapa[nome]) w.fbq("track", mapa[nome], dados && dados.value ? { value: dados.value, currency: "BRL" } : {});
       }
     } catch (e) { /* ignora */ }
   };
@@ -122,7 +129,7 @@
     b.className = "cookies"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "Aviso de cookies");
     b.innerHTML = '<p>Usamos cookies de métricas para entender como o site é usado e melhorar a loja. Veja a <a href="/privacidade.html">Política de Privacidade</a>.</p><div><button type="button" data-c="nao">Recusar</button><button type="button" data-c="sim" class="ok">Aceitar</button></div>';
     b.addEventListener("click", function (e) {
-      var v = e.target && e.target.getAttribute && e.target.getAttribute("data-c");
+      var v = (e.target as HTMLElement | null)?.getAttribute?.("data-c");
       if (!v) return;
       C.guardar("c10cookies", v); b.remove();
       if (v === "sim") carregarMetricas(a);

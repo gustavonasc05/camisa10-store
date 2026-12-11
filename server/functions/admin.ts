@@ -1,11 +1,11 @@
 // /api/admin — painel simples do dono. Protegido pela variável ADMIN_TOKEN (senha).
 //   GET            → lista os pedidos
 //   POST {id, status?, rastreio?} → atualiza status/código de rastreio (avisa o cliente por e-mail)
-import { contagem, erro, iguais, ipHash, json, lerJson, limitar, limpar } from "../lib/http.js";
-import { LIMITES, STATUS_PEDIDO } from "../lib/config.js";
-import { getStoreSafe, lerJSON } from "../lib/store.js";
-import { idValido, registrar } from "../lib/pedidos.js";
-import { enviarEmail } from "../lib/mail.js";
+import { contagem, erro, iguais, ipHash, json, lerJson, limitar, limpar } from "../lib/http.ts";
+import { LIMITES, STATUS_PEDIDO } from "../lib/config.ts";
+import { getStoreSafe, lerJSON } from "../lib/store.ts";
+import { idValido, registrar } from "../lib/pedidos.ts";
+import { enviarEmail } from "../lib/mail.ts";
 
 export default async (req) => {
   const senha = process.env.ADMIN_TOKEN;

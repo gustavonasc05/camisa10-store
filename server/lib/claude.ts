@@ -1,5 +1,5 @@
 // Chamada simples à Claude API (Messages API). A chave fica só no servidor.
-import { CLAUDE } from "./config.js";
+import { CLAUDE } from "./config.ts";
 
 export const claudeConfigurado = () => Boolean(process.env.ANTHROPIC_API_KEY);
 

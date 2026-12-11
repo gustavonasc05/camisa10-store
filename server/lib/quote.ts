@@ -1,9 +1,9 @@
 // Cálculo oficial do pedido (tudo em centavos). O mesmo código serve a cotação do carrinho
 // e a criação do pedido, então o valor mostrado é o valor cobrado.
-import { LOJA, centavos, validarItens } from "./catalog.js";
-import { CUPONS } from "./config.js";
-import { cotarFrete, freteConfigurado } from "./shipping.js";
-import { cepValido, normalizarCep } from "./validar.js";
+import { LOJA, centavos, validarItens } from "./catalog.ts";
+import { CUPONS } from "./config.ts";
+import { cotarFrete, freteConfigurado } from "./shipping.ts";
+import { cepValido, normalizarCep } from "./validar.ts";
 
 function aplicarCupom(codigo, subtotal, agora, cupons) {
   const cod = String(codigo ?? "").trim().toUpperCase().slice(0, 30);
@@ -17,8 +17,8 @@ function aplicarCupom(codigo, subtotal, agora, cupons) {
 }
 
 export async function calcularCotacao(
-  { itens, cupom, cep, freteId },
-  { cotar = cotarFrete, agora = new Date(), cupons = CUPONS } = {}
+  { itens, cupom, cep, freteId }: { itens?: any; cupom?: string; cep?: string; freteId?: string },
+  { cotar = cotarFrete, agora = new Date(), cupons = CUPONS }: { cotar?: any; agora?: Date; cupons?: any } = {}
 ) {
   const v = validarItens(itens);
   if (v.erro) return { erro: v.erro };

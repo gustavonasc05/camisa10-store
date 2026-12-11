@@ -1,9 +1,9 @@
 // Página principal da loja: catálogo, carrinho, frete, checkout, busca inteligente e assistente.
 (function () {
   "use strict";
-  var C = window.C10, $ = C.$, brl = C.brl, esc = C.esc;
+  var C = (window as any).C10, $ = C.$, brl = C.brl, esc = C.esc;
 
-  var P = [], KINDS = [], CATS = [], DESC = {}, LOJA = {};
+  var P: any[] = [], KINDS: string[] = [], CATS: string[] = [], DESC: Record<string, string> = {}, LOJA: Record<string, any> = {};
   var status = { pagamento: false, frete: false, assistente: false };
   var CART_KEY = "c10cart", MAX_QTD = 10;
   var sel = {}, cart = [], filter = "Todos", catFilter = "Todas", ia = null;
@@ -364,14 +364,14 @@
 
   /* ---------- Eventos ---------- */
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("button, [data-v]"); if (!t) return;
+    var t = (e.target as HTMLElement | null)?.closest("button, [data-v]") as HTMLElement | null; if (!t) return;
     var d = t.dataset;
     if (d.nav) { catFilter = d.nav; limparIA(); renderCategories(); renderGrid(); $("catalogo").scrollIntoView({ behavior: "smooth" }); }
     else if (d.cat) { catFilter = d.cat; limparIA(); renderCategories(); renderGrid(); }
     else if (d.slide !== undefined) { renderHero(+d.slide); clearInterval(heroTimer); }
     else if (d.k) { filter = d.k; limparIA(); renderFilters(); renderGrid(); }
     else if (t.id === "focus-search") { $("catalogo").scrollIntoView({ behavior: "smooth" }); setTimeout(function () { $("q").focus(); }, 300); }
-    else if (d.z) { sel[d.id] = d.z; renderGrid(); var b = document.querySelector('.sz[data-id="' + d.id + '"][data-z="' + d.z + '"]'); if (b) b.focus(); }
+    else if (d.z) { sel[d.id] = d.z; renderGrid(); var b = document.querySelector('.sz[data-id="' + d.id + '"][data-z="' + d.z + '"]') as HTMLElement | null; if (b) b.focus(); }
     else if (d.add) {
       var id = +d.add, x = rec(id), z = sel[id] || dz(x), f = cart.filter(function (c) { return c.id === id && c.z === z; })[0];
       if (f) f.q = Math.min(MAX_QTD, f.q + 1); else cart.push({ id: id, z: z, q: 1 });

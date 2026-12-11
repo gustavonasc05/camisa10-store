@@ -1,11 +1,11 @@
 // /api/avaliacoes — só quem comprou (número do pedido + e-mail) e já recebeu pode avaliar.
 //   GET  ?produto=12                          → média e últimas avaliações
 //   POST {pedido, email, produto, nota, texto} → publica a avaliação
-import { erro, ipHash, json, lerJson, limitar, limpar } from "../lib/http.js";
-import { LIMITES } from "../lib/config.js";
-import { produto } from "../lib/catalog.js";
-import { getStoreSafe, lerJSON } from "../lib/store.js";
-import { emailConfere, idValido } from "../lib/pedidos.js";
+import { erro, ipHash, json, lerJson, limitar, limpar } from "../lib/http.ts";
+import { LIMITES } from "../lib/config.ts";
+import { produto } from "../lib/catalog.ts";
+import { getStoreSafe, lerJSON } from "../lib/store.ts";
+import { emailConfere, idValido } from "../lib/pedidos.ts";
 
 const resumir = (lista) => {
   const total = lista.length;

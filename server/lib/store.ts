@@ -8,7 +8,7 @@ const memoria = new Map();
 function lojaEmMemoria(nome) {
   const m = memoria.get(nome) || memoria.set(nome, new Map()).get(nome);
   return {
-    async get(chave, opts = {}) {
+    async get(chave: string, opts: { type?: string } = {}) {
       if (!m.has(chave)) return null;
       const v = m.get(chave);
       return opts.type === "json" ? JSON.parse(v) : v;
@@ -32,7 +32,7 @@ function lojaEmArquivo(nome) {
   const base = path.join(os.tmpdir(), "c10-store", nome.replace(/[^a-z0-9_-]/gi, "_"));
   const arq = (chave) => path.join(base, encodeURIComponent(chave) + ".json");
   return {
-    async get(chave, opts = {}) {
+    async get(chave: string, opts: { type?: string } = {}) {
       try {
         const v = await fs.readFile(arq(chave), "utf8");
         return opts.type === "json" ? JSON.parse(v) : v;

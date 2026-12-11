@@ -1,7 +1,7 @@
 // POST /api/cotacao — total do carrinho, cupom e opções de frete (valores oficiais do servidor).
-import { erro, ipHash, json, lerJson, limitar } from "../lib/http.js";
-import { LIMITES } from "../lib/config.js";
-import { calcularCotacao } from "../lib/quote.js";
+import { erro, ipHash, json, lerJson, limitar } from "../lib/http.ts";
+import { LIMITES } from "../lib/config.ts";
+import { calcularCotacao } from "../lib/quote.ts";
 
 export default async (req) => {
   if (req.method !== "POST") return erro("Método não permitido.", 405);

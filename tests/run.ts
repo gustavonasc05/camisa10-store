@@ -12,10 +12,10 @@ process.env.MAIL_FROM = "Loja <loja@loja.test>";
 
 import assert from "node:assert/strict";
 
-const chamadas = { mp: [], pagamentos: {}, emails: [], claude: [], me: [] };
-let respostaClaude = () => "Olá!";
+const chamadas: { mp: any[]; pagamentos: Record<string, any>; emails: any[]; claude: any[]; me: any[] } = { mp: [], pagamentos: {}, emails: [], claude: [], me: [] };
+let respostaClaude: (corpo?: any) => string = () => "Olá!";
 const realFetch = globalThis.fetch;
-globalThis.fetch = async (url, opts = {}) => {
+globalThis.fetch = async (url: any, opts: any = {}) => {
   url = String(url);
   const corpo = opts.body ? JSON.parse(opts.body) : null;
   const ok = (d, status = 200) => new Response(JSON.stringify(d), { status, headers: { "content-type": "application/json" } });
@@ -44,7 +44,7 @@ globalThis.fetch = async (url, opts = {}) => {
   throw new Error(`fetch inesperado: ${url}`);
 };
 
-const req = (caminho, { metodo = "GET", corpo, ip = "1.1.1.1", headers = {} } = {}) =>
+const req = (caminho: string, { metodo = "GET", corpo, ip = "1.1.1.1", headers = {} }: { metodo?: string; corpo?: any; ip?: string; headers?: Record<string, string> } = {}) =>
   new Request(`https://loja.test${caminho}`, {
     method: metodo,
     headers: { "x-nf-client-connection-ip": ip, "content-type": "application/json", ...headers },
@@ -52,16 +52,16 @@ const req = (caminho, { metodo = "GET", corpo, ip = "1.1.1.1", headers = {} } = 
   });
 const lerJ = async (r) => ({ ...(await r.json()), http: r.status });
 
-const { calcularCotacao } = await import("../server/lib/quote.js");
-const { default: cotacao } = await import("../server/functions/cotacao.mjs");
-const { default: pedido } = await import("../server/functions/pedido.mjs");
-const { default: webhook } = await import("../server/functions/mp-webhook.mjs");
-const { default: rastreio } = await import("../server/functions/rastreio.mjs");
-const { default: admin } = await import("../server/functions/admin.mjs");
-const { default: avaliacoes } = await import("../server/functions/avaliacoes.mjs");
-const { default: chat, prepararMensagens, limparResposta } = await import("../server/functions/chat.mjs");
-const { default: busca, lerResultado } = await import("../server/functions/busca.mjs");
-const { catalog } = await import("../server/lib/catalog.js");
+const { calcularCotacao } = await import("../server/lib/quote.ts");
+const { default: cotacao } = await import("../server/functions/cotacao.ts");
+const { default: pedido } = await import("../server/functions/pedido.ts");
+const { default: webhook } = await import("../server/functions/mp-webhook.ts");
+const { default: rastreio } = await import("../server/functions/rastreio.ts");
+const { default: admin } = await import("../server/functions/admin.ts");
+const { default: avaliacoes } = await import("../server/functions/avaliacoes.ts");
+const { default: chat, prepararMensagens, limparResposta } = await import("../server/functions/chat.ts");
+const { default: busca, lerResultado } = await import("../server/functions/busca.ts");
+const { catalog } = await import("../server/lib/catalog.ts");
 
 let n = 0;
 async function teste(nome, fn) {
@@ -171,7 +171,7 @@ await teste("recusa dados inválidos, frete inexistente e MP sem configuração"
   assert.equal(await tenta({}), 503);
   process.env.MP_ACCESS_TOKEN = t;
 });
-const pagamento = (extra) => ({ id: 555001, status: "approved", status_detail: "accredited", payment_method_id: "pix", payment_type_id: "bank_transfer", transaction_amount: 513.3, external_reference: pedidoId, ...extra });
+const pagamento = (extra: Record<string, any> = {}) => ({ id: 555001, status: "approved", status_detail: "accredited", payment_method_id: "pix", payment_type_id: "bank_transfer", transaction_amount: 513.3, external_reference: pedidoId, ...extra });
 const aviso = (id) => webhook(req("/api/mp-webhook", { metodo: "POST", corpo: { type: "payment", action: "payment.updated", data: { id: String(id) } } }));
 await teste("webhook aprova o pedido uma única vez e avisa dono e cliente", async () => {
   chamadas.pagamentos["555001"] = pagamento();
@@ -228,7 +228,7 @@ await teste("admin atualiza status e rastreio e avisa o cliente", async () => {
   assert.equal((await admin(req("/api/admin", { metodo: "POST", headers: auth, corpo: { id: pedidoId, status: "voando" } }))).status, 400);
 });
 await teste("avaliação só depois de entregue, só de item comprado, uma por pedido", async () => {
-  const post = (extra) => avaliacoes(req("/api/avaliacoes", { metodo: "POST", ip: "8.8.8.8", corpo: { pedido: pedidoId, email: "maria@exemplo.com", produto: 1, nota: 5, texto: "Chegou rápido e serviu bem", ...extra } }));
+  const post = (extra: Record<string, any> = {}) => avaliacoes(req("/api/avaliacoes", { metodo: "POST", ip: "8.8.8.8", corpo: { pedido: pedidoId, email: "maria@exemplo.com", produto: 1, nota: 5, texto: "Chegou rápido e serviu bem", ...extra } }));
   assert.equal((await post()).status, 403);
   await admin(req("/api/admin", { metodo: "POST", headers: auth, corpo: { id: pedidoId, status: "entregue" } }));
   assert.equal((await post({ email: "alguem@exemplo.com" })).status, 404);
@@ -297,9 +297,9 @@ await teste("sem chave da Claude API o assistente fica indisponível sem quebrar
 
 
 console.log("Status, SEO e extras");
-const { default: status } = await import("../server/functions/status.mjs");
-const { default: seo } = await import("../server/functions/seo.mjs");
-const { gerar, limparTexto, pedido: pedidoDescricao } = await import("../scripts/gerar-descricoes.mjs");
+const { default: status } = await import("../server/functions/status.ts");
+const { default: seo } = await import("../server/functions/seo.ts");
+const { gerar, limparTexto, pedido: pedidoDescricao } = await import("../scripts/gerar-descricoes.ts");
 await teste("/api/status informa o que está configurado, sem vazar chaves", async () => {
   const r = await (await status(req("/api/status"))).json();
   assert.deepEqual(r, { pagamento: true, frete: true, assistente: true });

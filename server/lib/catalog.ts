@@ -1,6 +1,6 @@
 // Catálogo único (public/products.json): preços e regras são sempre os do servidor.
 import catalog from "../../public/products.json" with { type: "json" };
-import { LIMITES } from "./config.js";
+import { LIMITES } from "./config.ts";
 
 export { catalog };
 export const LOJA = catalog.loja;

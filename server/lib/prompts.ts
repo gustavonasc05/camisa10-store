@@ -1,5 +1,5 @@
 // Instruções dadas à Claude API. O catálogo vem do mesmo products.json do site.
-import { catalog, LOJA } from "./catalog.js";
+import { catalog, LOJA } from "./catalog.ts";
 
 const reais = (n) => n.toFixed(2).replace(".", ",");
 

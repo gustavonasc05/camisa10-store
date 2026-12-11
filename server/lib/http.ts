@@ -1,5 +1,5 @@
 import { createHash, timingSafeEqual } from "node:crypto";
-import { getStoreSafe } from "./store.js";
+import { getStoreSafe } from "./store.ts";
 
 const CABECALHOS = {
   "content-type": "application/json; charset=utf-8",

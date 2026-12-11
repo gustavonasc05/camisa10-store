@@ -1,8 +1,8 @@
 // GET /api/rastreio?id=C10-...&email=... — situação do pedido para o cliente.
 // Exige número do pedido + e-mail da compra; devolve só dados sem endereço/telefone.
-import { erro, ipHash, json, limitar } from "../lib/http.js";
-import { getStoreSafe, lerJSON } from "../lib/store.js";
-import { emailConfere, idValido, visaoPublica } from "../lib/pedidos.js";
+import { erro, ipHash, json, limitar } from "../lib/http.ts";
+import { getStoreSafe, lerJSON } from "../lib/store.ts";
+import { emailConfere, idValido, visaoPublica } from "../lib/pedidos.ts";
 
 export default async (req) => {
   if (req.method !== "GET") return erro("Método não permitido.", 405);

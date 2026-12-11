@@ -1,14 +1,14 @@
 // POST /api/mp-webhook — aviso do Mercado Pago. Não confiamos no conteúdo recebido:
 // só usamos o número do pagamento e consultamos o próprio Mercado Pago com o seu token.
-import { json } from "../lib/http.js";
-import { getStoreSafe, lerJSON } from "../lib/store.js";
-import { aplicarPagamento, idValido } from "../lib/pedidos.js";
-import { enviarEmail, resumoPedido } from "../lib/mail.js";
+import { json } from "../lib/http.ts";
+import { getStoreSafe, lerJSON } from "../lib/store.ts";
+import { aplicarPagamento, idValido } from "../lib/pedidos.ts";
+import { enviarEmail, resumoPedido } from "../lib/mail.ts";
 
 export default async (req) => {
   const token = process.env.MP_ACCESS_TOKEN;
   const url = new URL(req.url);
-  let corpo = {};
+  let corpo: Record<string, any> = {};
   try {
     corpo = JSON.parse((await req.text()) || "{}");
   } catch {

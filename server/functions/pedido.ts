@@ -1,12 +1,12 @@
 // POST /api/pedido — recalcula tudo no servidor, grava o pedido e cria a preferência do
 // Checkout Pro (Mercado Pago). O navegador recebe só o link de pagamento.
-import { erro, ipHash, json, lerJson, limitar, origem } from "../lib/http.js";
-import { LIMITES } from "../lib/config.js";
-import { LOJA } from "../lib/catalog.js";
-import { calcularCotacao } from "../lib/quote.js";
-import { validarCliente } from "../lib/validar.js";
-import { getStoreSafe } from "../lib/store.js";
-import { novoId, registrar } from "../lib/pedidos.js";
+import { erro, ipHash, json, lerJson, limitar, origem } from "../lib/http.ts";
+import { LIMITES } from "../lib/config.ts";
+import { LOJA } from "../lib/catalog.ts";
+import { calcularCotacao } from "../lib/quote.ts";
+import { validarCliente } from "../lib/validar.ts";
+import { getStoreSafe } from "../lib/store.ts";
+import { novoId, registrar } from "../lib/pedidos.ts";
 
 export default async (req) => {
   if (req.method !== "POST") return erro("Método não permitido.", 405);
@@ -29,7 +29,7 @@ export default async (req) => {
 
   const id = novoId();
   const site = origem(req);
-  const pedido = {
+  const pedido: Record<string, any> = {
     id,
     criadoEm: new Date().toISOString(),
     status: "aguardando_pagamento",
@@ -63,7 +63,7 @@ export default async (req) => {
   }
 
   const https = site.startsWith("https://");
-  const preferencia = {
+  const preferencia: Record<string, any> = {
     items: itensMP,
     payer: {
       name: primeiro,

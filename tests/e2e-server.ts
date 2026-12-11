@@ -16,7 +16,7 @@ Object.assign(process.env, {
 
 export const registro = { preferencias: [], emails: [], claude: [], pagamentos: {} };
 const realFetch = globalThis.fetch;
-globalThis.fetch = async (url, opts = {}) => {
+globalThis.fetch = async (url: any, opts: any = {}) => {
   url = String(url);
   const corpo = opts.body ? JSON.parse(opts.body) : null;
   const ok = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json" } });
@@ -56,7 +56,7 @@ export const servidor = http.createServer(async (rq, rs) => {
     const chunks = [];
     for await (const c of rq) chunks.push(c);
     const body = ["GET", "HEAD"].includes(rq.method) ? undefined : Buffer.concat(chunks);
-    const resp = await h(new Request(url, { method: rq.method, headers: { ...rq.headers, "x-nf-client-connection-ip": "127.0.0.1" }, body }));
+    const resp = await h(new Request(url, { method: rq.method, headers: { ...(rq.headers as Record<string, string>), "x-nf-client-connection-ip": "127.0.0.1" }, body }));
     rs.writeHead(resp.status, Object.fromEntries(resp.headers));
     return rs.end(Buffer.from(await resp.arrayBuffer()));
   }

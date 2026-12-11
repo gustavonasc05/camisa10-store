@@ -3,15 +3,21 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Loja de camisas de time (Vercel + Mercado Pago + Melhor Envio + TheSportsDB + Claude API)",
+  "description": "Loja de camisas de time (TypeScript + Vercel + Mercado Pago + Melhor Envio + TheSportsDB + Claude API)",
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   },
   "scripts": {
     "dev": "vercel dev",
-    "test": "node tests/run.mjs",
-    "preview": "node tests/e2e-server.mjs 8888",
-    "descricoes": "node scripts/gerar-descricoes.mjs",
-    "sync:kits": "node scripts/sync-kits.mjs"
+    "build": "tsc -p tsconfig.client.json",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.client.json --noEmit",
+    "test": "node tests/run.ts",
+    "preview": "npm run build && node tests/e2e-server.ts 8888",
+    "descricoes": "node scripts/gerar-descricoes.ts",
+    "sync:kits": "node scripts/sync-kits.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "typescript": "^6.0.2"
   }
 }
