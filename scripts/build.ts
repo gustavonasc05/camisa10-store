@@ -12,10 +12,12 @@ fs.mkdirSync(dist, { recursive: true });
 
 execSync("npx tsc -p tsconfig.client.json", { cwd: raiz, stdio: "inherit" });
 
-for (const pasta of ["src/pages", "src/styles"]) {
+for (const pasta of ["src/pages", "src/styles", "public"]) {
   const dir = path.join(raiz, pasta);
+  if (!fs.existsSync(dir)) continue;
   for (const arq of fs.readdirSync(dir)) {
-    fs.copyFileSync(path.join(dir, arq), path.join(dist, arq));
+    const src = path.join(dir, arq);
+    if (fs.statSync(src).isFile()) fs.copyFileSync(src, path.join(dist, arq));
   }
 }
 

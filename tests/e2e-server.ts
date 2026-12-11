@@ -47,7 +47,18 @@ for (const f of fs.readdirSync(path.join(raiz, "server/functions"))) {
   for (const p of [].concat(mod.config?.path || [])) handlers.set(p, mod.default);
 }
 
-const tipos = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8" };
+const tipos: Record<string, string> = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".webp": "image/webp",
+  ".svg": "image/svg+xml",
+};
 
 export const servidor = http.createServer(async (rq, rs) => {
   const url = new URL(rq.url, `http://localhost:${porta}`);
@@ -63,8 +74,24 @@ export const servidor = http.createServer(async (rq, rs) => {
   const rota = url.pathname === "/" ? "index.html" : /^\/produto\/.+/.test(url.pathname) ? "produto.html" : url.pathname;
   let arquivo = path.join(raiz, "dist", rota);
   if (!arquivo.startsWith(path.join(raiz, "dist")) || !fs.existsSync(arquivo) || fs.statSync(arquivo).isDirectory()) { rs.writeHead(404); return rs.end("404"); }
-  rs.writeHead(200, { "content-type": tipos[path.extname(arquivo)] || "application/octet-stream", "cache-control": "no-store" });
-  rs.end(fs.readFileSync(arquivo));
+  const mime = tipos[path.extname(arquivo)] || "application/octet-stream";
+  const stat = fs.statSync(arquivo);
+  const range = rq.headers.range;
+  if (range && mime.startsWith("video/")) {
+    const m = range.match(/bytes=(\d+)-(\d*)/);
+    const start = m ? Number(m[1]) : 0;
+    const end = m && m[2] ? Math.min(Number(m[2]), stat.size - 1) : stat.size - 1;
+    rs.writeHead(206, {
+      "content-type": mime,
+      "content-range": `bytes ${start}-${end}/${stat.size}`,
+      "accept-ranges": "bytes",
+      "content-length": String(end - start + 1),
+      "cache-control": "no-store",
+    });
+    return fs.createReadStream(arquivo, { start, end }).pipe(rs);
+  }
+  rs.writeHead(200, { "content-type": mime, "content-length": String(stat.size), "accept-ranges": "bytes", "cache-control": "no-store" });
+  fs.createReadStream(arquivo).pipe(rs);
 });
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) servidor.listen(porta, () => console.log(`http://localhost:${porta}`));
