@@ -78,18 +78,19 @@ export function StoreProvider({
   const getProduct = (id: number) => productMap.get(Number(id)) || null;
 
   useEffect(() => {
-    // Sincroniza carrinho, favoritos e conta do localStorage
+    // Executa apenas uma vez na montagem (evita loop infinito ao atualizar o catálogo).
+    const initialMap = new Map(initialCatalog.products.map((p) => [p.id, p]));
     const savedCart = lerLS<any[]>(CART_KEY, []);
     const validCart = (Array.isArray(savedCart) ? savedCart : [])
       .filter((c) => {
-        const p = c && productMap.get(Number(c.id));
+        const p = c && initialMap.get(Number(c.id));
         return p && tamanhosDe(p).includes(String(c.z)) && Number.isInteger(c.q) && c.q >= 1 && c.q <= MAX_QTD;
       })
       .map((c) => ({ id: Number(c.id), z: String(c.z), q: c.q }));
     setCart(validCart);
 
     const savedFavs = lerLS<any[]>(FAVS_KEY, []);
-    setFavs((Array.isArray(savedFavs) ? savedFavs : []).map(Number).filter((id) => productMap.has(id)));
+    setFavs((Array.isArray(savedFavs) ? savedFavs : []).map(Number).filter((id) => initialMap.has(id)));
 
     const savedUser = lerLS<CustomerProfile | null>(CONTA_KEY, null);
     if (savedUser && savedUser.nome) setUserState(savedUser);
@@ -112,7 +113,8 @@ export function StoreProvider({
     if (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("carrinho") === "1") {
       setCartOpen(true);
     }
-  }, [productMap]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     document.body.classList.toggle("open", cartOpen);
