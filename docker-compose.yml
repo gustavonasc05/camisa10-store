@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: camisa10-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: camisa10
+      POSTGRES_PASSWORD: camisa10_dev_password
+      POSTGRES_DB: camisa10
+    ports:
+      - "5432:5432"
+    volumes:
+      - camisa10_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U camisa10 -d camisa10"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  camisa10_pgdata:

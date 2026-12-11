@@ -1,0 +1,287 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+}
+
+enum FulfillmentOrigin {
+  OWN_STOCK
+  SUPPLIER
+}
+
+enum StockMovementType {
+  IN
+  OUT
+  RESERVE
+  RELEASE
+  ADJUSTMENT
+}
+
+enum OrderStatus {
+  AGUARDANDO_PAGAMENTO
+  PAGO
+  EM_SEPARACAO
+  ENVIADO
+  ENTREGUE
+  CANCELADO
+}
+
+enum PaymentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  REFUNDED
+  CANCELLED
+}
+
+enum ShipmentStatus {
+  PENDING
+  LABEL_CREATED
+  SENT_TO_SUPPLIER
+  SHIPPED
+  DELIVERED
+}
+
+model User {
+  id           String    @id @default(cuid())
+  nome         String
+  email        String    @unique
+  telefone     String?
+  passwordHash String
+  role         UserRole  @default(CUSTOMER)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  addresses    Address[]
+  orders       Order[]
+  reviews      Review[]
+}
+
+model Address {
+  id          String  @id @default(cuid())
+  userId      String
+  user        User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cep         String
+  rua         String
+  numero      String
+  complemento String?
+  bairro      String
+  cidade      String
+  uf          String
+  isDefault   Boolean @default(false)
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  nome     String    @unique
+  slug     String    @unique
+  products Product[]
+}
+
+model Brand {
+  id       String    @id @default(cuid())
+  nome     String    @unique
+  products Product[]
+}
+
+model Supplier {
+  id          String            @id @default(cuid())
+  nome        String            @unique
+  cnpj        String?
+  modelo      String            @default("dropshipping") // atacado | dropshipping | hibrido
+  prazoDias   Int               @default(3)
+  ativo       Boolean           @default(true)
+  createdAt   DateTime          @default(now())
+  products    SupplierProduct[]
+  shipments   Shipment[]
+}
+
+model Product {
+  id          Int               @id
+  nome        String
+  clube       String
+  modelo      String            // Mandante, Visitante, Retrô, etc.
+  temporada   String            @default("24/25")
+  versao      String            @default("Torcedor") // Torcedor, Jogador, Retrô
+  descricao   String?
+  precoCents  Int
+  descontoPct Int               @default(0)
+  etiqueta    String?
+  cores       String[]
+  imagemUrl   String?
+  escudoUrl   String?
+  origem      FulfillmentOrigin @default(OWN_STOCK)
+  ativo       Boolean           @default(true)
+  categoryId  String?
+  category    Category?         @relation(fields: [categoryId], references: [id])
+  brandId     String?
+  brand       Brand?            @relation(fields: [brandId], references: [id])
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  variants    ProductVariant[]
+  reviews     Review[]
+}
+
+model ProductVariant {
+  id               String            @id @default(cuid())
+  sku              String            @unique
+  productId        Int
+  product          Product           @relation(fields: [productId], references: [id], onDelete: Cascade)
+  tamanho          String
+  custoCents       Int               @default(0)
+  origem           FulfillmentOrigin @default(OWN_STOCK)
+  inventory        Inventory?
+  supplierProducts SupplierProduct[]
+  movements        StockMovement[]
+  orderItems       OrderItem[]
+
+  @@unique([productId, tamanho])
+}
+
+model SupplierProduct {
+  id           String         @id @default(cuid())
+  supplierId   String
+  supplier     Supplier       @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  variantId    String
+  variant      ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  externalSku  String?
+  custoCents   Int            @default(0)
+  disponivel   Boolean        @default(true)
+  updatedAt    DateTime       @updatedAt
+
+  @@unique([supplierId, variantId])
+}
+
+model Inventory {
+  id         String         @id @default(cuid())
+  variantId  String         @unique
+  variant    ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  local      String         @default("estoque_principal")
+  quantidade Int            @default(0)
+  reservado  Int            @default(0)
+  updatedAt  DateTime       @updatedAt
+}
+
+model StockMovement {
+  id        String            @id @default(cuid())
+  variantId String
+  variant   ProductVariant    @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  tipo      StockMovementType
+  delta     Int
+  motivo    String
+  orderId   String?
+  createdAt DateTime          @default(now())
+}
+
+model Order {
+  id             String      @id
+  userId         String?
+  user           User?       @relation(fields: [userId], references: [id])
+  status         OrderStatus @default(AGUARDANDO_PAGAMENTO)
+  subtotalCents  Int
+  descontoCents  Int         @default(0)
+  freteCents     Int         @default(0)
+  totalCents     Int
+  cupomCodigo    String?
+  clienteNome    String
+  clienteEmail   String
+  clienteTel     String
+  enderecoJson   Json
+  rastreio       String?
+  preferenciaId  String?
+  historicoJson  Json        @default("[]")
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  items          OrderItem[]
+  payments       Payment[]
+  shipments      Shipment[]
+}
+
+model OrderItem {
+  id         String          @id @default(cuid())
+  orderId    String
+  order      Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId  Int
+  variantId  String?
+  variant    ProductVariant? @relation(fields: [variantId], references: [id])
+  nome       String
+  modelo     String
+  tamanho    String
+  quantidade Int
+  unitCents  Int
+  origem     FulfillmentOrigin @default(OWN_STOCK)
+}
+
+model Payment {
+  id            String        @id @default(cuid())
+  orderId       String
+  order         Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  gateway       String        @default("mercadopago")
+  externalId    String?       @unique
+  method        String?
+  status        PaymentStatus @default(PENDING)
+  amountCents   Int
+  rawPayload    Json?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model Shipment {
+  id           String            @id @default(cuid())
+  orderId      String
+  order        Order             @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  origem       FulfillmentOrigin
+  supplierId   String?
+  supplier     Supplier?         @relation(fields: [supplierId], references: [id])
+  transportadora String
+  prazoDias    Int?
+  precoCents   Int               @default(0)
+  rastreio     String?
+  status       ShipmentStatus    @default(PENDING)
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+}
+
+model Coupon {
+  id          String    @id @default(cuid())
+  codigo      String    @unique
+  tipo        String    // pct | frete
+  valor       Int       @default(0)
+  minimoCents Int       @default(0)
+  validoAte   DateTime?
+  ativo       Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  productId Int
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  orderId   String
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  autorNome String
+  nota      Int
+  texto     String?
+  createdAt DateTime @default(now())
+
+  @@unique([orderId, productId])
+}
+
+// Persistência KV genérica no PostgreSQL (pedidos em trânsito, rate limiting, compatibilidade com store.ts)
+model AppKV {
+  namespace String
+  key       String
+  value     String
+  updatedAt DateTime @updatedAt
+
+  @@id([namespace, key])
+  @@index([namespace])
+}

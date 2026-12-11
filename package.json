@@ -9,15 +9,25 @@
   },
   "scripts": {
     "dev": "vercel dev",
-    "build": "node scripts/build.ts",
+    "postinstall": "prisma generate",
+    "build": "prisma generate && node scripts/build.ts",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.client.json --noEmit",
     "test": "node tests/run.ts",
     "preview": "npm run build && node tests/e2e-server.ts 8888",
     "descricoes": "node scripts/gerar-descricoes.ts",
-    "sync:kits": "node scripts/sync-kits.ts"
+    "sync:kits": "node scripts/sync-kits.ts",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:push": "prisma db push",
+    "db:seed": "node prisma/seed.ts",
+    "db:studio": "prisma studio"
   },
   "devDependencies": {
     "@types/node": "^25.6.0",
+    "prisma": "^6.19.3",
     "typescript": "^6.0.2"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3"
   }
 }
