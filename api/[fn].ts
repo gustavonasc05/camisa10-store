@@ -1,24 +1,28 @@
 // Roteador de funções serverless da Vercel (Web Standard Request/Response).
 // Mapeia /api/<fn> para server/functions/<fn>.mjs.
 import admin from "../server/functions/admin.ts";
+import auth from "../server/functions/auth.ts";
 import avaliacoes from "../server/functions/avaliacoes.ts";
 import busca from "../server/functions/busca.ts";
 import chat from "../server/functions/chat.ts";
 import cotacao from "../server/functions/cotacao.ts";
 import mpWebhook from "../server/functions/mp-webhook.ts";
 import pedido from "../server/functions/pedido.ts";
+import produtos from "../server/functions/produtos.ts";
 import rastreio from "../server/functions/rastreio.ts";
 import seo from "../server/functions/seo.ts";
 import status from "../server/functions/status.ts";
 
 const ROTAS = {
   admin,
+  auth,
   avaliacoes,
   busca,
   chat,
   cotacao,
   "mp-webhook": mpWebhook,
   pedido,
+  produtos,
   rastreio,
   seo,
   status,

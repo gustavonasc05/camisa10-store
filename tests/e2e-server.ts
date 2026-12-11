@@ -10,7 +10,7 @@ const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const porta = Number(process.argv[2] || 8899);
 
 Object.assign(process.env, {
-  C10_MEMORY_STORE: "1", MP_ACCESS_TOKEN: "APP_USR-teste", ANTHROPIC_API_KEY: "sk-teste", ME_TOKEN: "me-teste",
+  C10_MEMORY_STORE: process.env.DATABASE_URL ? "0" : "1", MP_ACCESS_TOKEN: "APP_USR-teste", ANTHROPIC_API_KEY: "sk-teste", ME_TOKEN: "me-teste",
   ORIGEM_CEP: "68625000", ADMIN_TOKEN: "senha-super-segura-123", OWNER_EMAIL: "dono@loja.test",
 });
 

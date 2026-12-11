@@ -299,10 +299,12 @@ await teste("sem chave da Claude API o assistente fica indisponível sem quebrar
 console.log("Status, SEO e extras");
 const { default: status } = await import("../server/functions/status.ts");
 const { default: seo } = await import("../server/functions/seo.ts");
+const { default: authFn } = await import("../server/functions/auth.ts");
+const { default: produtosFn } = await import("../server/functions/produtos.ts");
 const { gerar, limparTexto, pedido: pedidoDescricao } = await import("../scripts/gerar-descricoes.ts");
 await teste("/api/status informa o que está configurado, sem vazar chaves", async () => {
   const r = await (await status(req("/api/status"))).json();
-  assert.deepEqual(r, { pagamento: true, frete: true, assistente: true });
+  assert.deepEqual(r, { pagamento: true, frete: true, assistente: true, banco: false });
   assert.ok(!JSON.stringify(r).includes("teste"));
   const t = process.env.MP_ACCESS_TOKEN; delete process.env.MP_ACCESS_TOKEN;
   assert.equal((await (await status(req("/api/status"))).json()).pagamento, false);
@@ -337,7 +339,7 @@ await teste("gerador de descrições: só preenche as vazias, limpa o texto e n�
   assert.equal((await gerar(cat, { perguntar: async () => "curto", todas: true })).feitos, 0);
 });
 
-console.log("Catálogo");
+console.log("Catálogo e Autenticação");
 await teste("products.json está consistente", async () => {
   const ids = catalog.products.map((p) => p.id);
   assert.equal(new Set(ids).size, ids.length);
@@ -346,6 +348,35 @@ await teste("products.json está consistente", async () => {
     assert.ok(p.p > 0 && catalog.kinds.includes(p.k) && catalog.desc[p.k], `produto ${p.id}`);
     assert.ok(Array.isArray(p.cor) && p.cor.length > 0, `cores do produto ${p.id}`);
   }
+});
+await teste("/api/produtos retorna catálogo consistente", async () => {
+  const r = await lerJ(await produtosFn(req("/api/produtos")));
+  assert.equal(r.http, 200);
+  assert.equal(r.products.length, 60);
+});
+await teste("/api/auth registra, faz login, valida sessão, atualiza perfil e recusa senha errada", async () => {
+  const regResp = await authFn(req("/api/auth", { metodo: "POST", ip: "15.0.0.1", corpo: { acao: "register", nome: "João Silva", email: "joao@teste.com", senha: "segredo123", telefone: "91988887777", cep: "66000000" } }));
+  const reg = await lerJ(regResp);
+  assert.equal(reg.http, 201);
+  assert.equal(reg.usuario.nome, "João Silva");
+  assert.ok(!("passwordHash" in reg.usuario));
+  assert.ok(reg.token);
+
+  // duplicado bloqueado
+  assert.equal((await authFn(req("/api/auth", { metodo: "POST", ip: "15.0.0.1", corpo: { acao: "register", nome: "Outro", email: "joao@teste.com", senha: "segredo123" } }))).status, 409);
+
+  // senha errada bloqueada
+  assert.equal((await authFn(req("/api/auth", { metodo: "POST", ip: "15.0.0.1", corpo: { acao: "login", email: "joao@teste.com", senha: "errada" } }))).status, 401);
+
+  // login ok + GET sessão + atualizar perfil
+  const log = await lerJ(await authFn(req("/api/auth", { metodo: "POST", ip: "15.0.0.1", corpo: { acao: "login", email: "joao@teste.com", senha: "segredo123" } })));
+  assert.equal(log.http, 200);
+  const me = await lerJ(await authFn(req("/api/auth", { headers: { authorization: `Bearer ${log.token}` } })));
+  assert.equal(me.usuario.email, "joao@teste.com");
+  const prof = await lerJ(await authFn(req("/api/auth", { metodo: "POST", ip: "15.0.0.1", headers: { authorization: `Bearer ${log.token}` }, corpo: { acao: "profile", nome: "João Pedro", cep: "01310100" } })));
+  assert.equal(prof.http, 200);
+  assert.equal(prof.usuario.nome, "João Pedro");
+  assert.equal(prof.usuario.cep, "01310100");
 });
 
 globalThis.fetch = realFetch;

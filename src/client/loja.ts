@@ -35,12 +35,23 @@
     favs = (Array.isArray(f) ? f : []).map(Number).filter(function (id) { return Boolean(rec(id)); });
     var c = C.ler(CONTA_KEY, null);
     conta = c && typeof c === "object" && c.nome ? c : null;
+    aplicarCepConta();
+    atualizarNavbarConta();
+    atualizarBadgeFavs();
+    C.api("/api/auth").then(function (r) {
+      if (r && r.usuario) {
+        conta = r.usuario;
+        C.guardar(CONTA_KEY, conta);
+        aplicarCepConta();
+        atualizarNavbarConta();
+      }
+    }).catch(function () { /* modo offline/local */ });
+  }
+  function aplicarCepConta() {
     if (conta && conta.cep && !cep) {
       var dg = String(conta.cep).replace(/\D/g, "");
       if (dg.length === 8) { cep = dg; if ($("cep")) $("cep").value = dg.slice(0, 5) + "-" + dg.slice(5); }
     }
-    atualizarNavbarConta();
-    atualizarBadgeFavs();
   }
   function atualizarNavbarConta() {
     var primeiro = conta && conta.nome ? String(conta.nome).trim().split(/\s+/)[0] : "";
@@ -68,29 +79,49 @@
     m.hidden = !v;
     b.setAttribute("aria-expanded", String(v));
   }
-  function abrirConta() {
+  function abrirConta(abaInicial?: string) {
     setMenuConta(false);
+    var modo = conta ? "profile" : (abaInicial || "login");
     var c = conta || { nome: "", email: "", telefone: "", cep: "" };
-    $("conta-modal").innerHTML = '<form class="fbox" id="cform" novalidate><button class="close" type="button" id="cclose" aria-label="Fechar">×</button><h2>' + (conta ? "Meu cadastro" : "Entre ou cadastre-se") + '</h2><p class="muted" style="margin:0 0 14px">Salve seus dados neste dispositivo para agilizar o checkout e o cálculo de frete.</p>' +
-      '<div class="fgrid">' +
-      '<label class="c6">Nome completo<input name="nome" type="text" autocomplete="name" required maxlength="80" value="' + esc(c.nome || "") + '"></label>' +
-      '<label class="c6">E-mail<input name="email" type="email" autocomplete="email" required maxlength="120" value="' + esc(c.email || "") + '"></label>' +
-      '<label class="c3">Telefone com DDD<input name="telefone" type="tel" autocomplete="tel-national" maxlength="16" placeholder="(91) 98888-7777" value="' + esc(c.telefone || "") + '"></label>' +
-      '<label class="c3">CEP padrão (opcional)<input name="cep" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000" value="' + esc(c.cep || "") + '"></label>' +
-      '</div><div class="msg erro" id="cmsg" role="alert"></div>' +
-      '<button class="btn pri" type="submit" style="margin-top:14px">' + (conta ? "Salvar alterações" : "Continuar") + "</button></form>";
+    var abas = conta ? "" : '<div class="auth-tabs" role="tablist"><button type="button" class="auth-tab" data-auth-tab="login" aria-selected="' + (modo === "login") + '">Entrar</button><button type="button" class="auth-tab" data-auth-tab="register" aria-selected="' + (modo === "register") + '">Criar conta</button></div>';
+    var campos = modo === "login"
+      ? '<label class="c6">E-mail<input name="email" type="email" autocomplete="email" required maxlength="120" value="' + esc(c.email || "") + '"></label>' +
+        '<label class="c6">Senha<input name="senha" type="password" autocomplete="current-password" required minlength="6" maxlength="100"></label>'
+      : '<label class="c6">Nome completo<input name="nome" type="text" autocomplete="name" required maxlength="80" value="' + esc(c.nome || "") + '"></label>' +
+        '<label class="c6">E-mail<input name="email" type="email" autocomplete="email" required maxlength="120"' + (conta ? " readonly" : "") + ' value="' + esc(c.email || "") + '"></label>' +
+        (conta ? "" : '<label class="c6">Senha (mínimo 6 caracteres)<input name="senha" type="password" autocomplete="new-password" required minlength="6" maxlength="100"></label>') +
+        '<label class="c3">Telefone com DDD<input name="telefone" type="tel" autocomplete="tel-national" maxlength="16" placeholder="(91) 98888-7777" value="' + esc(c.telefone || "") + '"></label>' +
+        '<label class="c3">CEP padrão (opcional)<input name="cep" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000" value="' + esc(c.cep || "") + '"></label>';
+    var titulo = conta ? "Meu cadastro" : (modo === "login" ? "Entrar na conta" : "Criar conta");
+    var btnTxt = conta ? "Salvar alterações" : (modo === "login" ? "Entrar" : "Criar conta");
+    $("conta-modal").innerHTML = '<form class="fbox" id="cform" novalidate><button class="close" type="button" id="cclose" aria-label="Fechar">×</button><h2>' + titulo + "</h2>" + abas +
+      '<div class="fgrid">' + campos + '</div><div class="msg erro" id="cmsg" role="alert"></div>' +
+      '<button class="btn pri" type="submit" id="cenviar" style="margin-top:14px">' + btnTxt + "</button></form>";
     $("conta-modal").hidden = false;
-    var f = $("cform"); f.nome.focus();
+    var f = $("cform"); (f.nome || f.email).focus();
     f.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      var nome = f.nome.value.trim(), email = f.email.value.trim(), telefone = f.telefone.value.trim(), cepVal = f.cep.value.replace(/\D/g, "").slice(0, 8);
-      if (nome.length < 2) { $("cmsg").textContent = "Informe seu nome."; f.nome.focus(); return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $("cmsg").textContent = "Informe um e-mail válido."; f.email.focus(); return; }
-      conta = { nome: nome, email: email, telefone: telefone, cep: cepVal.length === 8 ? cepVal.slice(0, 5) + "-" + cepVal.slice(5) : "" };
-      C.guardar(CONTA_KEY, conta);
-      if (cepVal.length === 8) { cep = cepVal; if ($("cep")) $("cep").value = conta.cep; pedirCotacao(); }
-      atualizarNavbarConta();
-      fecharConta();
+      var b = $("cenviar"); $("cmsg").textContent = "";
+      var payload: Record<string, string> = { acao: modo };
+      if (f.nome) payload.nome = f.nome.value.trim();
+      if (f.email) payload.email = f.email.value.trim();
+      if (f.senha) payload.senha = f.senha.value;
+      if (f.telefone) payload.telefone = f.telefone.value.trim();
+      if (f.cep) payload.cep = f.cep.value.replace(/\D/g, "").slice(0, 8);
+      b.disabled = true; b.textContent = "Aguarde…";
+      C.api("/api/auth", payload).then(function (r) {
+        conta = r.usuario;
+        C.guardar(CONTA_KEY, conta);
+        if (conta && conta.cep) {
+          var dg = String(conta.cep).replace(/\D/g, "");
+          if (dg.length === 8) { cep = dg; if ($("cep")) $("cep").value = dg.slice(0, 5) + "-" + dg.slice(5); pedirCotacao(); }
+        }
+        atualizarNavbarConta();
+        fecharConta();
+      }).catch(function (err) {
+        $("cmsg").textContent = err.message;
+        b.disabled = false; b.textContent = btnTxt;
+      });
     });
   }
   function fecharConta() { $("conta-modal").hidden = true; $("conta-modal").innerHTML = ""; }
@@ -475,12 +506,16 @@
     if (t.id === "fav-btn") { mostrarFavoritos(!onlyFavs); $("catalogo").scrollIntoView({ behavior: "smooth" }); return; }
     if (t.id === "cclose") { fecharConta(); return; }
     if (d.fav) { toggleFav(+d.fav); return; }
+    if (d.authTab) { abrirConta(d.authTab); return; }
     if (d.acc) {
       setMenuConta(false);
       if (d.acc === "login" || d.acc === "profile") abrirConta();
       else if (d.acc === "favs") { mostrarFavoritos(true); $("catalogo").scrollIntoView({ behavior: "smooth" }); }
       else if (d.acc === "support") { if (status.assistente) abrirChat(); else window.open(C.zap("Olá! Preciso de atendimento."), "_blank", "noopener"); }
-      else if (d.acc === "logout") { conta = null; C.apagar(CONTA_KEY); atualizarNavbarConta(); }
+      else if (d.acc === "logout") {
+        conta = null; C.apagar(CONTA_KEY); atualizarNavbarConta();
+        C.api("/api/auth", { acao: "logout" }).catch(function () {});
+      }
       return;
     }
     if (d.nav) { onlyFavs = false; atualizarBadgeFavs(); catFilter = d.nav; limparIA(); renderCategories(); renderGrid(); $("catalogo").scrollIntoView({ behavior: "smooth" }); }
