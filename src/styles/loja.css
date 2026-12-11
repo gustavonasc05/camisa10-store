@@ -382,3 +382,50 @@ input[type=password], input[type=number], select, textarea {
   .auth-card { padding: 26px 20px; }
   .social-row, .auth-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- Página dedicada de produto (/produto/<id>-<slug>) ---------- */
+.pdp-main { max-width: 1200px; margin: 0 auto; padding: 36px 28px 72px; }
+.pdp-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+.pdp-crumb a { color: var(--muted); text-decoration: none; }
+.pdp-crumb a:hover { color: var(--accent); }
+.pdp-crumb strong { color: var(--text); font-weight: 600; }
+
+.pdp-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 44px; align-items: start; }
+.pdp-stage {
+  position: relative;
+  aspect-ratio: 1 / 1.02;
+  background: radial-gradient(circle at 50% 45%, rgba(140, 230, 46, 0.08), transparent 68%), var(--tile);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 40px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.pdp-stage .kit-img, .pdp-stage svg {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  filter: drop-shadow(0 26px 40px rgba(0, 0, 0, 0.65));
+  transition: transform 360ms var(--ease);
+}
+.pdp-stage:hover .kit-img { transform: scale(1.06); }
+.pdp-badge { position: absolute; right: 20px; bottom: 20px; width: 38px; height: 38px; object-fit: contain; opacity: 0.7; }
+
+.pdp-info { display: flex; flex-direction: column; gap: 14px; }
+.pdp-info h1 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
+.pdp-info p { margin: 0; color: var(--muted); font-size: 15px; }
+.pdp-price { font-family: var(--font-display); font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pdp-stock { font-size: 13px; font-weight: 600; }
+.pdp-stock.ok { color: var(--accent); }
+.pdp-stock.off { color: var(--danger); }
+.pdp-actions { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; }
+.pdp-actions .btn.sec { margin-top: 0; width: auto; padding: 12px 16px; }
+.pdp-extra { margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--line); }
+.pdp-extra h2 { font-size: 22px; margin-bottom: 12px; }
+
+@media (max-width: 860px) {
+  .pdp-main { padding: 28px 20px 56px; }
+  .pdp-grid { grid-template-columns: 1fr; gap: 28px; }
+  .pdp-actions { grid-template-columns: 1fr; }
+}

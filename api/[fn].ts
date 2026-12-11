@@ -7,6 +7,7 @@ import busca from "../server/functions/busca.ts";
 import chat from "../server/functions/chat.ts";
 import cotacao from "../server/functions/cotacao.ts";
 import mpWebhook from "../server/functions/mp-webhook.ts";
+import oauth from "../server/functions/oauth.ts";
 import pedido from "../server/functions/pedido.ts";
 import produtos from "../server/functions/produtos.ts";
 import rastreio from "../server/functions/rastreio.ts";
@@ -21,6 +22,7 @@ const ROTAS = {
   chat,
   cotacao,
   "mp-webhook": mpWebhook,
+  oauth,
   pedido,
   produtos,
   rastreio,

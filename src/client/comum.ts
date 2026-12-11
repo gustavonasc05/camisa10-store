@@ -32,9 +32,29 @@
     }, function () { throw new Error("Sem conexão. Verifique a internet e tente de novo."); });
   };
 
-  C.catalogo = fetch("/products.json").then(function (r) { return r.json(); }).then(function (j) {
-    C.dados = j; C.loja = j.loja; return j;
-  });
+  // Carrega o catálogo em tempo real do PostgreSQL (/api/produtos), com fallback para /products.json.
+  C.catalogo = fetch("/api/produtos", { headers: { Accept: "application/json" } })
+    .then(function (r) { if (!r.ok) throw new Error("fallback"); return r.json(); })
+    .catch(function () { return fetch("/products.json").then(function (r) { return r.json(); }); })
+    .then(function (j) {
+      C.dados = j; C.loja = j.loja; return j;
+    });
+
+  C.slug = function (x: any) {
+    var base = String((x && (x.n + " " + x.k)) || "")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return x.id + (base ? "-" + base : "");
+  };
+  C.urlProduto = function (x: any) { return "/produto/" + C.slug(x); };
+  C.variante = function (x: any, tam: string) {
+    if (!x || !Array.isArray(x.variantes)) return null;
+    return x.variantes.filter(function (v: any) { return v.tamanho === String(tam); })[0] || null;
+  };
+  C.tamDisponivel = function (x: any, tam: string) {
+    var v = C.variante(x, tam);
+    return v ? Boolean(v.disponivel) : true;
+  };
 
   C.produto = function (id) {
     return (C.dados && C.dados.products.filter(function (p) { return p.id === Number(id); })[0]) || null;

@@ -4,6 +4,7 @@ import { json } from "../lib/http.ts";
 import { claudeConfigurado } from "../lib/claude.ts";
 import { freteConfigurado } from "../lib/shipping.ts";
 import { dbDisponivel } from "../lib/db.ts";
+import { oauthStatus } from "./oauth.ts";
 
 export default async (_req?: Request) =>
   json({
@@ -11,6 +12,7 @@ export default async (_req?: Request) =>
     frete: freteConfigurado(),
     assistente: claudeConfigurado(),
     banco: dbDisponivel(),
+    oauth: oauthStatus(),
   });
 
 export const config = { path: "/api/status" };

@@ -631,6 +631,8 @@ button.art::after {
   letter-spacing: -0.015em;
   line-height: 1.25;
 }
+.card-title-link { color: inherit; text-decoration: none; transition: color 160ms var(--ease); }
+.card-title-link:hover { color: var(--accent); }
 .kind { color: var(--muted); font-size: 13px; margin-top: 3px; }
 
 .sizes { display: flex; gap: 5px; }
@@ -652,6 +654,12 @@ button.art::after {
   color: var(--accent);
   font-weight: 600;
 }
+.sz[disabled] {
+  opacity: 0.32;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.add[disabled] { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
 
 .card-foot {
   margin-top: auto;

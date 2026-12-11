@@ -6,6 +6,7 @@
   "rewrites": [
     { "source": "/robots.txt", "destination": "/api/seo?f=robots" },
     { "source": "/sitemap.xml", "destination": "/api/seo?f=sitemap" },
+    { "source": "/produto/:slug*", "destination": "/produto.html" },
     { "source": "/api/(.*)", "destination": "/api/$1" }
   ],
   "headers": [

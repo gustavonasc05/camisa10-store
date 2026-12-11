@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/estilo.css?v=6">
-<link rel="stylesheet" href="/loja.css?v=6">
+<link rel="stylesheet" href="/estilo.css?v=7">
+<link rel="stylesheet" href="/loja.css?v=7">
 </head>
 <body>
 <header class="site-header">
@@ -80,6 +80,46 @@
       <div class="auth-actions">
         <button type="submit" class="btn pri">Enviar instruções</button>
         <button type="button" class="btn sec" data-back="login">Voltar</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- REDEFINIR SENHA VIA LINK DO E-MAIL (?reset=TOKEN) -->
+  <section class="auth-card auth-card-sm" id="step-reset" hidden>
+    <div class="step-pill">Redefinição segura</div>
+    <div class="auth-head">
+      <h1>Criar nova senha</h1>
+      <p>Escolha uma nova senha forte para acessar sua conta Camisa 10.</p>
+    </div>
+    <form id="reset-form" novalidate>
+      <div class="field">
+        <label for="rs-pass">Nova senha</label>
+        <div class="pass-wrap">
+          <input id="rs-pass" name="senha" type="password" autocomplete="new-password" maxlength="100" required>
+          <button type="button" class="eye-btn" data-toggle-pass="rs-pass" aria-label="Mostrar senha"></button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="rs-pass2">Confirme nova senha</label>
+        <div class="pass-wrap">
+          <input id="rs-pass2" name="senhaConfirm" type="password" autocomplete="new-password" maxlength="100" required>
+          <button type="button" class="eye-btn" data-toggle-pass="rs-pass2" aria-label="Mostrar confirmação de senha"></button>
+        </div>
+      </div>
+      <div class="pass-rules" aria-live="polite">
+        <p>A nova senha deve conter:</p>
+        <ul>
+          <li id="rs-rule-len">Mínimo 8 caracteres</li>
+          <li id="rs-rule-low">Pelo menos uma letra minúscula</li>
+          <li id="rs-rule-upp">Pelo menos uma letra maiúscula</li>
+          <li id="rs-rule-num">Pelo menos um dígito numérico</li>
+          <li id="rs-rule-spc">Pelo menos um caractere especial ($, #, @, !, etc.)</li>
+        </ul>
+      </div>
+      <div class="msg erro" id="reset-msg" role="alert"></div>
+      <div class="auth-actions">
+        <button type="submit" class="btn pri" id="reset-submit">Salvar nova senha</button>
+        <button type="button" class="btn sec" data-back="login">Voltar ao login</button>
       </div>
     </form>
   </section>
@@ -219,7 +259,7 @@
 
 <footer class="site-footer" id="rodape"></footer>
 
-<script src="/comum.js?v=6" defer></script>
-<script src="/conta.js?v=6" defer></script>
+<script src="/comum.js?v=7" defer></script>
+<script src="/conta.js?v=7" defer></script>
 </body>
 </html>

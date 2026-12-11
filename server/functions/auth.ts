@@ -1,11 +1,12 @@
 // GET /api/auth -> retorna usuário logado pela sessão (cookie HttpOnly ou Bearer)
 // POST /api/auth -> acao: "check-doc" | "register" | "login" | "forgot" | "profile" | "logout"
 // Persiste em PostgreSQL (Prisma) quando DATABASE_URL está configurado, ou em store.ts nos testes.
-import { randomUUID } from "node:crypto";
-import { erro, ipHash, json, lerJson, limitar } from "../lib/http.ts";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
+import { erro, ipHash, json, lerJson, limitar, origem } from "../lib/http.ts";
 import { dbDisponivel, getPrisma } from "../lib/db.ts";
 import { getStoreSafe, lerJSON } from "../lib/store.ts";
 import { assinarToken, hashSenha, headerCookie, lerSessao, verificarSenha } from "../lib/auth.ts";
+import { enviarEmail } from "../lib/mail.ts";
 
 interface UsuarioSalvo {
   id: string;
@@ -191,6 +192,46 @@ async function salvarUsuario(u: UsuarioSalvo, novo: boolean): Promise<UsuarioSal
   return u;
 }
 
+const sha256 = (v: string) => createHash("sha256").update(v).digest("hex");
+
+async function criarResetToken(u: UsuarioSalvo): Promise<string> {
+  const token = randomBytes(32).toString("hex");
+  const tokenHash = sha256(token);
+  const expiresAt = new Date(Date.now() + 30 * 60 * 1000); // 30 minutos
+  if (dbDisponivel()) {
+    const prisma = getPrisma();
+    await prisma.passwordResetToken.create({ data: { userId: u.id, tokenHash, expiresAt } });
+  } else {
+    const store = await getStoreSafe("reset_tokens");
+    await store.setJSON(tokenHash, { userId: u.id, email: u.email, expiresAt: expiresAt.toISOString(), usedAt: null });
+  }
+  return token;
+}
+
+async function consumirResetToken(token: string, novaSenhaHash: string): Promise<UsuarioSalvo | null> {
+  const tokenHash = sha256(token);
+  const agora = new Date();
+  if (dbDisponivel()) {
+    const prisma = getPrisma();
+    const rec = await prisma.passwordResetToken.findUnique({ where: { tokenHash }, include: { user: { include: { addresses: { where: { isDefault: true }, take: 1 } } } } });
+    if (!rec || rec.usedAt || rec.expiresAt < agora) return null;
+    await prisma.$transaction([
+      prisma.user.update({ where: { id: rec.userId }, data: { passwordHash: novaSenhaHash } }),
+      prisma.passwordResetToken.update({ where: { id: rec.id }, data: { usedAt: agora } }),
+    ]);
+    return mapPrismaUser({ ...rec.user, passwordHash: novaSenhaHash });
+  }
+  const store = await getStoreSafe("reset_tokens");
+  const rec = await lerJSON(store, tokenHash);
+  if (!rec || rec.usedAt || new Date(rec.expiresAt) < agora) return null;
+  const u = await buscarPorEmail(rec.email);
+  if (!u) return null;
+  u.passwordHash = novaSenhaHash;
+  await salvarUsuario(u, false);
+  await store.setJSON(tokenHash, { ...rec, usedAt: agora.toISOString() });
+  return u;
+}
+
 export default async (req: Request) => {
   if (req.method === "GET") {
     const sessao = lerSessao(req);
@@ -221,12 +262,36 @@ export default async (req: Request) => {
   }
 
   if (acao === "forgot") {
-    const id = String(b.identificador || b.email || "").trim();
-    if (id.length < 5) return erro("Informe seu CPF, CNPJ ou e-mail.");
+    const rawId = String(b.identificador || b.email || "").trim();
+    if (rawId.length < 5) return erro("Informe seu CPF, CNPJ ou e-mail.");
+    const u = rawId.includes("@") ? await buscarPorEmail(emailNorm(rawId)) : await buscarPorCpfCnpj(soDigitos(rawId));
+    if (u) {
+      const token = await criarResetToken(u);
+      const link = `${origem(req)}/conta.html?reset=${encodeURIComponent(token)}`;
+      await enviarEmail({
+        para: u.email,
+        assunto: "Redefinição de senha — Camisa 10 Store",
+        texto: `Olá, ${u.nome}!\n\nRecebemos um pedido para redefinir a senha da sua conta na Camisa 10 Store.\nAcesse o link abaixo (válido por 30 minutos):\n\n${link}\n\nSe você não pediu esta alteração, ignore este e-mail.`,
+      });
+    }
     return json({
       ok: true,
-      mensagem: "Se encontrarmos uma conta com os dados informados, enviaremos as instruções de redefinição para o e-mail cadastrado.",
+      mensagem: "Se encontrarmos uma conta com os dados informados, enviaremos o link de redefinição (válido por 30 minutos) para o e-mail cadastrado.",
     });
+  }
+
+  if (acao === "reset") {
+    const token = String(b.token || "").trim();
+    const senha = String(b.senha || "");
+    if (token.length < 20) return erro("Link de redefinição inválido.");
+    const erroSenha = validarSenhaForte(senha);
+    if (erroSenha) return erro(erroSenha);
+
+    const u = await consumirResetToken(token, hashSenha(senha));
+    if (!u) return erro("Este link de redefinição expirou ou já foi utilizado. Solicite um novo.", 400);
+
+    const jwt = assinarToken({ sub: u.id, email: u.email, role: u.role });
+    return jsonComCookie(req, { ok: true, usuario: publico(u), token: jwt }, jwt);
   }
 
   if (acao === "register") {

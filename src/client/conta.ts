@@ -10,7 +10,7 @@
   var EYE_ON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
 
   function mostrar(step: string) {
-    ["login", "forgot", "reg1", "reg2", "profile"].forEach(function (id) {
+    ["login", "forgot", "reset", "reg1", "reg2", "profile"].forEach(function (id) {
       var el = $("step-" + id);
       if (el) el.hidden = id !== step;
     });
@@ -39,7 +39,7 @@
   }
 
   /* ---------- Checklist de força de senha ---------- */
-  function checarSenha(s: string) {
+  function checarSenha(s: string, prefixo = "rule-") {
     var regras = {
       len: s.length >= 8,
       low: /[a-z]/.test(s),
@@ -48,7 +48,7 @@
       spc: /[^A-Za-z0-9]/.test(s),
     };
     (Object.keys(regras) as Array<keyof typeof regras>).forEach(function (k) {
-      var li = $("rule-" + k);
+      var li = $(prefixo + k);
       if (li) li.classList.toggle("ok", regras[k]);
     });
     return regras.len && regras.low && regras.upp && regras.num && regras.spc;
@@ -90,7 +90,8 @@
 
       var soc = alvo?.closest("[data-social]") as HTMLElement | null;
       if (soc) {
-        $("login-msg").textContent = "Login com " + soc.getAttribute("data-social") + " estará disponível em breve. Use CPF, CNPJ ou e-mail abaixo.";
+        var prov = String(soc.getAttribute("data-social") || "").toLowerCase();
+        location.href = "/api/oauth?provider=" + encodeURIComponent(prov);
         return;
       }
     });
@@ -103,7 +104,26 @@
     $("r-tel").addEventListener("input", function () { this.value = maskTel(this.value); });
     $("p-tel").addEventListener("input", function () { this.value = maskTel(this.value); });
     $("p-cep").addEventListener("input", function () { this.value = maskCep(this.value); });
-    $("r-pass").addEventListener("input", function () { checarSenha(this.value); });
+    $("r-pass").addEventListener("input", function () { checarSenha(this.value, "rule-"); });
+    $("rs-pass").addEventListener("input", function () { checarSenha(this.value, "rs-rule-"); });
+
+    /* ---------- Submit Redefinir Senha ---------- */
+    var resetToken = "";
+    $("reset-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var s1 = $("rs-pass").value, s2 = $("rs-pass2").value;
+      $("reset-msg").textContent = "";
+      if (!checarSenha(s1, "rs-rule-")) { $("reset-msg").textContent = "A nova senha não atende todos os requisitos mínimos."; $("rs-pass").focus(); return; }
+      if (s1 !== s2) { $("reset-msg").textContent = "As senhas não conferem."; $("rs-pass2").focus(); return; }
+      var b = $("reset-submit"); b.disabled = true; b.textContent = "Salvando…";
+      C.api("/api/auth", { acao: "reset", token: resetToken, senha: s1 }).then(function (r) {
+        C.guardar(CONTA_KEY, r.usuario);
+        location.href = "/";
+      }).catch(function (err) {
+        $("reset-msg").textContent = err.message;
+        b.disabled = false; b.textContent = "Salvar nova senha";
+      });
+    });
 
     /* ---------- Submit Login ---------- */
     $("login-form").addEventListener("submit", function (e) {
@@ -208,8 +228,20 @@
       C.api("/api/auth", { acao: "logout" }).catch(function () {}).then(function () { location.href = "/conta.html"; });
     });
 
-    // Verifica sessão atual e query param (?step=cadastro | ?tab=perfil)
+    // Verifica sessão atual e query params (?reset=TOKEN | ?oauth=... | ?step=cadastro)
     var q = new URLSearchParams(location.search);
+    if (q.get("reset")) {
+      resetToken = q.get("reset") || "";
+      mostrar("reset");
+      $("rs-pass").focus();
+      return;
+    }
+    if (q.get("oauth") === "indisponivel") {
+      var p = q.get("provider") === "apple" ? "Apple" : "Google";
+      $("login-msg").textContent = "Login com " + p + " ainda não foi ativado nas variáveis de ambiente. Use CPF, CNPJ ou e-mail abaixo.";
+    } else if (q.get("oauth") === "erro") {
+      $("login-msg").textContent = "Não foi possível concluir o login social. Tente novamente ou entre com CPF/e-mail.";
+    }
     C.api("/api/auth").then(function (r) {
       if (r && r.usuario) {
         C.guardar(CONTA_KEY, r.usuario);

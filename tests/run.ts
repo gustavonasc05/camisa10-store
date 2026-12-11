@@ -17,7 +17,8 @@ let respostaClaude: (corpo?: any) => string = () => "Olá!";
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (url: any, opts: any = {}) => {
   url = String(url);
-  const corpo = opts.body ? JSON.parse(opts.body) : null;
+  let corpo: any = null;
+  if (opts.body) { try { corpo = JSON.parse(opts.body); } catch { corpo = opts.body; } }
   const ok = (d, status = 200) => new Response(JSON.stringify(d), { status, headers: { "content-type": "application/json" } });
   if (url.includes("melhorenvio.com.br/api/v2/me/shipment/calculate")) {
     chamadas.me.push({ opts, corpo });
@@ -40,6 +41,12 @@ globalThis.fetch = async (url: any, opts: any = {}) => {
   if (url === "https://api.anthropic.com/v1/messages") {
     chamadas.claude.push({ opts, corpo });
     return ok({ content: [{ type: "text", text: respostaClaude(corpo) }] });
+  }
+  if (url === "https://oauth2.googleapis.com/token") {
+    return ok({ access_token: "goog-access-token" });
+  }
+  if (url === "https://openidconnect.googleapis.com/v1/userinfo") {
+    return ok({ sub: "google-sub-123", email: "oauth@teste.com", given_name: "Ana", family_name: "Souza" });
   }
   throw new Error(`fetch inesperado: ${url}`);
 };
@@ -300,22 +307,24 @@ console.log("Status, SEO e extras");
 const { default: status } = await import("../server/functions/status.ts");
 const { default: seo } = await import("../server/functions/seo.ts");
 const { default: authFn } = await import("../server/functions/auth.ts");
+const { default: oauthFn } = await import("../server/functions/oauth.ts");
 const { default: produtosFn } = await import("../server/functions/produtos.ts");
 const { gerar, limparTexto, pedido: pedidoDescricao } = await import("../scripts/gerar-descricoes.ts");
 await teste("/api/status informa o que está configurado, sem vazar chaves", async () => {
   const r = await (await status(req("/api/status"))).json();
-  assert.deepEqual(r, { pagamento: true, frete: true, assistente: true, banco: false });
+  assert.deepEqual(r, { pagamento: true, frete: true, assistente: true, banco: false, oauth: { google: false, apple: false } });
   assert.ok(!JSON.stringify(r).includes("teste"));
   const t = process.env.MP_ACCESS_TOKEN; delete process.env.MP_ACCESS_TOKEN;
   assert.equal((await (await status(req("/api/status"))).json()).pagamento, false);
   process.env.MP_ACCESS_TOKEN = t;
 });
-await teste("robots.txt e sitemap.xml usam o endereço do site e escondem o painel", async () => {
+await teste("robots.txt e sitemap.xml usam o endereço do site, escondem o painel e incluem /produto/", async () => {
   const rb = await (await seo(req("/robots.txt"))).text();
   assert.match(rb, /Disallow: \/admin\.html/);
   assert.match(rb, /Sitemap: https:\/\/loja\.test\/sitemap\.xml/);
   const sm = await (await seo(req("/sitemap.xml"))).text();
   assert.match(sm, /<loc>https:\/\/loja\.test\/<\/loc>/);
+  assert.match(sm, /<loc>https:\/\/loja\.test\/produto\/1-/);
   assert.ok(!sm.includes("admin"));
 });
 await teste("webhook aceita o número do pagamento em data_id na URL", async () => {
@@ -391,6 +400,59 @@ await teste("/api/auth valida CPF/senha forte, registra, faz login por e-mail e 
   assert.equal(prof.http, 200);
   assert.equal(prof.usuario.nome, "João Pedro");
   assert.equal(prof.usuario.cep, "01310100");
+});
+await teste("/api/auth forgot + reset envia link por e-mail, altera senha e invalida token após uso", async () => {
+  chamadas.emails.length = 0;
+  const fg = await lerJ(await authFn(req("/api/auth", { metodo: "POST", ip: "16.0.0.1", corpo: { acao: "forgot", identificador: "joao@teste.com" } })));
+  assert.equal(fg.http, 200);
+  assert.equal(chamadas.emails.length, 1);
+  const m = chamadas.emails[0].text.match(/conta\.html\?reset=([a-f0-9]+)/);
+  assert.ok(m, "e-mail deve conter link com token de redefinição");
+  const resetTok = m[1];
+
+  // senha fraca recusada
+  assert.equal((await authFn(req("/api/auth", { metodo: "POST", ip: "16.0.0.1", corpo: { acao: "reset", token: resetTok, senha: "123" } }))).status, 400);
+
+  // reset válido troca senha e libera login com a nova
+  const rs = await lerJ(await authFn(req("/api/auth", { metodo: "POST", ip: "16.0.0.1", corpo: { acao: "reset", token: resetTok, senha: "NovaSenha@99" } })));
+  assert.equal(rs.http, 200);
+  assert.ok(rs.token);
+
+  // token não pode ser reutilizado
+  assert.equal((await authFn(req("/api/auth", { metodo: "POST", ip: "16.0.0.1", corpo: { acao: "reset", token: resetTok, senha: "OutraSenha@99" } }))).status, 400);
+
+  // senha antiga não funciona mais; nova funciona
+  assert.equal((await authFn(req("/api/auth", { metodo: "POST", ip: "16.0.0.1", corpo: { acao: "login", identificador: "joao@teste.com", senha: "Segredo@123" } }))).status, 401);
+  assert.equal((await authFn(req("/api/auth", { metodo: "POST", ip: "16.0.0.1", corpo: { acao: "login", identificador: "joao@teste.com", senha: "NovaSenha@99" } }))).status, 200);
+});
+await teste("/api/oauth redireciona indisponível sem chaves, valida state CSRF e autentica callback Google", async () => {
+  const semChave = await oauthFn(req("/api/oauth?provider=google"));
+  assert.equal(semChave.status, 302);
+  assert.match(semChave.headers.get("location") || "", /oauth=indisponivel/);
+
+  process.env.GOOGLE_CLIENT_ID = "gid-teste";
+  process.env.GOOGLE_CLIENT_SECRET = "gsec-teste";
+  try {
+    const start = await oauthFn(req("/api/oauth?provider=google"));
+    assert.equal(start.status, 302);
+    const loc = start.headers.get("location") || "";
+    assert.match(loc, /accounts\.google\.com/);
+    const state = new URL(loc).searchParams.get("state");
+    assert.ok(state);
+
+    // state errado bloqueado
+    const bad = await oauthFn(req(`/api/oauth?provider=google&code=abc&state=errado`, { headers: { cookie: `c10_oauth_state=${state}` } }));
+    assert.match(bad.headers.get("location") || "", /oauth=erro/);
+
+    // callback válido cria sessão JWT
+    const okCb = await oauthFn(req(`/api/oauth?provider=google&code=abc&state=${state}`, { headers: { cookie: `c10_oauth_state=${state}` } }));
+    assert.equal(okCb.status, 302);
+    assert.equal(okCb.headers.get("location"), "https://loja.test/");
+    assert.match(okCb.headers.get("set-cookie") || "", /c10_session=/);
+  } finally {
+    delete process.env.GOOGLE_CLIENT_ID;
+    delete process.env.GOOGLE_CLIENT_SECRET;
+  }
 });
 
 globalThis.fetch = realFetch;

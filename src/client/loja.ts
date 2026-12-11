@@ -14,7 +14,12 @@
 
   var MEDIDAS = { P: "52 × 72", M: "54 × 74", G: "56 × 76", GG: "58 × 78", "4": "36 × 46", "6": "38 × 50", "8": "41 × 54", "10": "44 × 58" };
 
-  var dz = function (x) { return x.k === "Infantil" ? "6" : "M"; };
+  var dz = function (x) {
+    var pref = x.k === "Infantil" ? "6" : "M";
+    if (C.tamDisponivel(x, pref)) return pref;
+    var disp = C.tamanhos(x).filter(function (z) { return C.tamDisponivel(x, z); });
+    return disp[0] || pref;
+  };
   var cents = function (x) { return Math.round(x.p * 100); };
   var norm = function (s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
   var rec = function (id) { return C.produto(id); };
@@ -212,13 +217,19 @@
     $("found").textContent = list.length ? list.length + (list.length === 1 ? " camisa" : " camisas") : (onlyFavs ? "Você ainda não favoritou nenhuma camisa." : "Nenhuma camisa encontrada. Tente outra busca.");
     $("grid").innerHTML = list.map(function (x) {
       var s = sel[x.id] || dz(x);
+      var zs = C.tamanhos(x);
+      var temAlgum = zs.some(function (z) { return C.tamDisponivel(x, z); });
+      var selDisp = C.tamDisponivel(x, s);
       var isFav = favs.indexOf(x.id) > -1;
       var meta = [x.k, x.temporada, x.fabricante].filter(Boolean).join(" · ");
       var wm = x.badge ? '<img class="club-wm" src="' + esc(x.badge) + '" alt="" loading="lazy" aria-hidden="true">' : "";
       var heart = '<button class="fav-card" type="button" data-fav="' + x.id + '" aria-pressed="' + isFav + '" aria-label="' + (isFav ? "Remover dos favoritos" : "Adicionar aos favoritos") + '"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>';
-      return '<article class="card">' + heart + '<button class="art" data-v="' + x.id + '" aria-label="Ver detalhes de ' + esc(x.n + " " + x.k) + '">' + badge(x) + C.jersey(x, "g") + wm + '</button><div class="info"><div><h3>' + esc(x.n) + '</h3><div class="kind">' + esc(meta) + "</div></div>" +
-        '<div class="sizes" role="group" aria-label="Tamanho">' + C.tamanhos(x).map(function (z) { return '<button class="sz" data-id="' + x.id + '" data-z="' + z + '" aria-pressed="' + (z === s) + '">' + z + "</button>"; }).join("") + "</div>" +
-        '<div class="card-foot"><div class="price">' + pv(x) + '<span class="parc">' + parc(x) + '</span></div><button class="add" data-add="' + x.id + '">+ Carrinho</button></div></div></article>';
+      return '<article class="card">' + heart + '<button class="art" data-v="' + x.id + '" aria-label="Ver detalhes de ' + esc(x.n + " " + x.k) + '">' + badge(x) + C.jersey(x, "g") + wm + '</button><div class="info"><div><h3><a class="card-title-link" href="' + esc(C.urlProduto(x)) + '">' + esc(x.n) + '</a></h3><div class="kind">' + esc(meta) + "</div></div>" +
+        '<div class="sizes" role="group" aria-label="Tamanho">' + zs.map(function (z) {
+          var ok = C.tamDisponivel(x, z);
+          return '<button class="sz" data-id="' + x.id + '" data-z="' + z + '" aria-pressed="' + (z === s && ok) + '"' + (ok ? "" : ' disabled title="Tamanho esgotado"') + ">" + z + "</button>";
+        }).join("") + "</div>" +
+        '<div class="card-foot"><div class="price">' + pv(x) + '<span class="parc">' + parc(x) + '</span></div><button class="add" data-add="' + x.id + '"' + (temAlgum && selDisp ? "" : " disabled") + ">" + (temAlgum ? "+ Carrinho" : "Esgotado") + "</button></div></div></article>";
     }).join("");
   }
 
@@ -331,10 +342,18 @@
     var s = sel[id] || dz(x), zs = C.tamanhos(x);
     var rel = relacionados(x);
     var origemTxt = x.origem === "estoque_proprio" ? "Pronta entrega (estoque próprio)" : "Sob encomenda (fornecedor homologado)";
-    var pills = [x.temporada ? "Temp. " + x.temporada : "", x.fabricante, x.versao ? "Versão " + x.versao : "", origemTxt].filter(Boolean).map(function (t) { return '<span class="meta-pill">' + esc(t) + "</span>"; }).join("");
-    $("modal").innerHTML = '<div class="mbox"><button class="close" id="mclose" aria-label="Fechar">×</button><div class="art">' + badge(x) + C.jersey(x, "m") + '</div><div class="mi"><h2>' + esc(x.n) + '</h2><div class="kind">' + esc(x.k) + '</div><div class="meta-pills">' + pills + '</div><div class="price">' + pv(x) + '</div><div class="kind">' + parc(x) + "</div>" +
-      "<p>" + esc(x.descricao || DESC[x.k] || "") + '</p><div class="sizes" role="group" aria-label="Tamanho">' + zs.map(function (z) { return '<button class="sz" data-id="' + id + '" data-mz="' + z + '" aria-pressed="' + (z === s) + '">' + z + "</button>"; }).join("") +
-      '</div><table><tr><th>Tamanho</th><th>Largura × altura (cm)</th></tr>' + zs.map(function (z) { return "<tr" + (z === s ? ' class="on"' : "") + "><td>" + z + "</td><td>" + MEDIDAS[z] + "</td></tr>"; }).join("") + '</table><button class="add" data-add="' + id + '">Adicionar ao carrinho</button></div>' +
+    var varSel = C.variante(x, s);
+    var estoqueTxt = varSel
+      ? (varSel.disponivel ? (varSel.estoque !== null ? varSel.estoque + " un. em estoque" : "Disponível no fornecedor") : "Tamanho esgotado")
+      : "";
+    var pills = [x.temporada ? "Temp. " + x.temporada : "", x.fabricante, x.versao ? "Versão " + x.versao : "", origemTxt, estoqueTxt].filter(Boolean).map(function (t) { return '<span class="meta-pill">' + esc(t) + "</span>"; }).join("");
+    var podeComprar = C.tamDisponivel(x, s);
+    $("modal").innerHTML = '<div class="mbox"><button class="close" id="mclose" aria-label="Fechar">×</button><div class="art">' + badge(x) + C.jersey(x, "m") + '</div><div class="mi"><h2>' + esc(x.n) + '</h2><div class="kind">' + esc(x.k) + ' · <a class="text-link" href="' + esc(C.urlProduto(x)) + '">Abrir página do produto →</a></div><div class="meta-pills">' + pills + '</div><div class="price">' + pv(x) + '</div><div class="kind">' + parc(x) + "</div>" +
+      "<p>" + esc(x.descricao || DESC[x.k] || "") + '</p><div class="sizes" role="group" aria-label="Tamanho">' + zs.map(function (z) {
+        var ok = C.tamDisponivel(x, z);
+        return '<button class="sz" data-id="' + id + '" data-mz="' + z + '" aria-pressed="' + (z === s && ok) + '"' + (ok ? "" : ' disabled title="Tamanho esgotado"') + ">" + z + "</button>";
+      }).join("") +
+      '</div><table><tr><th>Tamanho</th><th>Largura × altura (cm)</th></tr>' + zs.map(function (z) { return "<tr" + (z === s ? ' class="on"' : "") + "><td>" + z + "</td><td>" + MEDIDAS[z] + "</td></tr>"; }).join("") + '</table><button class="add" data-add="' + id + '"' + (podeComprar ? "" : " disabled") + ">" + (podeComprar ? "Adicionar ao carrinho" : "Tamanho esgotado") + "</button></div>" +
       '<div class="extra"><h3 class="disp">Avaliações</h3><div id="avals" class="muted">Carregando…</div>' +
       '<h3 class="disp">Você também pode gostar</h3><div class="rel">' + rel.map(function (p) {
         return '<button type="button" data-v="' + p.id + '"><span class="art">' + C.jersey(p, "r") + "</span><b>" + esc(p.n) + "</b><small>" + esc(p.k) + "<br>" + brl(p.p) + "</small></button>";
@@ -526,7 +545,9 @@
     else if (t.id === "focus-search") { $("catalogo").scrollIntoView({ behavior: "smooth" }); setTimeout(function () { $("q").focus(); }, 300); }
     else if (d.z) { sel[d.id] = d.z; renderGrid(); var b = document.querySelector('.sz[data-id="' + d.id + '"][data-z="' + d.z + '"]') as HTMLElement | null; if (b) b.focus(); }
     else if (d.add) {
-      var id = +d.add, x = rec(id), z = sel[id] || dz(x), f = cart.filter(function (c) { return c.id === id && c.z === z; })[0];
+      var id = +d.add, x = rec(id), z = sel[id] || dz(x);
+      if (!C.tamDisponivel(x, z)) return;
+      var f = cart.filter(function (c) { return c.id === id && c.z === z; })[0];
       if (f) f.q = Math.min(MAX_QTD, f.q + 1); else cart.push({ id: id, z: z, q: 1 });
       C.evento("add_to_cart", { value: x.p, currency: "BRL" });
       mudouCarrinho(); closeModal(); setOpen(true);
@@ -605,6 +626,7 @@
       stage.addEventListener("mouseleave", function () { $("hero-jersey").style.transform = ""; });
     }
     renderCategories(); renderFilters(); renderGrid(); renderCart(); pedirCotacao();
+    if (new URLSearchParams(location.search).get("carrinho") === "1") setOpen(true);
   }).catch(function () {
     $("grid").innerHTML = '<p class="empty">Não foi possível carregar o catálogo agora. Atualize a página ou fale com a gente no WhatsApp.</p>';
   });
