@@ -49,7 +49,7 @@
     return n.length === 13 ? "(" + n.slice(2, 4) + ") " + n.slice(4, 9) + "-" + n.slice(9) : n;
   };
 
-  // Desenho vetorial da camisa (mesmo do site original).
+  // Renderiza foto em alta definição (TheSportsDB) com fallback vetorial automático.
   C.jersey = function (x, u) {
     var L = x.k === "Manga longa", K = x.k === "Conjunto", i, o = "",
       d = L ? "M60 20 L20 52 L12 152 L36 156 L56 104 V182 H144 V104 L164 156 L188 152 L180 52 L140 20 C128 36 72 36 60 20Z"
@@ -62,11 +62,14 @@
     if (x.s === "half") o = '<rect x="100" y="0" width="100" height="200"/>';
     if (x.s === "chest") o = '<rect x="0" y="70" width="200" height="24"/>';
     if (x.s === "pin") for (i = 0; i < 9; i++) o += '<rect x="' + (24 + i * 17) + '" y="0" width="4" height="200"/>';
-    return '<svg viewBox="0 0 200 200" role="img" aria-label="' + C.esc(x.n + " " + x.k) + '"><defs><clipPath id="c' + u + x.id + '"><path d="' + d + '"/></clipPath></defs>' +
+    var svg = '<svg viewBox="0 0 200 200" role="img" aria-label="' + C.esc(x.n + " " + x.k) + '"' + (x.img ? ' style="display:none"' : "") + '><defs><clipPath id="c' + u + x.id + '"><path d="' + d + '"/></clipPath></defs>' +
       kit + '<g' + tf + '><path d="' + d + '" fill="' + x.a + '"/><g clip-path="url(#c' + u + x.id + ')" fill="' + x.b + '" opacity=".95">' + o + '</g>' +
       '<path d="M82 22 C90 40 110 40 118 22" fill="none" stroke="' + x.b + '" stroke-width="6"/>' +
       '<circle cx="124" cy="66" r="8" fill="' + x.b + '" stroke="' + x.a + '" stroke-width="2"/>' +
       '<path d="' + d + '" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/></g></svg>';
+    if (!x.img) return svg;
+    var alt = C.esc(x.n + " — " + x.k + (x.temporada ? " " + x.temporada : ""));
+    return '<img class="kit-img" src="' + C.esc(x.img) + '" alt="' + alt + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'block\'">' + svg;
   };
 
   // Rodapé comum: links das políticas e dados da empresa (se preenchidos em products.json).

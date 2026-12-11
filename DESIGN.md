@@ -18,7 +18,7 @@ Estética **Dark Athletic Editorial** inspirada na referência *Footvault*: fund
 | `--danger` | `#F87171` | Erros e alertas |
 
 ## Tipografia
-- **Display & UI:** `Plus Jakarta Sans` (pesos 400, 500, 600, 700, 800).
+- **Display & UI:** `Outfit` (pesos 400, 500, 600, 700, 800).
 - **Títulos Hero:** `clamp(2.75rem, 6vw, 4.75rem)`, `font-weight: 800`, `letter-spacing: -0.03em`, `line-height: 0.98`.
 - **Números e preços:** `font-variant-numeric: tabular-nums`.
 

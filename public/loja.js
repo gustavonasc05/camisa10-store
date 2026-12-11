@@ -3,10 +3,11 @@
   "use strict";
   var C = window.C10, $ = C.$, brl = C.brl, esc = C.esc;
 
-  var P = [], KINDS = [], DESC = {}, LOJA = {};
+  var P = [], KINDS = [], CATS = [], DESC = {}, LOJA = {};
   var status = { pagamento: false, frete: false, assistente: false };
   var CART_KEY = "c10cart", MAX_QTD = 10;
-  var sel = {}, cart = [], filter = "Todos", ia = null;
+  var sel = {}, cart = [], filter = "Todos", catFilter = "Todas", ia = null;
+  var heroList = [], heroIdx = 0, heroTimer = null;
   var cot = null, cep = "", cupom = "", freteId = null, seq = 0, cotTimer = null, cotErro = null;
   var ultimoFoco = null;
 
@@ -37,6 +38,34 @@
   function pv(x) { return (x.d ? '<s class="old">' + brl(x.p / (1 - x.d / 100)) + "</s> " : "") + brl(x.p); }
   function parc(x) { return "ou " + LOJA.parcelas + "x de " + brl(x.p / LOJA.parcelas); }
 
+  function renderCategories() {
+    var cats = CATS.length ? CATS : ["Todas", "Clubes brasileiros", "Clubes internacionais", "Seleções", "Retrô"];
+    $("cat-tabs").innerHTML = cats.map(function (c) {
+      return '<button class="cat-tab" type="button" data-cat="' + esc(c) + '" aria-pressed="' + (c === catFilter) + '">' + esc(c) + "</button>";
+    }).join("");
+    document.querySelectorAll("[data-nav]").forEach(function (el) {
+      el.setAttribute("aria-current", el.getAttribute("data-nav") === catFilter ? "true" : "false");
+    });
+  }
+
+  function renderHero(idx) {
+    if (!heroList.length) return;
+    heroIdx = ((idx % heroList.length) + heroList.length) % heroList.length;
+    var x = heroList[heroIdx];
+    var wrap = $("hero-jersey"), cap = $("hero-caption"), slides = $("hero-slides");
+    if (!wrap || !cap || !slides) return;
+    wrap.classList.add("switching");
+    setTimeout(function () {
+      wrap.innerHTML = C.jersey(x, "h");
+      wrap.setAttribute("data-v", x.id);
+      cap.innerHTML = "<small>" + esc((x.clube || x.n) + " · " + (x.temporada || "24/25")) + "</small><strong>" + brl(x.p) + "</strong>";
+      wrap.classList.remove("switching");
+    }, 180);
+    slides.innerHTML = heroList.map(function (item, i) {
+      return '<button class="slide-btn" type="button" data-slide="' + i + '" aria-pressed="' + (i === heroIdx) + '">0' + (i + 1) + "</button>";
+    }).join("");
+  }
+
   function renderFilters() {
     $("filters").innerHTML = KINDS.map(function (k) {
       return '<button class="chip" data-k="' + esc(k) + '" aria-pressed="' + (k === filter) + '">' + esc(k) + "</button>";
@@ -49,7 +78,10 @@
       l = ia.ids.map(rec).filter(Boolean);
     } else {
       l = P.filter(function (x) {
-        return (filter === "Todos" || x.k === filter) && norm(x.n + " " + x.k + " " + x.cor.join(" ")).indexOf(q) > -1;
+        var okCat = catFilter === "Todas" || x.cat === catFilter || (catFilter === "Retrô" && x.k === "Retrô");
+        var okKind = filter === "Todos" || x.k === filter;
+        var hay = norm(x.n + " " + x.k + " " + (x.cat || "") + " " + (x.fabricante || "") + " " + (x.temporada || "") + " " + x.cor.join(" "));
+        return okCat && okKind && hay.indexOf(q) > -1;
       });
     }
     if (sv === "a") l = l.slice().sort(function (a, b) { return a.p - b.p; });
@@ -60,13 +92,14 @@
 
   function renderGrid() {
     var list = view();
-    $("found").textContent = list.length ? list.length + (list.length === 1 ? " produto" : " produtos") : "Nenhum produto encontrado. Tente outra busca.";
+    $("found").textContent = list.length ? list.length + (list.length === 1 ? " camisa" : " camisas") : "Nenhuma camisa encontrada. Tente outra busca.";
     $("grid").innerHTML = list.map(function (x) {
       var s = sel[x.id] || dz(x);
-      return '<article class="card"><button class="art" data-v="' + x.id + '" aria-label="Ver detalhes de ' + esc(x.n + " " + x.k) + '">' + badge(x) + C.jersey(x, "g") + '</button><div class="info"><div><h3>' + esc(x.n) + '</h3><div class="kind">' + esc(x.k) + "</div></div>" +
-        '<div class="price">' + pv(x) + '</div><div class="kind">' + parc(x) + "</div>" +
+      var meta = [x.k, x.temporada, x.fabricante].filter(Boolean).join(" · ");
+      var wm = x.badge ? '<img class="club-wm" src="' + esc(x.badge) + '" alt="" loading="lazy" aria-hidden="true">' : "";
+      return '<article class="card"><button class="art" data-v="' + x.id + '" aria-label="Ver detalhes de ' + esc(x.n + " " + x.k) + '">' + badge(x) + C.jersey(x, "g") + wm + '</button><div class="info"><div><h3>' + esc(x.n) + '</h3><div class="kind">' + esc(meta) + "</div></div>" +
         '<div class="sizes" role="group" aria-label="Tamanho">' + C.tamanhos(x).map(function (z) { return '<button class="sz" data-id="' + x.id + '" data-z="' + z + '" aria-pressed="' + (z === s) + '">' + z + "</button>"; }).join("") + "</div>" +
-        '<button class="add" data-add="' + x.id + '">Adicionar ao carrinho</button></div></article>';
+        '<div class="card-foot"><div class="price">' + pv(x) + '<span class="parc">' + parc(x) + '</span></div><button class="add" data-add="' + x.id + '">+ Carrinho</button></div></div></article>';
     }).join("");
   }
 
@@ -178,7 +211,9 @@
     var x = rec(id); if (!x) return;
     var s = sel[id] || dz(x), zs = C.tamanhos(x);
     var rel = relacionados(x);
-    $("modal").innerHTML = '<div class="mbox"><button class="close" id="mclose" aria-label="Fechar">×</button><div class="art">' + badge(x) + C.jersey(x, "m") + '</div><div class="mi"><h2 class="disp">' + esc(x.n) + '</h2><div class="kind">' + esc(x.k) + '</div><div class="price">' + pv(x) + '</div><div class="kind">' + parc(x) + "</div>" +
+    var origemTxt = x.origem === "estoque_proprio" ? "Pronta entrega (estoque próprio)" : "Sob encomenda (fornecedor homologado)";
+    var pills = [x.temporada ? "Temp. " + x.temporada : "", x.fabricante, x.versao ? "Versão " + x.versao : "", origemTxt].filter(Boolean).map(function (t) { return '<span class="meta-pill">' + esc(t) + "</span>"; }).join("");
+    $("modal").innerHTML = '<div class="mbox"><button class="close" id="mclose" aria-label="Fechar">×</button><div class="art">' + badge(x) + C.jersey(x, "m") + '</div><div class="mi"><h2>' + esc(x.n) + '</h2><div class="kind">' + esc(x.k) + '</div><div class="meta-pills">' + pills + '</div><div class="price">' + pv(x) + '</div><div class="kind">' + parc(x) + "</div>" +
       "<p>" + esc(x.descricao || DESC[x.k] || "") + '</p><div class="sizes" role="group" aria-label="Tamanho">' + zs.map(function (z) { return '<button class="sz" data-id="' + id + '" data-mz="' + z + '" aria-pressed="' + (z === s) + '">' + z + "</button>"; }).join("") +
       '</div><table><tr><th>Tamanho</th><th>Largura × altura (cm)</th></tr>' + zs.map(function (z) { return "<tr" + (z === s ? ' class="on"' : "") + "><td>" + z + "</td><td>" + MEDIDAS[z] + "</td></tr>"; }).join("") + '</table><button class="add" data-add="' + id + '">Adicionar ao carrinho</button></div>' +
       '<div class="extra"><h3 class="disp">Avaliações</h3><div id="avals" class="muted">Carregando…</div>' +
@@ -288,13 +323,13 @@
   /* ---------- Assistente (chat) ---------- */
   var chatHist = [], chatOcupado = false, chatIniciado = false;
   function balao(papel, html) {
-    var d = document.createElement("div"); d.className = "bal " + papel; d.innerHTML = html;
+    var d = document.createElement("div"); d.className = "bolha " + (papel === "eu" ? "u" : "a"); d.innerHTML = html;
     $("chatlog").appendChild(d); $("chatlog").scrollTop = $("chatlog").scrollHeight; return d;
   }
   function formatarBot(t) {
     return esc(t).replace(/\*\*/g, "").replace(/^\s*[-*]\s+/gm, "• ").replace(/\n/g, "<br>").replace(/\{\{p:(\d+)\}\}/g, function (m, id) {
       var p = rec(id);
-      return p ? '<button type="button" class="chatprod" data-v="' + p.id + '">Ver ' + esc(p.n) + " (" + esc(p.k) + ") — " + brl(p.p) + "</button>" : "";
+      return p ? '<button type="button" class="ver" data-v="' + p.id + '">Ver ' + esc(p.n) + " (" + esc(p.k) + ") — " + brl(p.p) + "</button>" : "";
     });
   }
   function abrirChat() {
@@ -319,19 +354,23 @@
     balao("eu", esc(texto)); chatHist.push({ role: "user", content: texto });
     var d = balao("bot digitando", "");
     C.api("/api/chat", { mensagens: chatHist.slice(-12) }).then(function (r) {
-      d.className = "bal bot"; d.innerHTML = formatarBot(r.resposta);
+      d.className = "bolha a"; d.innerHTML = formatarBot(r.resposta);
       chatHist.push({ role: "assistant", content: r.resposta });
     }).catch(function (e) {
-      d.className = "bal sys"; d.innerHTML = esc(e.message) + ' <a href="' + esc(C.zap("Olá! Vim pelo site e preciso de ajuda.")) + '" target="_blank" rel="noopener">Falar no WhatsApp</a>';
+      d.className = "bolha a"; d.innerHTML = esc(e.message) + ' <a href="' + esc(C.zap("Olá! Vim pelo site e preciso de ajuda.")) + '" target="_blank" rel="noopener">Falar no WhatsApp</a>';
       chatHist.pop();
     }).then(function () { chatOcupado = false; $("chatlog").scrollTop = $("chatlog").scrollHeight; $("chatin").focus(); });
   }
 
   /* ---------- Eventos ---------- */
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("button"); if (!t) return;
+    var t = e.target.closest("button, [data-v]"); if (!t) return;
     var d = t.dataset;
-    if (d.k) { filter = d.k; limparIA(); renderFilters(); renderGrid(); }
+    if (d.nav) { catFilter = d.nav; limparIA(); renderCategories(); renderGrid(); $("catalogo").scrollIntoView({ behavior: "smooth" }); }
+    else if (d.cat) { catFilter = d.cat; limparIA(); renderCategories(); renderGrid(); }
+    else if (d.slide !== undefined) { renderHero(+d.slide); clearInterval(heroTimer); }
+    else if (d.k) { filter = d.k; limparIA(); renderFilters(); renderGrid(); }
+    else if (t.id === "focus-search") { $("catalogo").scrollIntoView({ behavior: "smooth" }); setTimeout(function () { $("q").focus(); }, 300); }
     else if (d.z) { sel[d.id] = d.z; renderGrid(); var b = document.querySelector('.sz[data-id="' + d.id + '"][data-z="' + d.z + '"]'); if (b) b.focus(); }
     else if (d.add) {
       var id = +d.add, x = rec(id), z = sel[id] || dz(x), f = cart.filter(function (c) { return c.id === id && c.z === z; })[0];
@@ -380,7 +419,7 @@
   /* ---------- Início ---------- */
   var statusPronto = C.api("/api/status").then(function (s) { status = s; }).catch(function () { /* sem funções: só WhatsApp */ });
   Promise.all([C.catalogo, statusPronto]).then(function (r) {
-    var j = r[0]; P = j.products; KINDS = j.kinds; DESC = j.desc; LOJA = j.loja;
+    var j = r[0]; P = j.products; KINDS = j.kinds; CATS = j.categorias || []; DESC = j.desc; LOJA = j.loja;
     $("drawer").inert = true;
     carregarCarrinho();
     $("fab").href = C.zap("Olá! Vim pelo site e quero saber mais sobre as camisas.");
@@ -388,7 +427,19 @@
     $("ia").hidden = !status.assistente; $("chatbtn").hidden = !status.assistente;
     $("cepbox").hidden = !status.frete;
     C.rodape($("rodape"));
-    renderFilters(); renderGrid(); renderCart(); pedirCotacao();
+    heroList = [P.find(function (p) { return p.clube === "Real Madrid"; }), P.find(function (p) { return p.clube === "Flamengo"; }), P.find(function (p) { return p.clube === "Brasil"; })].filter(Boolean);
+    if (!heroList.length) heroList = P.slice(0, 3);
+    renderHero(0);
+    heroTimer = setInterval(function () { renderHero(heroIdx + 1); }, 6000);
+    var stage = $("hero-stage");
+    if (stage) {
+      stage.addEventListener("mousemove", function (ev) {
+        var r = stage.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - 0.5, y = (ev.clientY - r.top) / r.height - 0.5;
+        $("hero-jersey").style.transform = "rotateY(" + (x * 12).toFixed(2) + "deg) rotateX(" + (-y * 10).toFixed(2) + "deg)";
+      });
+      stage.addEventListener("mouseleave", function () { $("hero-jersey").style.transform = ""; });
+    }
+    renderCategories(); renderFilters(); renderGrid(); renderCart(); pedirCotacao();
   }).catch(function () {
     $("grid").innerHTML = '<p class="empty">Não foi possível carregar o catálogo agora. Atualize a página ou fale com a gente no WhatsApp.</p>';
   });
