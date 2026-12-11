@@ -35,15 +35,15 @@ npm run db:up
 npm run db:push
 npm run db:seed
 
-# 4. Compilar frontend e iniciar servidor local (http://localhost:8888)
-npm run build
-node --env-file=.env tests/e2e-server.ts 8888
+# 4. Iniciar servidor de desenvolvimento com watch (http://localhost:8888)
+npm run dev
 ```
 
 ## Comandos principais
 
 | Comando | Descrição |
 |---|---|
+| `npm run dev` | Compila, observa alterações em `src/` e roda localmente em `http://localhost:8888` |
 | `npm run build` | Gera Prisma Client e compila o frontend para `dist/` |
 | `npm run typecheck` | Valida tipos TypeScript (servidor e cliente) |
 | `npm test` | Executa a suíte de testes automatizados (`tests/run.ts`) |

@@ -8,7 +8,8 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "vercel dev",
+    "dev": "node --env-file-if-exists=.env scripts/dev.ts",
+    "dev:vercel": "vercel dev",
     "postinstall": "prisma generate",
     "build": "prisma generate && node scripts/build.ts",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.client.json --noEmit",
