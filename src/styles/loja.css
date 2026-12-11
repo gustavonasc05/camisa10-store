@@ -397,14 +397,14 @@ input[type=password], input[type=number], select, textarea {
   background: radial-gradient(circle at 50% 45%, rgba(140, 230, 46, 0.08), transparent 68%), var(--tile);
   border: 1px solid var(--line);
   border-radius: 18px;
-  padding: 40px;
+  padding: 20px;
   display: grid;
   place-items: center;
   overflow: hidden;
 }
 .pdp-stage .kit-img, .pdp-stage svg {
-  width: 86%;
-  height: 86%;
+  width: 94%;
+  height: 94%;
   object-fit: contain;
   filter: drop-shadow(0 26px 40px rgba(0, 0, 0, 0.65));
   transition: transform 360ms var(--ease);

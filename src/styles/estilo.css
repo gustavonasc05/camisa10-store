@@ -392,7 +392,7 @@ body > header:not(.site-header) {
 }
 .hero-jersey-wrap {
   position: relative;
-  width: min(365px, 84%);
+  width: min(410px, 90%);
   transition: transform 420ms var(--ease), opacity 280ms var(--ease);
   transform-style: preserve-3d;
   cursor: pointer;
@@ -547,7 +547,7 @@ button.art {
   width: 100%;
   aspect-ratio: 1 / 1.04;
   border: 0;
-  padding: 26px;
+  padding: 12px 10px;
   cursor: pointer;
   position: relative;
   overflow: hidden;
@@ -572,8 +572,8 @@ button.art {
 .card:hover .art::after { transform: translateX(125%); }
 
 .art .kit-img, .art svg {
-  width: 86%;
-  height: 86%;
+  width: 96%;
+  height: 96%;
   object-fit: contain;
   display: block;
   filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.48));
@@ -582,7 +582,7 @@ button.art {
 }
 .card:hover .art .kit-img,
 .card:hover .art svg {
-  transform: scale(1.075) rotateY(-6deg) rotateX(2deg);
+  transform: scale(1.06) rotateY(-5deg) rotateX(2deg);
   filter: drop-shadow(0 22px 32px rgba(0, 0, 0, 0.68));
 }
 
