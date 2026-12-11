@@ -179,28 +179,13 @@ input[type=password], input[type=number], select, textarea {
 .seguro { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
 
 /* ---------- Chat ---------- */
-#chatbtn {
-  position: fixed;
-  left: 18px;
-  bottom: 18px;
-  z-index: 35;
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--line);
-  font: 700 13.5px var(--font-body);
-  padding: 11px 18px;
-  border-radius: 999px;
-  cursor: pointer;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-}
-#chatbtn:hover { border-color: var(--accent); }
 #chat {
   position: fixed;
-  left: 18px;
-  bottom: 18px;
+  right: 20px;
+  bottom: 70px;
   z-index: 44;
   width: min(380px, calc(100% - 36px));
-  height: min(540px, calc(100% - 100px));
+  height: min(520px, calc(100% - 108px));
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 16px;

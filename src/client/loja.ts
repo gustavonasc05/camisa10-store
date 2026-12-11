@@ -368,6 +368,14 @@
 
   /* ---------- Eventos ---------- */
   document.addEventListener("click", function (e) {
+    var fcat = (e.target as HTMLElement | null)?.closest("[data-footer-cat]") as HTMLElement | null;
+    if (fcat) {
+      e.preventDefault();
+      catFilter = fcat.getAttribute("data-footer-cat") || "Todas";
+      limparIA(); renderCategories(); renderGrid();
+      $("catalogo").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
     var t = (e.target as HTMLElement | null)?.closest("button, [data-v]") as HTMLElement | null; if (!t) return;
     var d = t.dataset;
     if (d.nav) { catFilter = d.nav; limparIA(); renderCategories(); renderGrid(); $("catalogo").scrollIntoView({ behavior: "smooth" }); }

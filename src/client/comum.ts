@@ -72,7 +72,7 @@
     return '<img class="kit-img" src="' + C.esc(x.img) + '" alt="' + alt + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'block\'">' + svg;
   };
 
-  // Rodapé estruturado em 4 colunas proporcionais (evita sobrecarga visual).
+  // Rodapé editorial organizado em 4 colunas proporcionais.
   C.rodape = function (el) {
     C.catalogo.then(function () {
       var L = C.loja, empresa = [];
@@ -83,29 +83,30 @@
         '<div class="footer-inner">' +
           '<div class="footer-brand">' +
             '<a class="logo" href="/"><span class="logo-mark" aria-hidden="true">10</span><span>CAMISA 10</span></a>' +
-            "<p>Camisas de clubes brasileiros, internacionais, seleções e retrô com curadoria e envio para todo o Brasil.</p>" +
-            '<div class="footer-pay"><span>Pix</span><span>Cartão até ' + C.esc(L.parcelas || 6) + 'x</span><span>Boleto</span><span>Mercado Pago</span></div>' +
+            "<p>Camisas de futebol selecionadas — clubes brasileiros, gigantes europeus, seleções e retrô com entrega em todo o Brasil.</p>" +
+            '<div class="footer-pay"><span>Pix</span><span>Até ' + C.esc(L.parcelas || 6) + 'x</span><span>Boleto</span><span>Mercado Pago</span></div>' +
           "</div>" +
-          '<div class="footer-col"><h3>Catálogo</h3><ul>' +
-            '<li><a href="/#catalogo">Clubes brasileiros</a></li>' +
-            '<li><a href="/#catalogo">Clubes internacionais</a></li>' +
-            '<li><a href="/#catalogo">Seleções</a></li>' +
-            '<li><a href="/#catalogo">Retrô</a></li>' +
+          '<div class="footer-col"><h3>Coleção</h3><ul>' +
+            '<li><a href="/#catalogo" data-footer-cat="Clubes brasileiros">Clubes brasileiros</a></li>' +
+            '<li><a href="/#catalogo" data-footer-cat="Clubes internacionais">Internacionais</a></li>' +
+            '<li><a href="/#catalogo" data-footer-cat="Seleções">Seleções</a></li>' +
+            '<li><a href="/#catalogo" data-footer-cat="Retrô">Linha Retrô</a></li>' +
           "</ul></div>" +
           '<div class="footer-col"><h3>Atendimento</h3><ul>' +
             '<li><a href="/rastreio.html">Rastrear pedido</a></li>' +
             '<li><a href="/trocas.html">Trocas e devoluções</a></li>' +
+            '<li><a href="/#faq">Dúvidas frequentes</a></li>' +
             '<li><a href="' + C.esc(C.zap("Olá! Preciso de atendimento.")) + '" target="_blank" rel="noopener">WhatsApp ' + C.esc(C.zapFormatado()) + "</a></li>" +
-            (L.emailContato ? '<li><a href="mailto:' + C.esc(L.emailContato) + '">' + C.esc(L.emailContato) + "</a></li>" : "") +
           "</ul></div>" +
           '<div class="footer-col"><h3>Institucional</h3><ul>' +
             '<li><a href="/termos.html">Termos de uso</a></li>' +
             '<li><a href="/privacidade.html">Política de Privacidade</a></li>' +
+            (L.emailContato ? '<li><a href="mailto:' + C.esc(L.emailContato) + '">' + C.esc(L.emailContato) + "</a></li>" : '<li><span class="footer-meta">Checkout seguro via Mercado Pago</span></li>') +
           "</ul></div>" +
         "</div>" +
         '<div class="footer-bottom">' +
-          "<span>© " + ano + " " + C.esc(L.nome) + ". Todos os direitos reservados.</span>" +
-          (empresa.length ? "<span>" + empresa.join(" · ") + "</span>" : "<span>Pagamentos processados pelo Mercado Pago</span>") +
+          "<span>© " + ano + " " + C.esc(L.nome) + "</span>" +
+          "<span>" + (empresa.length ? empresa.join(" · ") : "Envio para todo o Brasil · Troca em até " + C.esc(L.trocaDias || 7) + " dias") + "</span>" +
         "</div>";
     });
   };

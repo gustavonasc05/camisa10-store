@@ -691,6 +691,7 @@ footer#rodape {
   transition: color 160ms var(--ease);
 }
 .footer-col a:hover { color: var(--accent); }
+.footer-meta { font-size: 13px; color: var(--muted); opacity: 0.85; }
 .footer-bottom {
   max-width: 1280px;
   margin: 36px auto 0;
@@ -842,23 +843,41 @@ tr.on td { background: rgba(140, 230, 46, 0.12); color: var(--accent); font-weig
 .prog { height: 5px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
 .prog i { display: block; height: 100%; background: var(--accent); transition: width 320ms var(--ease); }
 
-#fab {
+.float-dock {
   position: fixed;
   right: 20px;
   bottom: 20px;
   z-index: 35;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#fab,
+.float-dock #chatbtn {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 600 13px var(--font-body);
+  padding: 9px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  transition: transform 180ms var(--ease), border-color 180ms var(--ease);
+}
+#fab {
   background: #14532d;
   color: #f0fdf4;
   border: 1px solid #22c55e;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 13.5px;
-  padding: 10px 16px;
-  border-radius: 999px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  transition: transform 180ms var(--ease);
 }
-#fab:hover { transform: translateY(-2px); }
+.float-dock #chatbtn {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line-hover);
+}
+#fab:hover,
+.float-dock #chatbtn:hover { transform: translateY(-2px); border-color: var(--accent); }
 
 @media (max-width: 1080px) {
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

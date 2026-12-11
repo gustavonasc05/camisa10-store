@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./estilo.css">
-<link rel="stylesheet" href="./loja.css">
+<link rel="stylesheet" href="./estilo.css?v=3">
+<link rel="stylesheet" href="./loja.css?v=3">
 </head>
 <body>
 <header class="site-header">
@@ -103,7 +103,7 @@
     </div>
   </section>
 
-  <section class="help-grid" aria-label="Como comprar e dúvidas">
+  <section class="help-grid" id="ajuda" aria-label="Como comprar e dúvidas">
     <div>
       <h2>Como funciona</h2>
       <ol class="help-steps">
@@ -113,7 +113,7 @@
         <li><b>Acompanhe</b> seu pedido em tempo real na página Rastrear pedido.</li>
       </ol>
     </div>
-    <div>
+    <div id="faq">
       <h2>Dúvidas frequentes</h2>
       <details><summary>Como funciona o prazo de entrega?</summary><p>Itens de estoque próprio saem em até 2 dias úteis; itens sob encomenda têm o prazo informado no envio. O prazo estimado aparece no carrinho ao informar seu CEP.</p></details>
       <details><summary>Como escolho o tamanho ideal?</summary><p>Toque em qualquer camisa para abrir a tabela de medidas em centímetros. Na dúvida entre dois tamanhos, escolha o maior.</p></details>
@@ -125,8 +125,16 @@
 
 <footer class="site-footer" id="rodape"></footer>
 
-<a id="fab" href="#" target="_blank" rel="noopener">WhatsApp</a>
-<button id="chatbtn" type="button" hidden aria-haspopup="dialog">Assistente</button>
+<div class="float-dock" aria-label="Atendimento rápido">
+  <button id="chatbtn" type="button" hidden aria-haspopup="dialog">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Assistente</span>
+  </button>
+  <a id="fab" href="#" target="_blank" rel="noopener">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+</div>
 <section id="chat" role="dialog" aria-label="Assistente virtual da loja" hidden>
   <header><b>ASSISTENTE DA LOJA</b><button type="button" id="chatx" aria-label="Fechar assistente">×</button></header>
   <div id="chatlog" role="log" aria-live="polite"></div>
@@ -163,7 +171,7 @@
   </div>
 </aside>
 
-<script src="./comum.js" defer></script>
-<script src="./loja.js" defer></script>
+<script src="./comum.js?v=3" defer></script>
+<script src="./loja.js?v=3" defer></script>
 </body>
 </html>

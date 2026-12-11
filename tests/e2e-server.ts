@@ -62,7 +62,7 @@ export const servidor = http.createServer(async (rq, rs) => {
   }
   let arquivo = path.join(raiz, "dist", url.pathname === "/" ? "index.html" : url.pathname);
   if (!arquivo.startsWith(path.join(raiz, "dist")) || !fs.existsSync(arquivo) || fs.statSync(arquivo).isDirectory()) { rs.writeHead(404); return rs.end("404"); }
-  rs.writeHead(200, { "content-type": tipos[path.extname(arquivo)] || "application/octet-stream" });
+  rs.writeHead(200, { "content-type": tipos[path.extname(arquivo)] || "application/octet-stream", "cache-control": "no-store" });
   rs.end(fs.readFileSync(arquivo));
 });
 
