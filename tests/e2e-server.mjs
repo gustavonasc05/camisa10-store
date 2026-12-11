@@ -1,5 +1,5 @@
 // Servidor local para testar o site no navegador, SEM internet e SEM chaves reais:
-// serve public/, roteia /api/* para as funções do Netlify e simula Mercado Pago, Melhor Envio, Resend e Claude.
+// serve public/, roteia /api/* para as funções em server/ e simula Mercado Pago, Melhor Envio, Resend e Claude.
 // Uso:  node tests/e2e-server.mjs [porta]
 import http from "node:http";
 import fs from "node:fs";
@@ -42,8 +42,8 @@ globalThis.fetch = async (url, opts = {}) => {
 };
 
 const handlers = new Map();
-for (const f of fs.readdirSync(path.join(raiz, "netlify/functions"))) {
-  const mod = await import(pathToFileURL(path.join(raiz, "netlify/functions", f)).href);
+for (const f of fs.readdirSync(path.join(raiz, "server/functions"))) {
+  const mod = await import(pathToFileURL(path.join(raiz, "server/functions", f)).href);
   for (const p of [].concat(mod.config?.path || [])) handlers.set(p, mod.default);
 }
 

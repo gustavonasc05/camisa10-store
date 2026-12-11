@@ -52,16 +52,16 @@ const req = (caminho, { metodo = "GET", corpo, ip = "1.1.1.1", headers = {} } = 
   });
 const lerJ = async (r) => ({ ...(await r.json()), http: r.status });
 
-const { calcularCotacao } = await import("../netlify/lib/quote.js");
-const { default: cotacao } = await import("../netlify/functions/cotacao.mjs");
-const { default: pedido } = await import("../netlify/functions/pedido.mjs");
-const { default: webhook } = await import("../netlify/functions/mp-webhook.mjs");
-const { default: rastreio } = await import("../netlify/functions/rastreio.mjs");
-const { default: admin } = await import("../netlify/functions/admin.mjs");
-const { default: avaliacoes } = await import("../netlify/functions/avaliacoes.mjs");
-const { default: chat, prepararMensagens, limparResposta } = await import("../netlify/functions/chat.mjs");
-const { default: busca, lerResultado } = await import("../netlify/functions/busca.mjs");
-const { catalog } = await import("../netlify/lib/catalog.js");
+const { calcularCotacao } = await import("../server/lib/quote.js");
+const { default: cotacao } = await import("../server/functions/cotacao.mjs");
+const { default: pedido } = await import("../server/functions/pedido.mjs");
+const { default: webhook } = await import("../server/functions/mp-webhook.mjs");
+const { default: rastreio } = await import("../server/functions/rastreio.mjs");
+const { default: admin } = await import("../server/functions/admin.mjs");
+const { default: avaliacoes } = await import("../server/functions/avaliacoes.mjs");
+const { default: chat, prepararMensagens, limparResposta } = await import("../server/functions/chat.mjs");
+const { default: busca, lerResultado } = await import("../server/functions/busca.mjs");
+const { catalog } = await import("../server/lib/catalog.js");
 
 let n = 0;
 async function teste(nome, fn) {
@@ -204,7 +204,7 @@ await teste("rastreio exige número + e-mail e não expõe endereço", async () 
   assert.equal((await q("C10-000000000000", "maria@exemplo.com")).status, 404);
   const r = await lerJ(await q(pedidoId.toLowerCase(), " MARIA@exemplo.com "));
   assert.equal(r.http, 200);
-  assert.equal(r.itens[0].nome, "Furacão do Norte");
+  assert.equal(r.itens[0].nome, catalog.products[0].n);
   assert.equal(r.status, "pago"); // situação do pedido (vem no corpo da resposta)
   assert.ok(!JSON.stringify(r).includes("Paulista") && !JSON.stringify(r).includes("98888"));
 });
@@ -267,7 +267,7 @@ await teste("chat chama a Claude API com chave no servidor, modelo e versão cor
   assert.ok(corpo.max_tokens <= 500);
   assert.ok(!("temperature" in corpo) && !("top_p" in corpo) && !("top_k" in corpo));
   assert.match(corpo.system, /CATÁLOGO ATUAL/);
-  assert.match(corpo.system, /#3 Leões da Serra — Mandante — R\$ 239,90/);
+  assert.ok(corpo.system.includes(`#3 ${catalog.products[2].n} — Mandante — R$ 239,90`));
   assert.equal(corpo.messages[0].role, "user");
 });
 await teste("chat respeita o limite por visitante", async () => {
@@ -297,8 +297,8 @@ await teste("sem chave da Claude API o assistente fica indisponível sem quebrar
 
 
 console.log("Status, SEO e extras");
-const { default: status } = await import("../netlify/functions/status.mjs");
-const { default: seo } = await import("../netlify/functions/seo.mjs");
+const { default: status } = await import("../server/functions/status.mjs");
+const { default: seo } = await import("../server/functions/seo.mjs");
 const { gerar, limparTexto, pedido: pedidoDescricao } = await import("../scripts/gerar-descricoes.mjs");
 await teste("/api/status informa o que está configurado, sem vazar chaves", async () => {
   const r = await (await status(req("/api/status"))).json();

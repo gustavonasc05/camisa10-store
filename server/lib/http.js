@@ -26,6 +26,8 @@ export async function lerJson(req, limite = 20_000) {
 export function ipDe(req) {
   const h = req.headers;
   return (
+    h.get("x-vercel-forwarded-for")?.split(",")[0].trim() ||
+    h.get("x-real-ip") ||
     h.get("x-nf-client-connection-ip") ||
     (h.get("x-forwarded-for") || "").split(",")[0].trim() ||
     "desconhecido"

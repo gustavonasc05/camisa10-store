@@ -39,7 +39,7 @@
  "products": [
   {
    "id": 1,
-   "n": "Furacão do Norte",
+   "n": "Flamengo",
    "k": "Mandante",
    "p": 249.9,
    "a": "#c8102e",
@@ -49,11 +49,19 @@
    "cor": [
     "vermelho",
     "preto"
-   ]
+   ],
+   "clube": "Flamengo",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/5w0tei1753637451.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/syptwx1473538074.png"
   },
   {
    "id": 2,
-   "n": "Furacão do Norte",
+   "n": "Palmeiras",
    "k": "Visitante",
    "p": 249.9,
    "a": "#f4f4f0",
@@ -62,11 +70,19 @@
    "cor": [
     "branco",
     "vermelho"
-   ]
+   ],
+   "clube": "Palmeiras",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "Puma",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/oswyld1749485127.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/vsqwqp1473538105.png"
   },
   {
    "id": 3,
-   "n": "Leões da Serra",
+   "n": "Corinthians",
    "k": "Mandante",
    "p": 239.9,
    "a": "#0b3d91",
@@ -75,11 +91,19 @@
    "cor": [
     "azul",
     "branco"
-   ]
+   ],
+   "clube": "Corinthians",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "Nike",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/5b7nve1767285372.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/vvuvps1473538042.png"
   },
   {
    "id": 4,
-   "n": "Estrela Verde",
+   "n": "São Paulo",
    "k": "Mandante",
    "p": 259.9,
    "a": "#0a7d3e",
@@ -89,11 +113,19 @@
    "cor": [
     "verde",
     "amarelo"
-   ]
+   ],
+   "clube": "São Paulo",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "New Balance",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/ghoakb1749479993.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/sxpupx1473538135.png"
   },
   {
    "id": 5,
-   "n": "Tubarões do Cais",
+   "n": "Botafogo",
    "k": "Visitante",
    "p": 229.9,
    "a": "#101820",
@@ -102,11 +134,19 @@
    "cor": [
     "preto",
     "turquesa"
-   ]
+   ],
+   "clube": "Botafogo",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "Reebok",
+   "versao": "Torcedor",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/odi29w1763909881.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/bs5mbw1733004596.png"
   },
   {
    "id": 6,
-   "n": "Aurora FC",
+   "n": "Atlético-MG Clássica",
    "k": "Retrô",
    "p": 289.9,
    "a": "#f2a900",
@@ -116,11 +156,19 @@
    "cor": [
     "amarelo",
     "preto"
-   ]
+   ],
+   "clube": "Atlético-MG",
+   "cat": "Retrô",
+   "temporada": "Retrô",
+   "fabricante": "Adidas",
+   "versao": "Retrô",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/adawrb1754425091.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/x5lixs1743742872.png"
   },
   {
    "id": 7,
-   "n": "Trovão Azul",
+   "n": "Grêmio Clássica",
    "k": "Retrô",
    "p": 279.9,
    "a": "#58a6e8",
@@ -130,11 +178,19 @@
    "cor": [
     "azul claro",
     "branco"
-   ]
+   ],
+   "clube": "Grêmio",
+   "cat": "Retrô",
+   "temporada": "Retrô",
+   "fabricante": "Umbro",
+   "versao": "Retrô",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/k9xr921793611417.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/uvpwyt1473538089.png"
   },
   {
    "id": 8,
-   "n": "Maré Alta",
+   "n": "Internacional",
    "k": "Mandante",
    "p": 244.9,
    "a": "#6a1b9a",
@@ -143,11 +199,19 @@
    "cor": [
     "roxo",
     "branco"
-   ]
+   ],
+   "clube": "Internacional",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Torcedor",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/0gcgsi1749400299.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/c3b8wq1795669610.png"
   },
   {
    "id": 9,
-   "n": "Corsários do Rio",
+   "n": "Real Madrid",
    "k": "Mandante",
    "p": 239.9,
    "a": "#111111",
@@ -157,11 +221,19 @@
    "cor": [
     "preto",
     "vermelho"
-   ]
+   ],
+   "clube": "Real Madrid",
+   "cat": "Clubes internacionais",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/ypy5c71795728628.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/vwvwrw1473502969.png"
   },
   {
    "id": 10,
-   "n": "Raio Dourado",
+   "n": "Barcelona",
    "k": "Mandante",
    "p": 249.9,
    "a": "#ffd400",
@@ -171,11 +243,19 @@
    "cor": [
     "amarelo",
     "preto"
-   ]
+   ],
+   "clube": "Barcelona",
+   "cat": "Clubes internacionais",
+   "temporada": "24/25",
+   "fabricante": "Nike",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/8d0owu1794572729.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/wq9sir1639406443.png"
   },
   {
    "id": 11,
-   "n": "Guardiões do Cerrado",
+   "n": "Liverpool",
    "k": "Mandante",
    "p": 234.9,
    "a": "#1b5e20",
@@ -184,11 +264,19 @@
    "cor": [
     "verde",
     "branco"
-   ]
+   ],
+   "clube": "Liverpool",
+   "cat": "Clubes internacionais",
+   "temporada": "24/25",
+   "fabricante": "Nike",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/xcqwib1789053497.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/kfaher1737969724.png"
   },
   {
    "id": 12,
-   "n": "Leões da Serra",
+   "n": "Manchester City",
    "k": "Visitante",
    "p": 239.9,
    "a": "#ffffff",
@@ -198,11 +286,19 @@
    "cor": [
     "branco",
     "azul"
-   ]
+   ],
+   "clube": "Manchester City",
+   "cat": "Clubes internacionais",
+   "temporada": "24/25",
+   "fabricante": "Puma",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/8hmy511789121464.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/vwpvry1467462651.png"
   },
   {
    "id": 13,
-   "n": "Estrela Verde",
+   "n": "Arsenal",
    "k": "Visitante",
    "p": 259.9,
    "a": "#f4f4f0",
@@ -212,11 +308,19 @@
    "cor": [
     "branco",
     "verde"
-   ]
+   ],
+   "clube": "Arsenal",
+   "cat": "Clubes internacionais",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Torcedor",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/fwav4f1752100996.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/uyhbfe1612467038.png"
   },
   {
    "id": 14,
-   "n": "Corsários do Rio",
+   "n": "Bayern de Munique",
    "k": "Visitante",
    "p": 239.9,
    "a": "#e4002b",
@@ -225,11 +329,19 @@
    "cor": [
     "vermelho",
     "preto"
-   ]
+   ],
+   "clube": "Bayern de Munique",
+   "cat": "Clubes internacionais",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Torcedor",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/c8lpxc1753443030.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/01ogkh1716960412.png"
   },
   {
    "id": 15,
-   "n": "Maré Alta",
+   "n": "Brasil",
    "k": "Visitante",
    "p": 244.9,
    "a": "#f4f4f0",
@@ -238,11 +350,19 @@
    "cor": [
     "branco",
     "roxo"
-   ]
+   ],
+   "clube": "Brasil",
+   "cat": "Seleções",
+   "temporada": "24/25",
+   "fabricante": "Nike",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/hi6ehj1781016313.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/jl6dip1726167280.png"
   },
   {
    "id": 16,
-   "n": "Raio Dourado",
+   "n": "Argentina Clássica",
    "k": "Retrô",
    "p": 289.9,
    "a": "#ffd400",
@@ -252,11 +372,19 @@
    "cor": [
     "amarelo",
     "preto"
-   ]
+   ],
+   "clube": "Argentina",
+   "cat": "Retrô",
+   "temporada": "Retrô",
+   "fabricante": "Adidas",
+   "versao": "Retrô",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/cjspqb1781016115.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/3zplhu1726167477.png"
   },
   {
    "id": 17,
-   "n": "Corsários do Rio",
+   "n": "Alemanha Clássica",
    "k": "Retrô",
    "p": 279.9,
    "a": "#111111",
@@ -265,11 +393,19 @@
    "cor": [
     "preto",
     "vermelho"
-   ]
+   ],
+   "clube": "Alemanha",
+   "cat": "Retrô",
+   "temporada": "Retrô",
+   "fabricante": "Adidas",
+   "versao": "Retrô",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/y2brdh1781016680.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/1xysi51726167152.png"
   },
   {
    "id": 18,
-   "n": "Guardiões do Cerrado",
+   "n": "Inglaterra Clássica",
    "k": "Retrô",
    "p": 284.9,
    "a": "#ffffff",
@@ -278,11 +414,19 @@
    "cor": [
     "branco",
     "verde"
-   ]
+   ],
+   "clube": "Inglaterra",
+   "cat": "Retrô",
+   "temporada": "Retrô",
+   "fabricante": "Nike",
+   "versao": "Retrô",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/ozk54j1780649351.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/vf5ttc1726166739.png"
   },
   {
    "id": 19,
-   "n": "Furacão do Norte",
+   "n": "Flamengo",
    "k": "Manga longa",
    "p": 269.9,
    "a": "#c8102e",
@@ -291,11 +435,19 @@
    "cor": [
     "vermelho",
     "preto"
-   ]
+   ],
+   "clube": "Flamengo",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/5w0tei1753637451.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/syptwx1473538074.png"
   },
   {
    "id": 20,
-   "n": "Leões da Serra",
+   "n": "Palmeiras",
    "k": "Manga longa",
    "p": 259.9,
    "a": "#0b3d91",
@@ -304,11 +456,19 @@
    "cor": [
     "azul",
     "branco"
-   ]
+   ],
+   "clube": "Palmeiras",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "Puma",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/oswyld1749485127.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/vsqwqp1473538105.png"
   },
   {
    "id": 21,
-   "n": "Aurora FC",
+   "n": "Corinthians",
    "k": "Manga longa",
    "p": 269.9,
    "a": "#f2a900",
@@ -317,11 +477,19 @@
    "cor": [
     "amarelo",
     "preto"
-   ]
+   ],
+   "clube": "Corinthians",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "Nike",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/5b7nve1767285372.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/vvuvps1473538042.png"
   },
   {
    "id": 22,
-   "n": "Trovão Azul",
+   "n": "São Paulo",
    "k": "Manga longa",
    "p": 259.9,
    "a": "#f4f4f0",
@@ -330,11 +498,19 @@
    "cor": [
     "branco",
     "azul claro"
-   ]
+   ],
+   "clube": "São Paulo",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "New Balance",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/ghoakb1749479993.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/sxpupx1473538135.png"
   },
   {
    "id": 23,
-   "n": "Furacão do Norte",
+   "n": "Botafogo",
    "k": "Conjunto",
    "p": 329.9,
    "a": "#c8102e",
@@ -345,11 +521,19 @@
    "cor": [
     "vermelho",
     "preto"
-   ]
+   ],
+   "clube": "Botafogo",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "Reebok",
+   "versao": "Jogador",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/odi29w1763909881.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/bs5mbw1733004596.png"
   },
   {
    "id": 24,
-   "n": "Leões da Serra",
+   "n": "Atlético-MG",
    "k": "Conjunto",
    "p": 319.9,
    "a": "#0b3d91",
@@ -359,11 +543,19 @@
    "cor": [
     "azul",
     "branco"
-   ]
+   ],
+   "clube": "Atlético-MG",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Jogador",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/adawrb1754425091.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/x5lixs1743742872.png"
   },
   {
    "id": 25,
-   "n": "Estrela Verde",
+   "n": "Grêmio",
    "k": "Conjunto",
    "p": 339.9,
    "a": "#0a7d3e",
@@ -374,11 +566,19 @@
    "cor": [
     "verde",
     "amarelo"
-   ]
+   ],
+   "clube": "Grêmio",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "Umbro",
+   "versao": "Jogador",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/k9xr921793611417.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/uvpwyt1473538089.png"
   },
   {
    "id": 26,
-   "n": "Tubarões do Cais",
+   "n": "Internacional",
    "k": "Conjunto",
    "p": 309.9,
    "a": "#101820",
@@ -388,11 +588,19 @@
    "cor": [
     "preto",
     "turquesa"
-   ]
+   ],
+   "clube": "Internacional",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Jogador",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/0gcgsi1749400299.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/c3b8wq1795669610.png"
   },
   {
    "id": 27,
-   "n": "Maré Alta",
+   "n": "Real Madrid",
    "k": "Conjunto",
    "p": 319.9,
    "a": "#6a1b9a",
@@ -402,11 +610,19 @@
    "cor": [
     "roxo",
     "branco"
-   ]
+   ],
+   "clube": "Real Madrid",
+   "cat": "Clubes internacionais",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Jogador",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/ypy5c71795728628.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/vwvwrw1473502969.png"
   },
   {
    "id": 28,
-   "n": "Muralha",
+   "n": "Barcelona",
    "k": "Goleiro",
    "p": 219.9,
    "a": "#ff6a00",
@@ -415,11 +631,19 @@
    "cor": [
     "laranja",
     "preto"
-   ]
+   ],
+   "clube": "Barcelona",
+   "cat": "Clubes internacionais",
+   "temporada": "24/25",
+   "fabricante": "Nike",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/8d0owu1794572729.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/wq9sir1639406443.png"
   },
   {
    "id": 29,
-   "n": "Muralha",
+   "n": "Liverpool",
    "k": "Goleiro",
    "p": 219.9,
    "a": "#1fb5ad",
@@ -428,11 +652,19 @@
    "cor": [
     "turquesa",
     "azul claro"
-   ]
+   ],
+   "clube": "Liverpool",
+   "cat": "Clubes internacionais",
+   "temporada": "24/25",
+   "fabricante": "Nike",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/xcqwib1789053497.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/kfaher1737969724.png"
   },
   {
    "id": 30,
-   "n": "Muralha",
+   "n": "Manchester City",
    "k": "Goleiro",
    "p": 219.9,
    "a": "#7be000",
@@ -441,11 +673,19 @@
    "cor": [
     "verde",
     "preto"
-   ]
+   ],
+   "clube": "Manchester City",
+   "cat": "Clubes internacionais",
+   "temporada": "24/25",
+   "fabricante": "Puma",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/8hmy511789121464.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/vwpvry1467462651.png"
   },
   {
    "id": 31,
-   "n": "Sol Nascente",
+   "n": "Arsenal",
    "k": "Mandante",
    "p": 239.9,
    "a": "#ff8c00",
@@ -455,11 +695,19 @@
    "cor": [
     "laranja",
     "branco"
-   ]
+   ],
+   "clube": "Arsenal",
+   "cat": "Clubes internacionais",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Torcedor",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/fwav4f1752100996.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/uyhbfe1612467038.png"
   },
   {
    "id": 32,
-   "n": "Jaguar Negro",
+   "n": "Bayern de Munique",
    "k": "Mandante",
    "p": 249.9,
    "a": "#111111",
@@ -469,11 +717,19 @@
    "cor": [
     "preto",
     "amarelo"
-   ]
+   ],
+   "clube": "Bayern de Munique",
+   "cat": "Clubes internacionais",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Torcedor",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/c8lpxc1753443030.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/01ogkh1716960412.png"
   },
   {
    "id": 33,
-   "n": "Vento Sul",
+   "n": "Brasil",
    "k": "Mandante",
    "p": 234.9,
    "a": "#00a3e0",
@@ -482,11 +738,19 @@
    "cor": [
     "azul claro",
     "branco"
-   ]
+   ],
+   "clube": "Brasil",
+   "cat": "Seleções",
+   "temporada": "24/25",
+   "fabricante": "Nike",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/hi6ehj1781016313.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/jl6dip1726167280.png"
   },
   {
    "id": 34,
-   "n": "Cometa",
+   "n": "Argentina",
    "k": "Mandante",
    "p": 239.9,
    "a": "#b71c1c",
@@ -495,11 +759,19 @@
    "cor": [
     "vermelho",
     "branco"
-   ]
+   ],
+   "clube": "Argentina",
+   "cat": "Seleções",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/cjspqb1781016115.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/3zplhu1726167477.png"
   },
   {
    "id": 35,
-   "n": "Sol Nascente",
+   "n": "Alemanha",
    "k": "Visitante",
    "p": 239.9,
    "a": "#ffffff",
@@ -508,11 +780,19 @@
    "cor": [
     "branco",
     "laranja"
-   ]
+   ],
+   "clube": "Alemanha",
+   "cat": "Seleções",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Torcedor",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/y2brdh1781016680.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/1xysi51726167152.png"
   },
   {
    "id": 36,
-   "n": "Jaguar Negro",
+   "n": "Inglaterra",
    "k": "Visitante",
    "p": 249.9,
    "a": "#ffd400",
@@ -521,11 +801,19 @@
    "cor": [
     "amarelo",
     "preto"
-   ]
+   ],
+   "clube": "Inglaterra",
+   "cat": "Seleções",
+   "temporada": "24/25",
+   "fabricante": "Nike",
+   "versao": "Torcedor",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/ozk54j1780649351.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/vf5ttc1726166739.png"
   },
   {
    "id": 37,
-   "n": "Vento Sul",
+   "n": "Flamengo",
    "k": "Visitante",
    "p": 234.9,
    "a": "#ffffff",
@@ -534,11 +822,19 @@
    "cor": [
     "branco",
     "azul claro"
-   ]
+   ],
+   "clube": "Flamengo",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/5w0tei1753637451.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/syptwx1473538074.png"
   },
   {
    "id": 38,
-   "n": "Vento Sul",
+   "n": "Palmeiras Clássica",
    "k": "Retrô",
    "p": 279.9,
    "a": "#00a3e0",
@@ -547,11 +843,19 @@
    "cor": [
     "azul claro",
     "branco"
-   ]
+   ],
+   "clube": "Palmeiras",
+   "cat": "Retrô",
+   "temporada": "Retrô",
+   "fabricante": "Puma",
+   "versao": "Retrô",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/oswyld1749485127.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/vsqwqp1473538105.png"
   },
   {
    "id": 39,
-   "n": "Cometa",
+   "n": "Corinthians Clássica",
    "k": "Retrô",
    "p": 284.9,
    "a": "#b71c1c",
@@ -561,11 +865,19 @@
    "cor": [
     "vermelho",
     "branco"
-   ]
+   ],
+   "clube": "Corinthians",
+   "cat": "Retrô",
+   "temporada": "Retrô",
+   "fabricante": "Nike",
+   "versao": "Retrô",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/5b7nve1767285372.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/vvuvps1473538042.png"
   },
   {
    "id": 40,
-   "n": "Sol Nascente",
+   "n": "São Paulo Clássica",
    "k": "Retrô",
    "p": 279.9,
    "a": "#ff8c00",
@@ -574,11 +886,19 @@
    "cor": [
     "laranja",
     "preto"
-   ]
+   ],
+   "clube": "São Paulo",
+   "cat": "Retrô",
+   "temporada": "Retrô",
+   "fabricante": "New Balance",
+   "versao": "Retrô",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/ghoakb1749479993.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/sxpupx1473538135.png"
   },
   {
    "id": 41,
-   "n": "Jaguar Negro",
+   "n": "Botafogo",
    "k": "Manga longa",
    "p": 269.9,
    "a": "#111111",
@@ -587,11 +907,19 @@
    "cor": [
     "preto",
     "amarelo"
-   ]
+   ],
+   "clube": "Botafogo",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "Reebok",
+   "versao": "Torcedor",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/odi29w1763909881.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/bs5mbw1733004596.png"
   },
   {
    "id": 42,
-   "n": "Sol Nascente",
+   "n": "Atlético-MG",
    "k": "Manga longa",
    "p": 259.9,
    "a": "#ffffff",
@@ -600,11 +928,19 @@
    "cor": [
     "branco",
     "laranja"
-   ]
+   ],
+   "clube": "Atlético-MG",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Torcedor",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/adawrb1754425091.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/x5lixs1743742872.png"
   },
   {
    "id": 43,
-   "n": "Estrela Verde",
+   "n": "Grêmio",
    "k": "Manga longa",
    "p": 269.9,
    "a": "#0a7d3e",
@@ -613,11 +949,19 @@
    "cor": [
     "verde",
     "branco"
-   ]
+   ],
+   "clube": "Grêmio",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "Umbro",
+   "versao": "Torcedor",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/k9xr921793611417.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/uvpwyt1473538089.png"
   },
   {
    "id": 44,
-   "n": "Jaguar Negro",
+   "n": "Internacional",
    "k": "Conjunto",
    "p": 339.9,
    "a": "#111111",
@@ -628,11 +972,19 @@
    "cor": [
     "preto",
     "amarelo"
-   ]
+   ],
+   "clube": "Internacional",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Jogador",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/0gcgsi1749400299.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/c3b8wq1795669610.png"
   },
   {
    "id": 45,
-   "n": "Vento Sul",
+   "n": "Real Madrid",
    "k": "Conjunto",
    "p": 319.9,
    "a": "#00a3e0",
@@ -642,11 +994,19 @@
    "cor": [
     "azul claro",
     "branco"
-   ]
+   ],
+   "clube": "Real Madrid",
+   "cat": "Clubes internacionais",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Jogador",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/ypy5c71795728628.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/vwvwrw1473502969.png"
   },
   {
    "id": 46,
-   "n": "Cometa",
+   "n": "Barcelona",
    "k": "Conjunto",
    "p": 319.9,
    "a": "#b71c1c",
@@ -656,11 +1016,19 @@
    "cor": [
     "vermelho",
     "branco"
-   ]
+   ],
+   "clube": "Barcelona",
+   "cat": "Clubes internacionais",
+   "temporada": "24/25",
+   "fabricante": "Nike",
+   "versao": "Jogador",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/8d0owu1794572729.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/wq9sir1639406443.png"
   },
   {
    "id": 47,
-   "n": "Muralha",
+   "n": "Liverpool",
    "k": "Goleiro",
    "p": 219.9,
    "a": "#ffd400",
@@ -669,11 +1037,19 @@
    "cor": [
     "amarelo",
     "preto"
-   ]
+   ],
+   "clube": "Liverpool",
+   "cat": "Clubes internacionais",
+   "temporada": "24/25",
+   "fabricante": "Nike",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/xcqwib1789053497.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/kfaher1737969724.png"
   },
   {
    "id": 48,
-   "n": "Muralha",
+   "n": "Manchester City",
    "k": "Goleiro",
    "p": 219.9,
    "a": "#e91e63",
@@ -682,11 +1058,19 @@
    "cor": [
     "rosa",
     "preto"
-   ]
+   ],
+   "clube": "Manchester City",
+   "cat": "Clubes internacionais",
+   "temporada": "24/25",
+   "fabricante": "Puma",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/8hmy511789121464.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/vwpvry1467462651.png"
   },
   {
    "id": 49,
-   "n": "Furacão do Norte",
+   "n": "Arsenal",
    "k": "Treino",
    "p": 149.9,
    "a": "#2b2b2b",
@@ -696,11 +1080,19 @@
    "cor": [
     "preto",
     "vermelho"
-   ]
+   ],
+   "clube": "Arsenal",
+   "cat": "Clubes internacionais",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Torcedor",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/fwav4f1752100996.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/uyhbfe1612467038.png"
   },
   {
    "id": 50,
-   "n": "Leões da Serra",
+   "n": "Bayern de Munique",
    "k": "Treino",
    "p": 149.9,
    "a": "#0b3d91",
@@ -710,11 +1102,19 @@
    "cor": [
     "azul",
     "azul claro"
-   ]
+   ],
+   "clube": "Bayern de Munique",
+   "cat": "Clubes internacionais",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Torcedor",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/c8lpxc1753443030.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/01ogkh1716960412.png"
   },
   {
    "id": 51,
-   "n": "Estrela Verde",
+   "n": "Brasil",
    "k": "Treino",
    "p": 149.9,
    "a": "#0a7d3e",
@@ -723,11 +1123,19 @@
    "cor": [
     "verde",
     "amarelo"
-   ]
+   ],
+   "clube": "Brasil",
+   "cat": "Seleções",
+   "temporada": "24/25",
+   "fabricante": "Nike",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/hi6ehj1781016313.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/jl6dip1726167280.png"
   },
   {
    "id": 52,
-   "n": "Jaguar Negro",
+   "n": "Argentina",
    "k": "Treino",
    "p": 149.9,
    "a": "#111111",
@@ -737,11 +1145,19 @@
    "cor": [
     "preto",
     "amarelo"
-   ]
+   ],
+   "clube": "Argentina",
+   "cat": "Seleções",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/cjspqb1781016115.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/3zplhu1726167477.png"
   },
   {
    "id": 53,
-   "n": "Vento Sul",
+   "n": "Alemanha",
    "k": "Treino",
    "p": 149.9,
    "a": "#ffffff",
@@ -750,11 +1166,19 @@
    "cor": [
     "branco",
     "azul claro"
-   ]
+   ],
+   "clube": "Alemanha",
+   "cat": "Seleções",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Torcedor",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/y2brdh1781016680.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/1xysi51726167152.png"
   },
   {
    "id": 54,
-   "n": "Cometa",
+   "n": "Inglaterra",
    "k": "Treino",
    "p": 149.9,
    "a": "#b71c1c",
@@ -763,11 +1187,19 @@
    "cor": [
     "vermelho",
     "preto"
-   ]
+   ],
+   "clube": "Inglaterra",
+   "cat": "Seleções",
+   "temporada": "24/25",
+   "fabricante": "Nike",
+   "versao": "Torcedor",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/ozk54j1780649351.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/vf5ttc1726166739.png"
   },
   {
    "id": 55,
-   "n": "Furacão do Norte",
+   "n": "Flamengo",
    "k": "Infantil",
    "p": 179.9,
    "a": "#c8102e",
@@ -777,11 +1209,19 @@
    "cor": [
     "vermelho",
     "preto"
-   ]
+   ],
+   "clube": "Flamengo",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/5w0tei1753637451.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/syptwx1473538074.png"
   },
   {
    "id": 56,
-   "n": "Leões da Serra",
+   "n": "Palmeiras",
    "k": "Infantil",
    "p": 179.9,
    "a": "#0b3d91",
@@ -790,11 +1230,19 @@
    "cor": [
     "azul",
     "branco"
-   ]
+   ],
+   "clube": "Palmeiras",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "Puma",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/oswyld1749485127.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/vsqwqp1473538105.png"
   },
   {
    "id": 57,
-   "n": "Estrela Verde",
+   "n": "Corinthians",
    "k": "Infantil",
    "p": 179.9,
    "a": "#0a7d3e",
@@ -804,11 +1252,19 @@
    "cor": [
     "verde",
     "amarelo"
-   ]
+   ],
+   "clube": "Corinthians",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "Nike",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/5b7nve1767285372.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/vvuvps1473538042.png"
   },
   {
    "id": 58,
-   "n": "Tubarões do Cais",
+   "n": "São Paulo",
    "k": "Infantil",
    "p": 179.9,
    "a": "#101820",
@@ -817,11 +1273,19 @@
    "cor": [
     "preto",
     "turquesa"
-   ]
+   ],
+   "clube": "São Paulo",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "New Balance",
+   "versao": "Torcedor",
+   "origem": "estoque_proprio",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/ghoakb1749479993.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/sxpupx1473538135.png"
   },
   {
    "id": 59,
-   "n": "Sol Nascente",
+   "n": "Botafogo",
    "k": "Infantil",
    "p": 179.9,
    "a": "#ff8c00",
@@ -830,11 +1294,19 @@
    "cor": [
     "laranja",
     "branco"
-   ]
+   ],
+   "clube": "Botafogo",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "Reebok",
+   "versao": "Torcedor",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/odi29w1763909881.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/bs5mbw1733004596.png"
   },
   {
    "id": 60,
-   "n": "Vento Sul",
+   "n": "Atlético-MG",
    "k": "Infantil",
    "p": 179.9,
    "a": "#00a3e0",
@@ -843,7 +1315,22 @@
    "cor": [
     "azul claro",
     "branco"
-   ]
+   ],
+   "clube": "Atlético-MG",
+   "cat": "Clubes brasileiros",
+   "temporada": "24/25",
+   "fabricante": "Adidas",
+   "versao": "Torcedor",
+   "origem": "fornecedor",
+   "img": "https://r2.thesportsdb.com/images/media/team/equipment/adawrb1754425091.png",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/x5lixs1743742872.png"
   }
+ ],
+ "categorias": [
+  "Todas",
+  "Clubes brasileiros",
+  "Clubes internacionais",
+  "Seleções",
+  "Retrô"
  ]
 }

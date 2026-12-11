@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { perguntarClaude } from "../netlify/lib/claude.js";
+import { perguntarClaude } from "../server/lib/claude.js";
 
 const SISTEMA = `Você escreve descrições curtas de camisas de time para uma loja online brasileira. Escreva em português do Brasil, em 1 ou 2 frases (máximo 220 caracteres), tom simpático e direto.
 REGRAS: use SOMENTE as informações fornecidas (nome, modelo, cores e ficha). Nunca invente temporada, tecido, tecnologia, material, licenciamento, autenticidade, escudo, patrocinador, jogador ou qualquer detalhe que não esteja na ficha. Não prometa qualidade ou benefícios que não foram informados. Não use emojis, aspas, hashtags nem a palavra "oficial". Responda apenas com o texto da descrição.`;
