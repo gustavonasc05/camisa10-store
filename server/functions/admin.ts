@@ -9,7 +9,7 @@ import { enviarEmail } from "../lib/mail.ts";
 
 export default async (req) => {
   const senha = process.env.ADMIN_TOKEN;
-  if (!senha || senha.length < 12) return erro("Defina ADMIN_TOKEN (mínimo 12 caracteres) no Netlify.", 503);
+  if (!senha || senha.length < 12) return erro("Defina ADMIN_TOKEN (mínimo 12 caracteres) nas variáveis de ambiente.", 503);
 
   const chave = `admin:${ipHash(req)}`;
   if ((await contagem(chave)) >= LIMITES.adminTentativasPorDiaPorIp) return erro("Muitas tentativas. Volte amanhã.", 429);
@@ -35,7 +35,7 @@ export default async (req) => {
   const pedido = await lerJSON(store, id);
   if (!pedido) return erro("Pedido não encontrado.", 404);
 
-  let aviso = null;
+  let aviso: string | null = null;
   if (b.rastreio !== undefined) pedido.rastreio = limpar(b.rastreio, 40).toUpperCase() || null;
   if (b.status !== undefined) {
     if (!STATUS_PEDIDO.includes(b.status)) return erro("Status inválido.");

@@ -1,34 +1,38 @@
 {
   "name": "camisa10-store",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Loja de camisas de time (TypeScript + Vercel + Mercado Pago + Melhor Envio + TheSportsDB + Claude API)",
+  "description": "Loja de camisas de futebol (Next.js + TypeScript + PostgreSQL + Prisma + Mercado Pago + Melhor Envio + TheSportsDB)",
   "engines": {
-    "node": ">=24"
+    "node": ">=22"
   },
   "scripts": {
-    "dev": "node --env-file-if-exists=.env scripts/dev.ts",
-    "dev:vercel": "vercel dev",
+    "dev": "next dev -p 8888",
     "postinstall": "prisma generate",
-    "build": "prisma generate && node scripts/build.ts",
-    "typecheck": "tsc --noEmit && tsc -p tsconfig.client.json --noEmit",
+    "build": "prisma generate && next build",
+    "start": "next start -p 8888",
+    "typecheck": "tsc --noEmit",
     "test": "node tests/run.ts",
-    "preview": "npm run build && node tests/e2e-server.ts 8888",
     "descricoes": "node scripts/gerar-descricoes.ts",
     "sync:kits": "node scripts/sync-kits.ts",
     "db:up": "docker compose up -d",
     "db:down": "docker compose down",
     "db:push": "prisma db push",
-    "db:seed": "node prisma/seed.ts",
+    "db:seed": "node --env-file=.env prisma/seed.ts",
     "db:studio": "prisma studio"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "next": "^15.5.14",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
   },
   "devDependencies": {
     "@types/node": "^25.6.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
     "prisma": "^6.19.3",
     "typescript": "^6.0.2"
-  },
-  "dependencies": {
-    "@prisma/client": "^6.19.3"
   }
 }

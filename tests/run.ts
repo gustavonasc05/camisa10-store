@@ -103,7 +103,7 @@ await teste("abaixo do mínimo cobra frete e informa quanto falta", async () => 
   assert.equal(c.total, 14990 + 2200);
 });
 await teste("preço custom_price do Melhor Envio vale mais que price; serviço com erro é ignorado", async () => {
-  const c = await calcularCotacao({ itens: [{ id: 49, z: "P", q: 1 }], cep: "01310100" });
+  const c: any = await calcularCotacao({ itens: [{ id: 49, z: "P", q: 1 }], cep: "01310100" });
   assert.deepEqual(c.fretes.map((f) => f.id), ["me-1", "me-2"]);
   assert.equal(c.fretes[1].preco, 3550);
   assert.equal(c.fretes[0].prazo, 9);
@@ -122,13 +122,13 @@ await teste("payload enviado ao Melhor Envio (CEPs, medidas, quantidade)", async
 await teste("cupom percentual, mínimo e validade", async () => {
   const cupons = { OFF10: { tipo: "pct", valor: 10, minimo: 0 }, GRANDE: { tipo: "pct", valor: 5, minimo: 1000 }, VELHO: { tipo: "pct", valor: 10, ate: "2020-01-01" }, FRETE: { tipo: "frete" } };
   const base = { itens: [{ id: 49, z: "P", q: 1 }] };
-  const a = await calcularCotacao({ ...base, cupom: " off10 " }, { cupons });
+  const a: any = await calcularCotacao({ ...base, cupom: " off10 " }, { cupons });
   assert.equal(a.cupom.codigo, "OFF10");
   assert.equal(a.desconto, 1499);
   assert.equal(a.subtotalComDesconto, 14990 - 1499);
-  assert.match((await calcularCotacao({ ...base, cupom: "GRANDE" }, { cupons })).cupomErro, /a partir de R\$ 1000,00/);
-  assert.match((await calcularCotacao({ ...base, cupom: "VELHO" }, { cupons })).cupomErro, /expirou/);
-  assert.match((await calcularCotacao({ ...base, cupom: "NAOEXISTE" }, { cupons })).cupomErro, /inválido/);
+  assert.match((await calcularCotacao({ ...base, cupom: "GRANDE" }, { cupons })).cupomErro || "", /a partir de R\$ 1000,00/);
+  assert.match((await calcularCotacao({ ...base, cupom: "VELHO" }, { cupons })).cupomErro || "", /expirou/);
+  assert.match((await calcularCotacao({ ...base, cupom: "NAOEXISTE" }, { cupons })).cupomErro || "", /inválido/);
   const f = await calcularCotacao({ ...base, cupom: "FRETE", cep: "01310100", freteId: "me-1" }, { cupons });
   assert.equal(f.total, 14990);
 });
@@ -293,7 +293,7 @@ await teste("busca devolve só IDs reais, mesmo com JSON dentro de bloco de cód
   assert.equal((await busca(req("/api/busca", { metodo: "POST", ip: "11.0.0.1", corpo: { q: "a" } }))).status, 400);
   respostaClaude = () => "não sei";
   assert.equal((await busca(req("/api/busca", { metodo: "POST", ip: "11.0.0.1", corpo: { q: "camisa azul" } }))).status, 502);
-  assert.equal(lerResultado('{"ids":[1],"resumo":"x"}').ids[0], 1);
+  assert.equal(lerResultado('{"ids":[1],"resumo":"x"}')!.ids[0], 1);
 });
 await teste("sem chave da Claude API o assistente fica indisponível sem quebrar", async () => {
   const k = process.env.ANTHROPIC_API_KEY;
@@ -335,7 +335,7 @@ await teste("webhook aceita o número do pagamento em data_id na URL", async () 
 });
 await teste("gerador de descrições: só preenche as vazias, limpa o texto e não inventa fichas", async () => {
   const cat = { products: [{ id: 1, n: "A", k: "Mandante", cor: ["azul"], descricao: "Já existe e não deve mudar" }, { id: 2, n: "B", k: "Retrô", cor: ["verde", "branco"], ficha: "tecido dry-fit" }, { id: 3, n: "C", k: "Treino", cor: ["preto"] }] };
-  const vistos = [];
+  const vistos: any[] = [];
   const perguntar = async ({ system, messages, maxTokens }) => { vistos.push({ system, user: messages[0].content, maxTokens }); return '  "Camisa retrô verde e branca em tecido dry-fit."  '; };
   const r = await gerar(cat, { perguntar });
   assert.deepEqual(r, { total: 2, feitos: 2 });

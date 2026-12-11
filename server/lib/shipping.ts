@@ -11,7 +11,7 @@ export const freteConfigurado = () =>
   Boolean(process.env.ME_TOKEN && process.env.ORIGEM_CEP) || Boolean(process.env.FRETE_FIXO);
 
 export async function cotarFrete({ cep, linhas }, fetchImpl = fetch) {
-  const opcoes = [];
+  const opcoes: Array<{ id: string; nome: string; preco: number; prazo: number | null }> = [];
 
   if (process.env.ME_TOKEN && process.env.ORIGEM_CEP) {
     try {

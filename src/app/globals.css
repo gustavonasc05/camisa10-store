@@ -1,0 +1,7 @@
+@import "../styles/estilo.css";
+@import "../styles/loja.css";
+
+:root {
+  --font-display: var(--font-archivo), "Archivo", system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-dm-sans), "DM Sans", system-ui, -apple-system, sans-serif;
+}

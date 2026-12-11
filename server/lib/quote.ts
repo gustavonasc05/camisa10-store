@@ -21,7 +21,7 @@ export async function calcularCotacao(
   { cotar = cotarFrete, agora = new Date(), cupons = CUPONS }: { cotar?: any; agora?: Date; cupons?: any } = {}
 ) {
   const v = validarItens(itens);
-  if (v.erro) return { erro: v.erro };
+  if (v.erro || !v.itens) return { erro: v.erro || "Itens inválidos." };
 
   const subtotal = v.itens.reduce((s, { p, q }) => s + centavos(p) * q, 0);
   const { cupom: cp, cupomErro } = aplicarCupom(cupom, subtotal, agora, cupons);
@@ -39,8 +39,8 @@ export async function calcularCotacao(
   const frete_gratis = (gratisAPartir > 0 && comDesconto >= gratisAPartir) || cp?.tipo === "frete";
   const freteGratisFaltam = gratisAPartir > 0 && !frete_gratis ? gratisAPartir - comDesconto : 0;
 
-  let fretes = [];
-  let freteErro = null;
+  let fretes: any[] = [];
+  let freteErro: string | null = null;
   if (cep !== undefined && cep !== null && String(cep) !== "") {
     if (!cepValido(cep)) freteErro = "CEP inválido.";
     else if (!freteConfigurado()) freteErro = "indisponivel";

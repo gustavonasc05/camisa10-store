@@ -20,9 +20,9 @@ export default async (req) => {
   if (!b) return erro("Pedido inválido.");
 
   const dados = validarCliente(b.cliente, b.endereco);
-  if (dados.erro) return erro(dados.erro);
+  if (dados.erro || !dados.cliente || !dados.endereco) return erro(dados.erro || "Dados inválidos.");
 
-  const cot = await calcularCotacao({ itens: b.itens, cupom: b.cupom, cep: dados.endereco.cep, freteId: b.frete });
+  const cot: any = await calcularCotacao({ itens: b.itens, cupom: b.cupom, cep: dados.endereco.cep, freteId: b.frete });
   if (cot.erro) return erro(cot.erro);
   if (cot.cupomErro) return erro(cot.cupomErro);
   if (!cot.freteSel) return erro("Escolha uma opção de frete e tente de novo.");

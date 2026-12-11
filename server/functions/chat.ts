@@ -8,7 +8,7 @@ import { SYSTEM_CHAT } from "../lib/prompts.ts";
 // Mantém só as últimas mensagens, com limite de tamanho, começando pelo cliente e alternando papéis.
 export function prepararMensagens(entrada) {
   if (!Array.isArray(entrada)) return [];
-  const saida = [];
+  const saida: Array<{ role: string; content: string }> = [];
   for (const m of entrada.slice(-12)) {
     const role = m?.role === "assistant" ? "assistant" : m?.role === "user" ? "user" : null;
     const texto = String(m?.content ?? "").replace(/\u0000/g, "").trim().slice(0, role === "user" ? 600 : 1500);
