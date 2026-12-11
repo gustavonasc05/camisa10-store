@@ -58,6 +58,7 @@
     setTimeout(function () {
       wrap.innerHTML = C.jersey(x, "h");
       wrap.setAttribute("data-v", x.id);
+      cap.setAttribute("data-v", x.id);
       cap.innerHTML = "<small>" + esc((x.clube || x.n) + " · " + (x.temporada || "24/25")) + "</small><strong>" + brl(x.p) + "</strong>";
       wrap.classList.remove("switching");
     }, 180);
@@ -67,8 +68,11 @@
   }
 
   function renderFilters() {
-    $("filters").innerHTML = KINDS.map(function (k) {
-      return '<button class="chip" data-k="' + esc(k) + '" aria-pressed="' + (k === filter) + '">' + esc(k) + "</button>";
+    var selEl = $("model-filter");
+    if (!selEl) return;
+    selEl.innerHTML = KINDS.map(function (k) {
+      var label = k === "Todos" ? "Todos os modelos" : k;
+      return '<option value="' + esc(k) + '"' + (k === filter ? " selected" : "") + ">" + esc(label) + "</option>";
     }).join("");
   }
 
@@ -413,6 +417,14 @@
   $("q").addEventListener("input", function () { limparIA(); renderGrid(); });
   $("q").addEventListener("keydown", function (e) { if (e.key === "Enter" && status.assistente && !$("ia").hidden && this.value.trim().split(/\s+/).length >= 4) { e.preventDefault(); buscarIA(); } });
   $("sort").addEventListener("change", renderGrid);
+  if ($("model-filter")) $("model-filter").addEventListener("change", function () { filter = this.value || "Todos"; limparIA(); renderGrid(); });
+  $("grid").addEventListener("mousemove", function (e) {
+    var art = (e.target as HTMLElement | null)?.closest("button.art") as HTMLElement | null;
+    if (!art) return;
+    var r = art.getBoundingClientRect();
+    art.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 100).toFixed(1) + "%");
+    art.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
+  });
   $("modal").addEventListener("click", function (e) { if (e.target === this) closeModal(); });
   $("chatform").addEventListener("submit", function (e) { e.preventDefault(); enviarChat($("chatin").value); });
 

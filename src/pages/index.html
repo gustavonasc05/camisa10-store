@@ -10,17 +10,15 @@
 <meta property="og:title" content="Camisa 10 Store — Vista o jogo">
 <meta property="og:description" content="Clubes brasileiros, internacionais, seleções e retrô. Pix, cartão em até 6x ou boleto com envio para todo o Brasil.">
 <meta property="og:locale" content="pt_BR">
-<meta name="theme-color" content="#090a0c">
+<meta name="theme-color" content="#0b0c0f">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Camisa 10 Store","description":"Loja online de camisas de futebol.","telephone":"+5591981000901","areaServed":"BR","priceRange":"R$ 149 – R$ 340","paymentAccepted":"Pix, cartão de crédito, boleto","currenciesAccepted":"BRL"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./estilo.css">
 <link rel="stylesheet" href="./loja.css">
 </head>
 <body>
-<div class="topbar" id="tb"></div>
-
 <header class="site-header">
   <div class="header-inner">
     <a class="logo" href="/">
@@ -58,6 +56,7 @@
         <a class="cta" href="#catalogo">Explorar coleção <span aria-hidden="true">→</span></a>
         <a class="cta-sec" href="/rastreio.html">Rastrear pedido</a>
       </div>
+      <div class="hero-note" id="tb"></div>
       <div class="hero-slides" id="hero-slides" role="group" aria-label="Destaques"></div>
     </div>
     <div class="hero-stage" id="hero-stage">
@@ -74,45 +73,57 @@
     <div class="cat-tabs" id="cat-tabs" role="group" aria-label="Filtrar por categoria"></div>
   </div>
 
-  <div class="bar" id="filters" role="group" aria-label="Filtrar por modelo"></div>
-
   <div class="tools">
     <input id="q" type="search" placeholder="Buscar clube, seleção, cor ou temporada..." aria-label="Buscar camisa" autocomplete="off" maxlength="200">
+    <select id="model-filter" aria-label="Filtrar por modelo"></select>
     <button class="ia" id="ia" type="button" hidden title="Descreva o que procura, por exemplo: camisa azul para presente até R$ 250">Busca inteligente</button>
-    <select id="sort" aria-label="Ordenar"><option value="">Ordem padrão</option><option value="a">Menor preço</option><option value="d">Maior preço</option><option value="n">Nome (A–Z)</option></select>
+    <select id="sort" aria-label="Ordenar"><option value="">Ordenar</option><option value="a">Menor preço</option><option value="d">Maior preço</option><option value="n">Nome (A–Z)</option></select>
     <span id="found" aria-live="polite"></span>
   </div>
   <div id="iaresumo" hidden aria-live="polite"></div>
 
   <div class="grid" id="grid"></div>
 
-  <div class="perks">
-    <div><h3>Estoque próprio + Curadoria</h3><p>Modelos mais procurados a pronta entrega e catálogo ampliado com fornecedores homologados.</p></div>
-    <div><h3>Envio para todo o Brasil</h3><p>Frete calculado na hora pelo CEP. Postagem em até 2 dias úteis após a confirmação.</p></div>
-    <div><h3>Troca facilitada</h3><p>Não serviu? Solicite a troca de tamanho em até 7 dias após o recebimento.</p></div>
-    <div><h3>Checkout Mercado Pago</h3><p>Pague com Pix, cartão em até 6x ou boleto em ambiente protegido.</p></div>
-  </div>
-
-  <section class="how">
-    <h2>Como funciona</h2>
-    <ol>
-      <li><b>Escolha</b> o clube, a versão e o tamanho. Toque na camisa para ver detalhes, origem, medidas e avaliações.</li>
-      <li><b>Adicione</b> ao carrinho, informe o CEP para calcular frete e prazo e aplique seu cupom, se tiver.</li>
-      <li><b>Pague</b> com Pix, cartão ou boleto pelo Mercado Pago, ou finalize pelo WhatsApp.</li>
-      <li><b>Acompanhe</b> seu pedido em tempo real na página Rastrear pedido.</li>
-    </ol>
+  <section class="trust-strip" aria-label="Diferenciais da loja">
+    <div class="trust-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+      <div><h3>Estoque próprio + Curadoria</h3><p>Pronta entrega nos mais pedidos e catálogo via fornecedores homologados.</p></div>
+    </div>
+    <div class="trust-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+      <div><h3>Envio nacional</h3><p>Frete por CEP na hora e postagem em até 2 dias úteis.</p></div>
+    </div>
+    <div class="trust-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 11 4-4-4-4"/><path d="M7 7h10a4 4 0 0 1 0 8h-1"/><path d="m21 13-4 4 4 4"/><path d="M17 17H7a4 4 0 0 1 0-8h1"/></svg>
+      <div><h3>Troca facilitada</h3><p>Troca de tamanho em até 7 dias após o recebimento.</p></div>
+    </div>
+    <div class="trust-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+      <div><h3>Mercado Pago</h3><p>Pix, cartão em até 6x ou boleto em ambiente protegido.</p></div>
+    </div>
   </section>
 
-  <section class="faq">
-    <h2>Dúvidas frequentes</h2>
-    <details><summary>Como funciona o pedido e a entrega?</summary><p>Você monta o carrinho, calcula o frete pelo CEP e paga pelo Mercado Pago. Itens de estoque próprio saem em até 2 dias úteis; itens sob encomenda de fornecedor têm o prazo informado no envio.</p></details>
-    <details><summary>Como escolho o tamanho ideal?</summary><p>Toque em qualquer camisa para abrir a tabela de medidas em centímetros. Na dúvida entre dois tamanhos, recomendamos escolher o maior.</p></details>
-    <details><summary>Posso trocar se não servir?</summary><p>Sim, troca de tamanho em até 7 dias após o recebimento. Consulte as regras em <a href="/trocas.html">Trocas e devoluções</a>.</p></details>
-    <details><summary>Quais são as formas de pagamento?</summary><p>Pix, cartão de crédito em até 6x ou boleto processados pelo Mercado Pago.</p></details>
+  <section class="help-grid" aria-label="Como comprar e dúvidas">
+    <div>
+      <h2>Como funciona</h2>
+      <ol class="help-steps">
+        <li><b>Escolha</b> o clube, a versão e o tamanho — toque na camisa para ver detalhes e medidas.</li>
+        <li><b>Calcule o frete</b> informando o CEP no carrinho e aplique cupom, se tiver.</li>
+        <li><b>Finalize</b> pelo Mercado Pago (Pix, cartão ou boleto) ou pelo WhatsApp.</li>
+        <li><b>Acompanhe</b> seu pedido em tempo real na página Rastrear pedido.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Dúvidas frequentes</h2>
+      <details><summary>Como funciona o prazo de entrega?</summary><p>Itens de estoque próprio saem em até 2 dias úteis; itens sob encomenda têm o prazo informado no envio. O prazo estimado aparece no carrinho ao informar seu CEP.</p></details>
+      <details><summary>Como escolho o tamanho ideal?</summary><p>Toque em qualquer camisa para abrir a tabela de medidas em centímetros. Na dúvida entre dois tamanhos, escolha o maior.</p></details>
+      <details><summary>Posso trocar se não servir?</summary><p>Sim, troca de tamanho em até 7 dias após o recebimento. Veja os detalhes em <a href="/trocas.html">Trocas e devoluções</a>.</p></details>
+      <details><summary>Quais são as formas de pagamento?</summary><p>Pix, cartão de crédito em até 6x ou boleto processados pelo Mercado Pago.</p></details>
+    </div>
   </section>
 </main>
 
-<footer id="rodape">Camisa 10 Store. Atendimento pelo WhatsApp: (91) 98100-0901.</footer>
+<footer class="site-footer" id="rodape"></footer>
 
 <a id="fab" href="#" target="_blank" rel="noopener">WhatsApp</a>
 <button id="chatbtn" type="button" hidden aria-haspopup="dialog">Assistente</button>

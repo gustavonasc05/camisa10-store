@@ -72,16 +72,41 @@
     return '<img class="kit-img" src="' + C.esc(x.img) + '" alt="' + alt + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'block\'">' + svg;
   };
 
-  // Rodapé comum: links das políticas e dados da empresa (se preenchidos em products.json).
+  // Rodapé estruturado em 4 colunas proporcionais (evita sobrecarga visual).
   C.rodape = function (el) {
     C.catalogo.then(function () {
-      var L = C.loja, partes = [];
-      if (L.razaoSocial) partes.push(C.esc(L.razaoSocial) + (L.cnpj ? " — CNPJ " + C.esc(L.cnpj) : ""));
-      if (L.enderecoEmpresa) partes.push(C.esc(L.enderecoEmpresa));
-      var contato = "Atendimento pelo WhatsApp: " + C.esc(C.zapFormatado()) + (L.emailContato ? " · " + C.esc(L.emailContato) : "");
+      var L = C.loja, empresa = [];
+      if (L.razaoSocial) empresa.push(C.esc(L.razaoSocial) + (L.cnpj ? " · CNPJ " + C.esc(L.cnpj) : ""));
+      if (L.enderecoEmpresa) empresa.push(C.esc(L.enderecoEmpresa));
+      var ano = new Date().getFullYear();
       el.innerHTML =
-        '<nav aria-label="Políticas e ajuda"><a href="/rastreio.html">Rastrear pedido</a> · <a href="/trocas.html">Trocas e devoluções</a> · <a href="/privacidade.html">Privacidade</a> · <a href="/termos.html">Termos de uso</a></nav>' +
-        "<p>" + C.esc(L.nome) + ". " + contato + "</p>" + (partes.length ? "<p>" + partes.join(" · ") + "</p>" : "");
+        '<div class="footer-inner">' +
+          '<div class="footer-brand">' +
+            '<a class="logo" href="/"><span class="logo-mark" aria-hidden="true">10</span><span>CAMISA 10</span></a>' +
+            "<p>Camisas de clubes brasileiros, internacionais, seleções e retrô com curadoria e envio para todo o Brasil.</p>" +
+            '<div class="footer-pay"><span>Pix</span><span>Cartão até ' + C.esc(L.parcelas || 6) + 'x</span><span>Boleto</span><span>Mercado Pago</span></div>' +
+          "</div>" +
+          '<div class="footer-col"><h3>Catálogo</h3><ul>' +
+            '<li><a href="/#catalogo">Clubes brasileiros</a></li>' +
+            '<li><a href="/#catalogo">Clubes internacionais</a></li>' +
+            '<li><a href="/#catalogo">Seleções</a></li>' +
+            '<li><a href="/#catalogo">Retrô</a></li>' +
+          "</ul></div>" +
+          '<div class="footer-col"><h3>Atendimento</h3><ul>' +
+            '<li><a href="/rastreio.html">Rastrear pedido</a></li>' +
+            '<li><a href="/trocas.html">Trocas e devoluções</a></li>' +
+            '<li><a href="' + C.esc(C.zap("Olá! Preciso de atendimento.")) + '" target="_blank" rel="noopener">WhatsApp ' + C.esc(C.zapFormatado()) + "</a></li>" +
+            (L.emailContato ? '<li><a href="mailto:' + C.esc(L.emailContato) + '">' + C.esc(L.emailContato) + "</a></li>" : "") +
+          "</ul></div>" +
+          '<div class="footer-col"><h3>Institucional</h3><ul>' +
+            '<li><a href="/termos.html">Termos de uso</a></li>' +
+            '<li><a href="/privacidade.html">Política de Privacidade</a></li>' +
+          "</ul></div>" +
+        "</div>" +
+        '<div class="footer-bottom">' +
+          "<span>© " + ano + " " + C.esc(L.nome) + ". Todos os direitos reservados.</span>" +
+          (empresa.length ? "<span>" + empresa.join(" · ") + "</span>" : "<span>Pagamentos processados pelo Mercado Pago</span>") +
+        "</div>";
     });
   };
 
