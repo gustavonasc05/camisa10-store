@@ -212,7 +212,7 @@ input[type=password], input[type=number], select, textarea {
 .bolha { max-width: 85%; padding: 10px 13px; border-radius: 12px; font-size: 13.5px; line-height: 1.45; }
 .bolha.u { align-self: flex-end; background: var(--accent); color: var(--on-accent); font-weight: 600; }
 .bolha.a { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--line); color: var(--text); }
-.bolha .ver { margin: 6px 4px 0 0; padding: 4px 10px; font-size: 12px; border-radius: 999px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+.bolha .ver { display: inline-block; text-decoration: none; margin: 6px 4px 0 0; padding: 4px 10px; font-size: 12px; border-radius: 999px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
 #chatform { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); }
 #chatform button { background: var(--accent); color: var(--on-accent); border: 0; border-radius: 8px; padding: 0 14px; font-weight: 700; cursor: pointer; }
 

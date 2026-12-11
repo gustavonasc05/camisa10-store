@@ -415,6 +415,8 @@ body > header:not(.site-header) {
   border-radius: 10px;
   padding: 10px 14px;
   text-align: right;
+  color: inherit;
+  text-decoration: none;
   cursor: pointer;
   transition: transform 240ms var(--ease), border-color 240ms var(--ease);
 }
@@ -538,6 +540,7 @@ main {
   to { opacity: 1; transform: none; }
 }
 
+a.art,
 button.art {
   display: grid;
   place-items: center;
@@ -548,6 +551,8 @@ button.art {
   cursor: pointer;
   position: relative;
   overflow: hidden;
+  text-decoration: none;
+  color: inherit;
   background:
     radial-gradient(circle at var(--mx, 50%) var(--my, 45%), rgba(255, 255, 255, 0.09) 0%, transparent 64%),
     var(--tile);
@@ -555,7 +560,7 @@ button.art {
 }
 
 /* Brilho diagonal suave no tecido da camisa */
-button.art::after {
+.card .art::after {
   content: "";
   position: absolute;
   inset: -40%;
@@ -564,7 +569,7 @@ button.art::after {
   transition: transform 680ms var(--ease);
   pointer-events: none;
 }
-.card:hover button.art::after { transform: translateX(125%); }
+.card:hover .art::after { transform: translateX(125%); }
 
 .art .kit-img, .art svg {
   width: 86%;

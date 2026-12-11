@@ -172,9 +172,10 @@
     if (!wrap || !cap || !slides) return;
     wrap.classList.add("switching");
     setTimeout(function () {
+      var url = C.urlProduto(x);
       wrap.innerHTML = C.jersey(x, "h");
-      wrap.setAttribute("data-v", x.id);
-      cap.setAttribute("data-v", x.id);
+      wrap.setAttribute("href", url);
+      cap.setAttribute("href", url);
       cap.innerHTML = "<small>" + esc((x.clube || x.n) + " · " + (x.temporada || "24/25")) + "</small><strong>" + brl(x.p) + "</strong>";
       wrap.classList.remove("switching");
     }, 180);
@@ -224,7 +225,7 @@
       var meta = [x.k, x.temporada, x.fabricante].filter(Boolean).join(" · ");
       var wm = x.badge ? '<img class="club-wm" src="' + esc(x.badge) + '" alt="" loading="lazy" aria-hidden="true">' : "";
       var heart = '<button class="fav-card" type="button" data-fav="' + x.id + '" aria-pressed="' + isFav + '" aria-label="' + (isFav ? "Remover dos favoritos" : "Adicionar aos favoritos") + '"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>';
-      return '<article class="card">' + heart + '<button class="art" data-v="' + x.id + '" aria-label="Ver detalhes de ' + esc(x.n + " " + x.k) + '">' + badge(x) + C.jersey(x, "g") + wm + '</button><div class="info"><div><h3><a class="card-title-link" href="' + esc(C.urlProduto(x)) + '">' + esc(x.n) + '</a></h3><div class="kind">' + esc(meta) + "</div></div>" +
+      return '<article class="card">' + heart + '<a class="art" href="' + esc(C.urlProduto(x)) + '" aria-label="Ver ' + esc(x.n + " " + x.k) + '">' + badge(x) + C.jersey(x, "g") + wm + '</a><div class="info"><div><h3><a class="card-title-link" href="' + esc(C.urlProduto(x)) + '">' + esc(x.n) + '</a></h3><div class="kind">' + esc(meta) + "</div></div>" +
         '<div class="sizes" role="group" aria-label="Tamanho">' + zs.map(function (z) {
           var ok = C.tamDisponivel(x, z);
           return '<button class="sz" data-id="' + x.id + '" data-z="' + z + '" aria-pressed="' + (z === s && ok) + '"' + (ok ? "" : ' disabled title="Tamanho esgotado"') + ">" + z + "</button>";
@@ -326,58 +327,6 @@
     else if (ultimoFoco && ultimoFoco.focus) { try { ultimoFoco.focus(); } catch (e) { /* ignora */ } }
   }
 
-  /* ---------- Modal do produto ---------- */
-  function relacionados(x) {
-    return P.filter(function (p) { return p.id !== x.id; }).map(function (p) {
-      var s = (p.n === x.n ? 4 : 0) + (p.k === x.k ? 2 : 0) + p.cor.filter(function (c) { return x.cor.indexOf(c) > -1; }).length - Math.abs(p.p - x.p) / 100;
-      return { p: p, s: s };
-    }).sort(function (a, b) { return b.s - a.s || a.p.id - b.p.id; }).slice(0, 4).map(function (o) { return o.p; });
-  }
-  function estrelas(m) {
-    var c = Math.round(m); return "★★★★★".slice(0, c) + "☆☆☆☆☆".slice(0, 5 - c);
-  }
-
-  function openModal(id) {
-    var x = rec(id); if (!x) return;
-    var s = sel[id] || dz(x), zs = C.tamanhos(x);
-    var rel = relacionados(x);
-    var origemTxt = x.origem === "estoque_proprio" ? "Pronta entrega (estoque próprio)" : "Sob encomenda (fornecedor homologado)";
-    var varSel = C.variante(x, s);
-    var estoqueTxt = varSel
-      ? (varSel.disponivel ? (varSel.estoque !== null ? varSel.estoque + " un. em estoque" : "Disponível no fornecedor") : "Tamanho esgotado")
-      : "";
-    var pills = [x.temporada ? "Temp. " + x.temporada : "", x.fabricante, x.versao ? "Versão " + x.versao : "", origemTxt, estoqueTxt].filter(Boolean).map(function (t) { return '<span class="meta-pill">' + esc(t) + "</span>"; }).join("");
-    var podeComprar = C.tamDisponivel(x, s);
-    $("modal").innerHTML = '<div class="mbox"><button class="close" id="mclose" aria-label="Fechar">×</button><div class="art">' + badge(x) + C.jersey(x, "m") + '</div><div class="mi"><h2>' + esc(x.n) + '</h2><div class="kind">' + esc(x.k) + ' · <a class="text-link" href="' + esc(C.urlProduto(x)) + '">Abrir página do produto →</a></div><div class="meta-pills">' + pills + '</div><div class="price">' + pv(x) + '</div><div class="kind">' + parc(x) + "</div>" +
-      "<p>" + esc(x.descricao || DESC[x.k] || "") + '</p><div class="sizes" role="group" aria-label="Tamanho">' + zs.map(function (z) {
-        var ok = C.tamDisponivel(x, z);
-        return '<button class="sz" data-id="' + id + '" data-mz="' + z + '" aria-pressed="' + (z === s && ok) + '"' + (ok ? "" : ' disabled title="Tamanho esgotado"') + ">" + z + "</button>";
-      }).join("") +
-      '</div><table><tr><th>Tamanho</th><th>Largura × altura (cm)</th></tr>' + zs.map(function (z) { return "<tr" + (z === s ? ' class="on"' : "") + "><td>" + z + "</td><td>" + MEDIDAS[z] + "</td></tr>"; }).join("") + '</table><button class="add" data-add="' + id + '"' + (podeComprar ? "" : " disabled") + ">" + (podeComprar ? "Adicionar ao carrinho" : "Tamanho esgotado") + "</button></div>" +
-      '<div class="extra"><h3 class="disp">Avaliações</h3><div id="avals" class="muted">Carregando…</div>' +
-      '<h3 class="disp">Você também pode gostar</h3><div class="rel">' + rel.map(function (p) {
-        return '<button type="button" data-v="' + p.id + '"><span class="art">' + C.jersey(p, "r") + "</span><b>" + esc(p.n) + "</b><small>" + esc(p.k) + "<br>" + brl(p.p) + "</small></button>";
-      }).join("") + "</div></div></div>";
-    ultimoFoco = ultimoFoco || document.activeElement;
-    $("modal").hidden = false; $("modal").scrollTop = 0;
-    $("mclose").focus();
-    C.api("/api/avaliacoes?produto=" + id).then(function (r) {
-      var el = $("avals"); if (!el || $("modal").hidden) return;
-      if (!r.total) { el.textContent = "Ainda não há avaliações desta camisa. Quem comprou pode avaliar em “Rastrear pedido”, depois da entrega."; return; }
-      el.className = "";
-      el.innerHTML = '<p><span class="estrelas" aria-hidden="true">' + estrelas(r.media) + "</span> <b>" + String(r.media).replace(".", ",") + "</b> de 5 · " + r.total + (r.total === 1 ? " avaliação" : " avaliações") + "</p>" +
-        r.itens.map(function (a) {
-          return '<div class="aval"><span class="estrelas" aria-label="' + a.nota + ' de 5">' + estrelas(a.nota) + "</span> <b>" + esc(a.nome) + "</b> <small>" + new Date(a.em).toLocaleDateString("pt-BR") + "</small>" + (a.texto ? "<p>" + esc(a.texto) + "</p>" : "") + "</div>";
-        }).join("");
-    }).catch(function () { var el = $("avals"); if (el) el.textContent = ""; });
-  }
-  function closeModal() {
-    if ($("modal").hidden) return;
-    $("modal").hidden = true;
-    if (ultimoFoco && ultimoFoco.focus && !document.body.classList.contains("open")) { try { ultimoFoco.focus(); } catch (e) { /* ignora */ } }
-    ultimoFoco = null;
-  }
-
   /* ---------- Checkout ---------- */
   function abrirPedido() {
     var fs = freteSel(); if (!fs || !cot) return;
@@ -473,7 +422,7 @@
   function formatarBot(t) {
     return esc(t).replace(/\*\*/g, "").replace(/^\s*[-*]\s+/gm, "• ").replace(/\n/g, "<br>").replace(/\{\{p:(\d+)\}\}/g, function (m, id) {
       var p = rec(id);
-      return p ? '<button type="button" class="ver" data-v="' + p.id + '">Ver ' + esc(p.n) + " (" + esc(p.k) + ") — " + brl(p.p) + "</button>" : "";
+      return p ? '<a class="ver" href="' + esc(C.urlProduto(p)) + '">Ver ' + esc(p.n) + " (" + esc(p.k) + ") — " + brl(p.p) + "</a>" : "";
     });
   }
   function abrirChat() {
@@ -550,14 +499,11 @@
       var f = cart.filter(function (c) { return c.id === id && c.z === z; })[0];
       if (f) f.q = Math.min(MAX_QTD, f.q + 1); else cart.push({ id: id, z: z, q: 1 });
       C.evento("add_to_cart", { value: x.p, currency: "BRL" });
-      mudouCarrinho(); closeModal(); setOpen(true);
+      mudouCarrinho(); setOpen(true);
     }
     else if (d.d) { var c = cart[+d.i]; if (!c) return; c.q = Math.min(MAX_QTD, c.q + +d.d); if (c.q < 1) cart.splice(+d.i, 1); mudouCarrinho(); }
-    else if (d.v) { if (!$("modal").hidden) { /* navegando entre produtos */ } openModal(+d.v); }
-    else if (d.mz) { sel[d.id] = d.mz; openModal(+d.id); renderGrid(); }
     else if (d.sug) enviarChat(d.sug);
     else if (t.id === "open") setOpen(true);
-    else if (t.id === "mclose") closeModal();
     else if (t.id === "close") setOpen(false);
     else if (t.id === "pclose") fecharPedido();
     else if (t.id === "pagar") abrirPedido();
@@ -582,7 +528,6 @@
     if (!$("account-menu").hidden) setMenuConta(false);
     else if (!$("conta-modal").hidden) fecharConta();
     else if (!$("pedido-modal").hidden) fecharPedido();
-    else if (!$("modal").hidden) closeModal();
     else if (!$("chat").hidden) fecharChat();
     else setOpen(false);
   });
@@ -591,13 +536,12 @@
   $("sort").addEventListener("change", renderGrid);
   if ($("model-filter")) $("model-filter").addEventListener("change", function () { filter = this.value || "Todos"; limparIA(); renderGrid(); });
   $("grid").addEventListener("mousemove", function (e) {
-    var art = (e.target as HTMLElement | null)?.closest("button.art") as HTMLElement | null;
+    var art = (e.target as HTMLElement | null)?.closest(".art") as HTMLElement | null;
     if (!art) return;
     var r = art.getBoundingClientRect();
     art.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 100).toFixed(1) + "%");
     art.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
   });
-  $("modal").addEventListener("click", function (e) { if (e.target === this) closeModal(); });
   $("conta-modal").addEventListener("click", function (e) { if (e.target === this) fecharConta(); });
   $("chatform").addEventListener("submit", function (e) { e.preventDefault(); enviarChat($("chatin").value); });
 
