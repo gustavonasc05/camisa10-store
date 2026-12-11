@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "vercel dev",
-    "build": "tsc -p tsconfig.client.json",
+    "build": "node scripts/build.ts",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.client.json --noEmit",
     "test": "node tests/run.ts",
     "preview": "npm run build && node tests/e2e-server.ts 8888",

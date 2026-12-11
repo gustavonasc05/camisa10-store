@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "buildCommand": "npm run build",
-  "outputDirectory": "public",
+  "outputDirectory": "dist",
   "rewrites": [
     { "source": "/robots.txt", "destination": "/api/seo?f=robots" },
     { "source": "/sitemap.xml", "destination": "/api/seo?f=sitemap" },

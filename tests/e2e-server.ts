@@ -1,5 +1,5 @@
 // Servidor local para testar o site no navegador, SEM internet e SEM chaves reais:
-// serve public/, roteia /api/* para as funções em server/ e simula Mercado Pago, Melhor Envio, Resend e Claude.
+// serve dist/, roteia /api/* para as funções em server/ e simula Mercado Pago, Melhor Envio, Resend e Claude.
 // Uso:  node tests/e2e-server.mjs [porta]
 import http from "node:http";
 import fs from "node:fs";
@@ -60,8 +60,8 @@ export const servidor = http.createServer(async (rq, rs) => {
     rs.writeHead(resp.status, Object.fromEntries(resp.headers));
     return rs.end(Buffer.from(await resp.arrayBuffer()));
   }
-  let arquivo = path.join(raiz, "public", url.pathname === "/" ? "index.html" : url.pathname);
-  if (!arquivo.startsWith(path.join(raiz, "public")) || !fs.existsSync(arquivo) || fs.statSync(arquivo).isDirectory()) { rs.writeHead(404); return rs.end("404"); }
+  let arquivo = path.join(raiz, "dist", url.pathname === "/" ? "index.html" : url.pathname);
+  if (!arquivo.startsWith(path.join(raiz, "dist")) || !fs.existsSync(arquivo) || fs.statSync(arquivo).isDirectory()) { rs.writeHead(404); return rs.end("404"); }
   rs.writeHead(200, { "content-type": tipos[path.extname(arquivo)] || "application/octet-stream" });
   rs.end(fs.readFileSync(arquivo));
 });

@@ -3,5 +3,4 @@ node_modules/
 .env.*
 !.env.example
 .vercel/
-public/comum.js
-public/loja.js
+dist/

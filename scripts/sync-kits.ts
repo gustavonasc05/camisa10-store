@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const arqCatalogo = path.join(raiz, "public/products.json");
+const arqCatalogo = path.join(raiz, "data/products.json");
 const API_KEY = process.env.SPORTSDB_API_KEY || "123";
 const BASE = `https://www.thesportsdb.com/api/v1/json/${API_KEY}`;
 

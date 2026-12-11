@@ -2,7 +2,7 @@
   "compilerOptions": {
     "target": "ES2020",
     "module": "ES2020",
-    "outDir": "public",
+    "outDir": "dist",
     "rootDir": "src/client",
     "strict": false,
     "skipLibCheck": true,

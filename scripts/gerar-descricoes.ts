@@ -45,7 +45,7 @@ export async function gerar(
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const arquivo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../public/products.json");
+  const arquivo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../data/products.json");
   if (!process.env.ANTHROPIC_API_KEY) {
     console.error("Defina a variável ANTHROPIC_API_KEY (veja o README).");
     process.exit(1);
