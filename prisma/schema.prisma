@@ -51,17 +51,23 @@ enum ShipmentStatus {
 }
 
 model User {
-  id           String    @id @default(cuid())
-  nome         String
-  email        String    @unique
-  telefone     String?
-  passwordHash String
-  role         UserRole  @default(CUSTOMER)
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
-  addresses    Address[]
-  orders       Order[]
-  reviews      Review[]
+  id              String    @id @default(cuid())
+  nome            String
+  sobrenome       String?
+  cpfCnpj         String?   @unique
+  dataNascimento  String?
+  genero          String?
+  email           String    @unique
+  telefone        String?
+  aceitaMarketing Boolean   @default(false)
+  aceitouTermosEm DateTime?
+  passwordHash    String
+  role            UserRole  @default(CUSTOMER)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  addresses       Address[]
+  orders          Order[]
+  reviews         Review[]
 }
 
 model Address {

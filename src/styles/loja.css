@@ -249,3 +249,136 @@ input[type=password], input[type=number], select, textarea {
 .cookies div { display: flex; gap: 8px; }
 .cookies button { border: 1px solid var(--line); background: var(--surface-2); color: var(--text); border-radius: 8px; padding: 7px 14px; font-weight: 600; cursor: pointer; }
 .cookies button.ok { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+/* ---------- Fluxo de Autenticação Passo a Passo (/conta.html) ---------- */
+.auth-shell {
+  min-height: calc(100vh - 220px);
+  display: grid;
+  place-items: center;
+  padding: 44px 20px 68px;
+}
+.auth-card {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 36px 34px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+  animation: modalIn 260ms var(--ease);
+}
+.auth-card-sm { max-width: 480px; }
+.auth-card-lg { max-width: 680px; }
+.step-pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(140, 230, 46, 0.1);
+  border: 1px solid rgba(140, 230, 46, 0.3);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-bottom: 16px;
+}
+.auth-head { margin-bottom: 24px; }
+.auth-head.center { text-align: center; }
+.auth-head h1 { font-size: clamp(1.7rem, 3vw, 2.15rem); margin-bottom: 8px; }
+.auth-head p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+.social-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--line-hover);
+  border-radius: 9px;
+  padding: 11px 12px;
+  font: 600 13.5px var(--font-body);
+  cursor: pointer;
+  transition: border-color 180ms var(--ease), background 180ms var(--ease);
+}
+.social-btn:hover { border-color: var(--accent); background: #1c2029; }
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.auth-divider::before, .auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.auth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field { margin-bottom: 14px; }
+.auth-grid .field { margin-bottom: 0; }
+.auth-grid + .msg, .auth-grid + .pass-rules { margin-top: 16px; }
+.field label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.field input[readonly] { opacity: 0.65; cursor: not-allowed; }
+
+.pass-wrap { position: relative; }
+.pass-wrap input { padding-right: 44px; }
+.eye-btn {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.eye-btn:hover { color: var(--text); }
+
+.forgot-row { text-align: right; margin: -4px 0 14px; }
+.text-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+  font: 600 13.5px var(--font-body);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.text-link:hover { color: var(--accent-hover); }
+.auth-foot { text-align: center; margin: 22px 0 0; font-size: 14px; color: var(--muted); }
+
+.pass-rules {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 16px;
+}
+.pass-rules p { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--text); }
+.pass-rules ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 13px; color: var(--muted); }
+.pass-rules li::before { content: "○ "; color: var(--danger); font-weight: 700; }
+.pass-rules li.ok { color: var(--accent); }
+.pass-rules li.ok::before { content: "✓ "; color: var(--accent); }
+
+.checks { display: grid; gap: 12px; margin: 18px 0 6px; }
+.check-row { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 13.5px; }
+.check-row input { width: 17px; height: 17px; margin: 2px 0 0; flex: none; accent-color: var(--accent); }
+.check-row b { display: block; color: var(--text); font-weight: 600; }
+.check-row small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.check-row a { color: var(--accent); }
+
+.auth-actions { display: grid; gap: 8px; margin-top: 16px; }
+
+@media (max-width: 600px) {
+  .auth-card { padding: 26px 20px; }
+  .social-row, .auth-grid { grid-template-columns: 1fr; }
+}

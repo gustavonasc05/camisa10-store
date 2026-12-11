@@ -386,7 +386,7 @@
     $("pedido-modal").hidden = false;
     var f = $("pform");
     if (conta) {
-      if (conta.nome) f.nome.value = conta.nome;
+      if (conta.nomeCompleto || conta.nome) f.nome.value = conta.nomeCompleto || [conta.nome, conta.sobrenome].filter(Boolean).join(" ");
       if (conta.email) f.email.value = conta.email;
       if (conta.telefone) f.telefone.value = conta.telefone;
     }
@@ -509,7 +509,8 @@
     if (d.authTab) { abrirConta(d.authTab); return; }
     if (d.acc) {
       setMenuConta(false);
-      if (d.acc === "login" || d.acc === "profile") abrirConta();
+      if (d.acc === "login") location.href = "/conta.html";
+      else if (d.acc === "profile") location.href = "/conta.html?tab=perfil";
       else if (d.acc === "favs") { mostrarFavoritos(true); $("catalogo").scrollIntoView({ behavior: "smooth" }); }
       else if (d.acc === "support") { if (status.assistente) abrirChat(); else window.open(C.zap("Olá! Preciso de atendimento."), "_blank", "noopener"); }
       else if (d.acc === "logout") {

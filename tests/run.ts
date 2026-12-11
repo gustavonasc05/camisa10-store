@@ -354,26 +354,40 @@ await teste("/api/produtos retorna catálogo consistente", async () => {
   assert.equal(r.http, 200);
   assert.equal(r.products.length, 60);
 });
-await teste("/api/auth registra, faz login, valida sessão, atualiza perfil e recusa senha errada", async () => {
-  const regResp = await authFn(req("/api/auth", { metodo: "POST", ip: "15.0.0.1", corpo: { acao: "register", nome: "João Silva", email: "joao@teste.com", senha: "segredo123", telefone: "91988887777", cep: "66000000" } }));
+await teste("/api/auth valida CPF/senha forte, registra, faz login por e-mail e CPF, e atualiza perfil", async () => {
+  const cpfValido = "52998224725";
+  // CPF inválido recusado no check-doc
+  assert.equal((await authFn(req("/api/auth", { metodo: "POST", ip: "15.0.0.1", corpo: { acao: "check-doc", cpfCnpj: "11111111111" } }))).status, 400);
+  assert.equal((await authFn(req("/api/auth", { metodo: "POST", ip: "15.0.0.1", corpo: { acao: "check-doc", cpfCnpj: cpfValido } }))).status, 200);
+
+  // senha fraca recusada
+  assert.equal((await authFn(req("/api/auth", { metodo: "POST", ip: "15.0.0.1", corpo: { acao: "register", cpfCnpj: cpfValido, dataNascimento: "15/05/1995", nome: "João", sobrenome: "Silva", genero: "masculino", telefone: "91988887777", email: "joao@teste.com", senha: "fraca", aceitouTermos: true } }))).status, 400);
+
+  // cadastro completo ok
+  const regResp = await authFn(req("/api/auth", { metodo: "POST", ip: "15.0.0.1", corpo: { acao: "register", cpfCnpj: cpfValido, dataNascimento: "15/05/1995", nome: "João", sobrenome: "Silva", genero: "masculino", telefone: "91988887777", email: "joao@teste.com", senha: "Segredo@123", aceitaMarketing: true, aceitouTermos: true } }));
   const reg = await lerJ(regResp);
   assert.equal(reg.http, 201);
-  assert.equal(reg.usuario.nome, "João Silva");
+  assert.equal(reg.usuario.nome, "João");
+  assert.equal(reg.usuario.sobrenome, "Silva");
+  assert.equal(reg.usuario.cpfCnpj, cpfValido);
   assert.ok(!("passwordHash" in reg.usuario));
   assert.ok(reg.token);
 
-  // duplicado bloqueado
-  assert.equal((await authFn(req("/api/auth", { metodo: "POST", ip: "15.0.0.1", corpo: { acao: "register", nome: "Outro", email: "joao@teste.com", senha: "segredo123" } }))).status, 409);
+  // CPF e e-mail duplicados bloqueados
+  assert.equal((await authFn(req("/api/auth", { metodo: "POST", ip: "15.0.0.1", corpo: { acao: "check-doc", cpfCnpj: cpfValido } }))).status, 409);
 
   // senha errada bloqueada
-  assert.equal((await authFn(req("/api/auth", { metodo: "POST", ip: "15.0.0.1", corpo: { acao: "login", email: "joao@teste.com", senha: "errada" } }))).status, 401);
+  assert.equal((await authFn(req("/api/auth", { metodo: "POST", ip: "15.0.0.1", corpo: { acao: "login", identificador: cpfValido, senha: "Errada@123" } }))).status, 401);
 
-  // login ok + GET sessão + atualizar perfil
-  const log = await lerJ(await authFn(req("/api/auth", { metodo: "POST", ip: "15.0.0.1", corpo: { acao: "login", email: "joao@teste.com", senha: "segredo123" } })));
-  assert.equal(log.http, 200);
-  const me = await lerJ(await authFn(req("/api/auth", { headers: { authorization: `Bearer ${log.token}` } })));
+  // login por CPF e por e-mail
+  const logCpf = await lerJ(await authFn(req("/api/auth", { metodo: "POST", ip: "15.0.0.1", corpo: { acao: "login", identificador: "529.982.247-25", senha: "Segredo@123" } })));
+  assert.equal(logCpf.http, 200);
+  const logEmail = await lerJ(await authFn(req("/api/auth", { metodo: "POST", ip: "15.0.0.1", corpo: { acao: "login", identificador: "joao@teste.com", senha: "Segredo@123" } })));
+  assert.equal(logEmail.http, 200);
+
+  const me = await lerJ(await authFn(req("/api/auth", { headers: { authorization: `Bearer ${logEmail.token}` } })));
   assert.equal(me.usuario.email, "joao@teste.com");
-  const prof = await lerJ(await authFn(req("/api/auth", { metodo: "POST", ip: "15.0.0.1", headers: { authorization: `Bearer ${log.token}` }, corpo: { acao: "profile", nome: "João Pedro", cep: "01310100" } })));
+  const prof = await lerJ(await authFn(req("/api/auth", { metodo: "POST", ip: "15.0.0.1", headers: { authorization: `Bearer ${logEmail.token}` }, corpo: { acao: "profile", nome: "João Pedro", cep: "01310100" } })));
   assert.equal(prof.http, 200);
   assert.equal(prof.usuario.nome, "João Pedro");
   assert.equal(prof.usuario.cep, "01310100");
