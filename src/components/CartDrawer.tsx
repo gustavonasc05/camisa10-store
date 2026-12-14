@@ -300,7 +300,7 @@ export function CartDrawer() {
             </div>
           )}
           <div className="total"><span>Total</span><span>{brlc(total)}</span></div>
-          {pagarOk ? (
+          {pagarOk && (
             <button
               className="btn pri"
               type="button"
@@ -309,23 +309,6 @@ export function CartDrawer() {
             >
               Pagar com Pix, cartão ou boleto
             </button>
-          ) : (
-            cart.length > 0 && (
-              <div>
-                <button className="btn pri" type="button" disabled>
-                  Pagar com Pix, cartão ou boleto
-                </button>
-                <p className="zap-aviso">
-                  Para ativar o checkout Mercado Pago aqui, configure{" "}
-                  {!status.pagamento && !status.frete
-                    ? "MP_ACCESS_TOKEN e o frete (ME_TOKEN/ORIGEM_CEP ou FRETE_FIXO)"
-                    : !status.pagamento
-                    ? "MP_ACCESS_TOKEN"
-                    : "o frete (ME_TOKEN/ORIGEM_CEP ou FRETE_FIXO)"}{" "}
-                  no .env / Vercel.
-                </p>
-              </div>
-            )
           )}
           <a
             className="btn sec"
