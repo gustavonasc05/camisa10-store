@@ -86,6 +86,20 @@ function RastreioInner() {
           <p><span className={`badge ${dados.status}`}>{ROTULO[dados.status] || dados.status}</span></p>
           <h2>Pedido {dados.id}</h2>
           {dados.rastreio && <p>Código de rastreio: <b>{dados.rastreio}</b></p>}
+          {Array.isArray(dados.remessas) && dados.remessas.length > 0 && (
+            <div style={{ margin: "12px 0 16px", display: "grid", gap: 8 }}>
+              {dados.remessas.map((rm: any, idx: number) => (
+                <div key={idx} className="resumo-box" style={{ marginTop: 0 }}>
+                  <div className="sub">
+                    <span>
+                      Remessa {idx + 1} · {rm.origem === "fornecedor" ? "Envio via fornecedor" : "Estoque próprio"} ({rm.transportadora})
+                    </span>
+                    <b>{rm.rastreio || rm.status}</b>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
           <div>
             {dados.itens.map((it: any, i: number) => (
               <div className="sub" key={i}>

@@ -1,7 +1,7 @@
 // GET /api/rastreio?id=C10-...&email=... — situação do pedido para o cliente.
 // Exige número do pedido + e-mail da compra; devolve só dados sem endereço/telefone.
 import { erro, ipHash, json, limitar } from "../lib/http.ts";
-import { getStoreSafe, lerJSON } from "../lib/store.ts";
+import { buscarPedido } from "../lib/fulfillment.ts";
 import { emailConfere, idValido, visaoPublica } from "../lib/pedidos.ts";
 
 export default async (req) => {
@@ -12,7 +12,7 @@ export default async (req) => {
   const email = u.searchParams.get("email");
   const naoAchou = () => erro("Não encontramos esse pedido. Confira o número e o e-mail usados na compra.", 404);
   if (!idValido(id)) return naoAchou();
-  const pedido = await lerJSON(await getStoreSafe("pedidos"), id);
+  const pedido = await buscarPedido(id);
   if (!pedido || !emailConfere(pedido, email)) return naoAchou();
   return json(visaoPublica(pedido));
 };

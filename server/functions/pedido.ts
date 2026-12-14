@@ -1,14 +1,15 @@
-// POST /api/pedido — recalcula tudo no servidor, grava o pedido e cria a preferência do
-// Checkout Pro (Mercado Pago). O navegador recebe só o link de pagamento.
+// POST /api/pedido — recalcula tudo no servidor, reserva estoque, cria remessas híbridas (Fulfillment)
+// e gera a preferência do Checkout Pro (Mercado Pago). O navegador recebe só o link de pagamento.
 import { erro, ipHash, json, lerJson, limitar, origem } from "../lib/http.ts";
 import { LIMITES } from "../lib/config.ts";
 import { LOJA } from "../lib/catalog.ts";
 import { calcularCotacao } from "../lib/quote.ts";
 import { validarCliente } from "../lib/validar.ts";
-import { getStoreSafe } from "../lib/store.ts";
-import { novoId, registrar } from "../lib/pedidos.ts";
+import { novoId } from "../lib/pedidos.ts";
+import { lerSessao } from "../lib/auth.ts";
+import { cancelarEReleaseReserva, criarPedidoComReserva, salvarPreferenciaPedido } from "../lib/fulfillment.ts";
 
-export default async (req) => {
+export default async (req: Request) => {
   if (req.method !== "POST") return erro("Método não permitido.", 405);
   const tokenMP = process.env.MP_ACCESS_TOKEN;
   if (!tokenMP) return erro("O pagamento online ainda não foi ativado. Finalize pelo WhatsApp.", 503);
@@ -29,29 +30,20 @@ export default async (req) => {
 
   const id = novoId();
   const site = origem(req);
-  const pedido: Record<string, any> = {
+  const sessao = lerSessao(req);
+
+  const criado = await criarPedidoComReserva({
     id,
-    criadoEm: new Date().toISOString(),
-    status: "aguardando_pagamento",
-    itens: cot.itens,
-    cupom: cot.cupom?.codigo || null,
-    subtotal: cot.subtotal,
-    desconto: cot.desconto,
-    frete: { id: cot.freteSel.id, nome: cot.freteSel.nome, preco: cot.freteSel.preco, prazo: cot.freteSel.prazo },
-    total: cot.total,
+    userId: sessao?.sub || null,
+    cot,
     cliente: dados.cliente,
     endereco: dados.endereco,
-    rastreio: null,
-    historico: [],
-  };
-  registrar(pedido, "aguardando_pagamento", "Pedido criado");
-
-  const store = await getStoreSafe("pedidos");
-  await store.setJSON(id, pedido);
+  });
+  if (criado.ok === false) return erro(criado.erro, criado.status);
 
   const [primeiro, ...resto] = dados.cliente.nome.split(" ");
   const tel = dados.cliente.telefone;
-  const itensMP = cot.itens.map((l) => ({
+  const itensMP = cot.itens.map((l: any) => ({
     id: `${l.id}-${l.tam}`,
     title: `${l.nome} — ${l.modelo} (tam. ${l.tam})`,
     quantity: l.q,
@@ -75,12 +67,11 @@ export default async (req) => {
     statement_descriptor: "CAMISA10STORE",
     payment_methods: { installments: LOJA.parcelas },
     back_urls: {
-      success: `${site}/pedido.html?id=${id}&r=ok`,
-      pending: `${site}/pedido.html?id=${id}&r=pendente`,
-      failure: `${site}/pedido.html?id=${id}&r=falha`,
+      success: `${site}/pedido?id=${id}&r=ok`,
+      pending: `${site}/pedido?id=${id}&r=pendente`,
+      failure: `${site}/pedido?id=${id}&r=falha`,
     },
   };
-  // O Mercado Pago só aceita retorno automático e webhook em endereços https públicos.
   if (https) {
     preferencia.auto_return = "approved";
     preferencia.notification_url = `${site}/api/mp-webhook`;
@@ -95,12 +86,11 @@ export default async (req) => {
     });
     const dado = await r.json().catch(() => ({}));
     if (!r.ok || !dado.init_point) throw new Error(`Mercado Pago ${r.status}: ${JSON.stringify(dado).slice(0, 400)}`);
-    pedido.preferenciaId = dado.id;
-    await store.setJSON(id, pedido);
+    await salvarPreferenciaPedido(id, dado.id);
     return json({ id, url: dado.init_point, total: cot.total });
-  } catch (e) {
+  } catch (e: any) {
     console.error("Falha ao criar preferência:", e?.message);
-    await store.delete(id).catch(() => {});
+    await cancelarEReleaseReserva(id).catch(() => {});
     return erro("Não conseguimos iniciar o pagamento agora. Tente de novo ou finalize pelo WhatsApp.", 502);
   }
 };

@@ -60,6 +60,15 @@ export function visaoPublica(o) {
     total: o.total,
     frete: { nome: o.frete.nome, prazo: o.frete.prazo },
     rastreio: o.rastreio || null,
+    remessas: Array.isArray(o.remessas)
+      ? o.remessas.map((r: any) => ({
+          origem: r.origem,
+          transportadora: r.transportadora,
+          prazoDias: r.prazoDias ?? null,
+          rastreio: r.rastreio || null,
+          status: r.status,
+        }))
+      : [],
     historico: (o.historico || []).map((h) => ({ em: h.em, status: h.status })),
   };
 }

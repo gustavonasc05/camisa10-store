@@ -1,8 +1,8 @@
 // POST /api/mp-webhook — aviso do Mercado Pago. Não confiamos no conteúdo recebido:
 // só usamos o número do pagamento e consultamos o próprio Mercado Pago com o seu token.
 import { json } from "../lib/http.ts";
-import { getStoreSafe, lerJSON } from "../lib/store.ts";
-import { aplicarPagamento, idValido } from "../lib/pedidos.ts";
+import { idValido } from "../lib/pedidos.ts";
+import { processarPagamentoPedido } from "../lib/fulfillment.ts";
 import { enviarEmail, resumoPedido } from "../lib/mail.ts";
 
 export default async (req) => {
@@ -38,12 +38,9 @@ export default async (req) => {
   const ref = pg.external_reference;
   if (!idValido(ref)) return json({ ok: true, ignorado: true });
 
-  const store = await getStoreSafe("pedidos");
-  const pedido = await lerJSON(store, ref);
-  if (!pedido) return json({ ok: true, ignorado: true });
-
-  const virouPago = aplicarPagamento(pedido, pg);
-  await store.setJSON(ref, pedido);
+  const res = await processarPagamentoPedido(ref, pg);
+  if (!res) return json({ ok: true, ignorado: true });
+  const { pedido, virouPago } = res;
 
   if (virouPago) {
     const resumo = resumoPedido(pedido);

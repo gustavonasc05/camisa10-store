@@ -309,6 +309,7 @@ const { default: seo } = await import("../server/functions/seo.ts");
 const { default: authFn } = await import("../server/functions/auth.ts");
 const { default: oauthFn } = await import("../server/functions/oauth.ts");
 const { default: produtosFn } = await import("../server/functions/produtos.ts");
+const { planejarRemessas } = await import("../server/lib/fulfillment.ts");
 const { gerar, limparTexto, pedido: pedidoDescricao } = await import("../scripts/gerar-descricoes.ts");
 await teste("/api/status informa o que está configurado, sem vazar chaves", async () => {
   const r = await (await status(req("/api/status"))).json();
@@ -362,6 +363,22 @@ await teste("/api/produtos retorna catálogo consistente", async () => {
   const r = await lerJ(await produtosFn(req("/api/produtos")));
   assert.equal(r.http, 200);
   assert.equal(r.products.length, 60);
+});
+await teste("Fulfillment separa pedido híbrido (estoque próprio + fornecedor) em remessas distintas", async () => {
+  const remessas = planejarRemessas(
+    [
+      { id: 1, nome: "Flamengo", tam: "M", q: 1, origem: "estoque_proprio" },
+      { id: 5, nome: "Botafogo", tam: "G", q: 2, origem: "fornecedor", supplierId: "sup-1", supplierNome: "Guigol Sports", supplierPrazo: 4 },
+    ],
+    { nome: "Correios PAC", prazo: 7, preco: 2200 }
+  );
+  assert.equal(remessas.length, 2);
+  assert.equal(remessas[0].origem, "OWN_STOCK");
+  assert.equal(remessas[0].transportadora, "Correios PAC");
+  assert.equal(remessas[0].itensCount, 1);
+  assert.equal(remessas[1].origem, "SUPPLIER");
+  assert.equal(remessas[1].supplierId, "sup-1");
+  assert.equal(remessas[1].itensCount, 2);
 });
 await teste("/api/auth valida CPF/senha forte, registra, faz login por e-mail e CPF, e atualiza perfil", async () => {
   const cpfValido = "52998224725";

@@ -3,8 +3,8 @@
 //   POST {id, status?, rastreio?} → atualiza status/código de rastreio (avisa o cliente por e-mail)
 import { contagem, erro, iguais, ipHash, json, lerJson, limitar, limpar } from "../lib/http.ts";
 import { LIMITES, STATUS_PEDIDO } from "../lib/config.ts";
-import { getStoreSafe, lerJSON } from "../lib/store.ts";
-import { idValido, registrar } from "../lib/pedidos.ts";
+import { idValido } from "../lib/pedidos.ts";
+import { atualizarPedidoAdmin, listarPedidosAdmin } from "../lib/fulfillment.ts";
 import { enviarEmail } from "../lib/mail.ts";
 
 export default async (req) => {
@@ -19,33 +19,25 @@ export default async (req) => {
     return erro("Senha incorreta.", 401);
   }
 
-  const store = await getStoreSafe("pedidos");
-
   if (req.method === "GET") {
-    const { blobs } = await store.list();
-    const pedidos = (await Promise.all(blobs.slice(0, 400).map((b) => lerJSON(store, b.key)))).filter(Boolean);
-    pedidos.sort((a, b) => String(b.criadoEm).localeCompare(String(a.criadoEm)));
-    return json({ pedidos });
+    return json({ pedidos: await listarPedidosAdmin() });
   }
 
   if (req.method !== "POST") return erro("Método não permitido.", 405);
   const b = await lerJson(req);
   const id = String(b?.id ?? "").toUpperCase();
   if (!idValido(id)) return erro("Pedido inválido.");
-  const pedido = await lerJSON(store, id);
-  if (!pedido) return erro("Pedido não encontrado.", 404);
+  if (b?.status !== undefined && !STATUS_PEDIDO.includes(b.status)) return erro("Status inválido.");
 
-  let aviso: string | null = null;
-  if (b.rastreio !== undefined) pedido.rastreio = limpar(b.rastreio, 40).toUpperCase() || null;
-  if (b.status !== undefined) {
-    if (!STATUS_PEDIDO.includes(b.status)) return erro("Status inválido.");
-    if (b.status !== pedido.status) {
-      pedido.status = b.status;
-      registrar(pedido, b.status, "Atualizado pelo painel");
-      if (b.status === "enviado") aviso = "enviado";
-    }
-  }
-  await store.setJSON(id, pedido);
+  const res = await atualizarPedidoAdmin({
+    id,
+    status: b?.status,
+    rastreio: b?.rastreio !== undefined ? (limpar(b.rastreio, 40).toUpperCase() || null) : undefined,
+    shipmentId: b?.shipmentId ? String(b.shipmentId) : undefined,
+    shipmentStatus: b?.shipmentStatus ? String(b.shipmentStatus) : undefined,
+  });
+  if (!res) return erro("Pedido não encontrado.", 404);
+  const { pedido, aviso } = res;
 
   if (aviso === "enviado") {
     await enviarEmail({

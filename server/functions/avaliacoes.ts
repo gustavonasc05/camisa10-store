@@ -5,6 +5,7 @@ import { erro, ipHash, json, lerJson, limitar, limpar } from "../lib/http.ts";
 import { LIMITES } from "../lib/config.ts";
 import { produto } from "../lib/catalog.ts";
 import { getStoreSafe, lerJSON } from "../lib/store.ts";
+import { buscarPedido } from "../lib/fulfillment.ts";
 import { emailConfere, idValido } from "../lib/pedidos.ts";
 
 const resumir = (lista) => {
@@ -40,7 +41,7 @@ export default async (req) => {
   const pedidoId = String(b?.pedido ?? "").trim().toUpperCase();
   if (!p || !Number.isInteger(nota) || nota < 1 || nota > 5) return erro("Avaliação inválida.");
 
-  const pedido = idValido(pedidoId) ? await lerJSON(await getStoreSafe("pedidos"), pedidoId) : null;
+  const pedido = idValido(pedidoId) ? await buscarPedido(pedidoId) : null;
   if (!pedido || !emailConfere(pedido, b?.email)) return erro("Não encontramos esse pedido. Confira o número e o e-mail da compra.", 404);
   if (pedido.status !== "entregue") return erro("Você poderá avaliar assim que o pedido for entregue.", 403);
   if (!pedido.itens.some((i) => i.id === p.id)) return erro("Essa camisa não está nesse pedido.", 403);
