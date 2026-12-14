@@ -111,7 +111,7 @@ export function CartDrawer() {
   };
 
   const abrirCheckout = () => {
-    if (!freteSel || !cot) return;
+    if (!cart.length) return;
     setCheckoutMsg("");
     setForm((prev) => ({
       ...prev,
@@ -120,19 +120,21 @@ export function CartDrawer() {
       telefone: prev.telefone || user?.telefone || "",
     }));
     setCheckoutOpen(true);
-    fetch(`https://viacep.com.br/ws/${cep}/json/`)
-      .then((r) => r.json())
-      .then((d) => {
-        if (!d || d.erro) return;
-        setForm((prev) => ({
-          ...prev,
-          rua: prev.rua || d.logradouro || "",
-          bairro: prev.bairro || d.bairro || "",
-          cidade: prev.cidade || d.localidade || "",
-          uf: prev.uf || d.uf || "",
-        }));
-      })
-      .catch(() => {});
+    if (cep.length === 8) {
+      fetch(`https://viacep.com.br/ws/${cep}/json/`)
+        .then((r) => r.json())
+        .then((d) => {
+          if (!d || d.erro) return;
+          setForm((prev) => ({
+            ...prev,
+            rua: prev.rua || d.logradouro || "",
+            bairro: prev.bairro || d.bairro || "",
+            cidade: prev.cidade || d.localidade || "",
+            uf: prev.uf || d.uf || "",
+          }));
+        })
+        .catch(() => {});
+    }
   };
 
   const enviarPedido = async (e: React.FormEvent) => {
@@ -300,16 +302,14 @@ export function CartDrawer() {
             </div>
           )}
           <div className="total"><span>Total</span><span>{brlc(total)}</span></div>
-          {pagarOk && (
-            <button
-              className="btn pri"
-              type="button"
-              disabled={!(cart.length > 0 && cot && freteSel && !cot.cupomErro)}
-              onClick={abrirCheckout}
-            >
-              Pagar com Pix, cartão ou boleto
-            </button>
-          )}
+          <button
+            className="btn pri"
+            type="button"
+            disabled={!(cart.length > 0 && !cot?.cupomErro)}
+            onClick={abrirCheckout}
+          >
+            Pagar com Pix, cartão ou boleto
+          </button>
           <a
             className="btn sec"
             id="wa"
@@ -323,7 +323,7 @@ export function CartDrawer() {
         </div>
       </aside>
 
-      {checkoutOpen && freteSel && cot && (
+      {checkoutOpen && (
         <div id="pedido-modal" role="dialog" aria-modal="true" aria-label="Finalizar pedido" onClick={(e) => e.target === e.currentTarget && setCheckoutOpen(false)}>
           <form className="fbox" onSubmit={enviarPedido} noValidate>
             <button className="close" type="button" aria-label="Fechar" onClick={() => setCheckoutOpen(false)}>×</button>
@@ -339,7 +339,7 @@ export function CartDrawer() {
 
             <h3>Entrega</h3>
             <div className="fgrid">
-              <label className="c2">CEP<input type="text" value={`${cep.slice(0, 5)}-${cep.slice(5)}`} readOnly /></label>
+              <label className="c2">CEP<input type="text" value={cep.length === 8 ? `${cep.slice(0, 5)}-${cep.slice(5)}` : ""} placeholder="00000-000" readOnly={cep.length === 8} onChange={(e) => { const dg = e.target.value.replace(/\D/g, "").slice(0, 8); if (dg.length === 8) { setCep(dg); setCepInput(`${dg.slice(0, 5)}-${dg.slice(5)}`); } }} /></label>
               <label className="c4">Rua<input type="text" required maxLength={120} value={form.rua} onChange={(e) => setForm({ ...form, rua: e.target.value })} /></label>
               <label className="c2">Número<input type="text" required maxLength={12} value={form.numero} onChange={(e) => setForm({ ...form, numero: e.target.value })} /></label>
               <label className="c4">Complemento<input type="text" maxLength={60} value={form.complemento} onChange={(e) => setForm({ ...form, complemento: e.target.value })} /></label>
@@ -349,11 +349,11 @@ export function CartDrawer() {
             </div>
 
             <div className="resumo-box">
-              {cot.itens.map((l: any, idx: number) => (
+              {(cot?.itens || cart.map((c) => { const p = getProduct(c.id); return { q: c.q, nome: p?.n || "", modelo: p?.k || "", tam: c.z, unit: p ? Math.round(p.p * 100) : 0 }; })).map((l: any, idx: number) => (
                 <div className="sub" key={idx}><span>{l.q}× {l.nome} ({l.modelo}), tam. {l.tam}</span><b>{brlc(l.unit * l.q)}</b></div>
               ))}
-              {cot.desconto > 0 && <div className="sub"><span>Cupom {cot.cupom.codigo}</span><b>−{brlc(cot.desconto)}</b></div>}
-              <div className="sub"><span>Frete ({freteSel.nome})</span><b>{freteSel.preco ? brlc(freteSel.preco) : "Grátis"}</b></div>
+              {desc > 0 && <div className="sub"><span>Cupom {cot?.cupom?.codigo}</span><b>−{brlc(desc)}</b></div>}
+              {freteSel && <div className="sub"><span>Frete ({freteSel.nome})</span><b>{freteSel.preco ? brlc(freteSel.preco) : "Grátis"}</b></div>}
               <div className="t"><span>Total</span><span>{brlc(total)}</span></div>
             </div>
 
