@@ -2,17 +2,29 @@
 // e a criação do pedido, então o valor mostrado é o valor cobrado.
 import { LOJA, centavos, validarItens } from "./catalog.ts";
 import { CUPONS } from "./config.ts";
+import { dbDisponivel, getPrisma } from "./db.ts";
 import { cotarFrete, freteConfigurado } from "./shipping.ts";
 import { cepValido, normalizarCep } from "./validar.ts";
 
-function aplicarCupom(codigo, subtotal, agora, cupons) {
+async function aplicarCupom(codigo: unknown, subtotal: number, agora: Date, cupons: Record<string, any>) {
   const cod = String(codigo ?? "").trim().toUpperCase().slice(0, 30);
   if (!cod) return {};
-  const c = cupons[cod];
+  let c = cupons[cod];
+  if (!c && dbDisponivel()) {
+    const row = await getPrisma().coupon.findUnique({ where: { codigo: cod } });
+    if (row && row.ativo) {
+      c = {
+        tipo: row.tipo,
+        valor: row.valor,
+        minimo: row.minimoCents / 100,
+        ate: row.validoAte ? row.validoAte.toISOString().slice(0, 10) : undefined,
+      };
+    }
+  }
   if (!c) return { cupomErro: "Cupom inválido." };
   if (c.ate && agora > new Date(`${c.ate}T23:59:59-03:00`)) return { cupomErro: "Este cupom expirou." };
   if (c.minimo && subtotal < c.minimo * 100)
-    return { cupomErro: `Cupom válido para pedidos a partir de R$ ${c.minimo.toFixed(2).replace(".", ",")}.` };
+    return { cupomErro: `Cupom válido para pedidos a partir de R$ ${Number(c.minimo).toFixed(2).replace(".", ",")}.` };
   return { cupom: { codigo: cod, ...c } };
 }
 
@@ -24,7 +36,7 @@ export async function calcularCotacao(
   if (v.erro || !v.itens) return { erro: v.erro || "Itens inválidos." };
 
   const subtotal = v.itens.reduce((s, { p, q }) => s + centavos(p) * q, 0);
-  const { cupom: cp, cupomErro } = aplicarCupom(cupom, subtotal, agora, cupons);
+  const { cupom: cp, cupomErro } = await aplicarCupom(cupom, subtotal, agora, cupons);
 
   const pct = cp?.tipo === "pct" ? Number(cp.valor) : 0;
   const linhas = v.itens.map(({ p, z, q }) => {

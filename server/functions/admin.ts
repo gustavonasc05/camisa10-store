@@ -8,8 +8,11 @@ import {
   ajustarEstoqueVariante,
   atualizarProdutoAdmin,
   calcularDashboard,
+  excluirCupomAdmin,
   listarCatalogoAdmin,
+  listarCuponsAdmin,
   listarFornecedoresAdmin,
+  salvarCupomAdmin,
   salvarFornecedorAdmin,
 } from "../lib/admin-ops.ts";
 import { enviarEmail } from "../lib/mail.ts";
@@ -31,12 +34,13 @@ export default async (req: Request) => {
     const tab = url.searchParams.get("tab");
     const pedidos = await listarPedidosAdmin();
     if (tab === "full") {
-      const [metricas, produtos, fornecedores] = await Promise.all([
+      const [metricas, produtos, fornecedores, cupons] = await Promise.all([
         calcularDashboard(pedidos),
         listarCatalogoAdmin(),
         listarFornecedoresAdmin(),
+        listarCuponsAdmin(),
       ]);
-      return json({ pedidos, metricas, produtos, fornecedores });
+      return json({ pedidos, metricas, produtos, fornecedores, cupons });
     }
     return json({ pedidos });
   }
@@ -85,6 +89,27 @@ export default async (req: Request) => {
       ativo: b.ativo,
     });
     return json({ ok: true, fornecedor });
+  }
+
+  if (acao === "cupom") {
+    if (b.excluir && b.id) {
+      await excluirCupomAdmin(String(b.id));
+      return json({ ok: true });
+    }
+    try {
+      const cupom = await salvarCupomAdmin({
+        id: b.id ? String(b.id) : undefined,
+        codigo: b.codigo !== undefined ? String(b.codigo) : undefined,
+        tipo: b.tipo ? String(b.tipo) : undefined,
+        valor: b.valor !== undefined ? Number(b.valor) : undefined,
+        minimoCents: b.minimoCents !== undefined ? Number(b.minimoCents) : undefined,
+        validoAte: b.validoAte ? String(b.validoAte) : undefined,
+        ativo: b.ativo,
+      });
+      return json({ ok: true, cupom });
+    } catch (e: any) {
+      return erro(e?.message || "Erro ao salvar cupom.");
+    }
   }
 
   // Ação padrão: atualizar pedido / remessa

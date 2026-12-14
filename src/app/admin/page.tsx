@@ -20,7 +20,7 @@ const SHIPMENT_ROTULO: Record<string, string> = {
   entregue: "Entregue",
 };
 
-type AdminTab = "overview" | "pedidos" | "estoque" | "fornecedores";
+type AdminTab = "overview" | "pedidos" | "estoque" | "fornecedores" | "cupons";
 
 export default function AdminPage() {
   const [senha, setSenha] = useState("");
@@ -34,6 +34,7 @@ export default function AdminPage() {
   const [pedidos, setPedidos] = useState<any[]>([]);
   const [produtos, setProdutos] = useState<any[]>([]);
   const [fornecedores, setFornecedores] = useState<any[]>([]);
+  const [cupons, setCupons] = useState<any[]>([]);
 
   // Filtros e edições locais
   const [filtroPedido, setFiltroPedido] = useState("para_enviar");
@@ -46,6 +47,7 @@ export default function AdminPage() {
   const [edVars, setEdVars] = useState<Record<string, string>>({});
 
   const [novoSup, setNovoSup] = useState({ nome: "", cnpj: "", modelo: "dropshipping", prazoDias: "3" });
+  const [novoCupom, setNovoCupom] = useState({ codigo: "", tipo: "pct", valor: "10", minimo: "0", validoAte: "" });
 
   const carregar = async (tok: string) => {
     setErro("");
@@ -56,6 +58,7 @@ export default function AdminPage() {
       setMetricas(r.metricas || null);
       setProdutos(r.produtos || []);
       setFornecedores(r.fornecedores || []);
+      setCupons(r.cupons || []);
       setLogado(true);
       try { sessionStorage.setItem("c10admin", tok); } catch { /* ignora */ }
     } catch (e: any) {
@@ -179,6 +182,7 @@ export default function AdminPage() {
           ["pedidos", `Pedidos & Remessas (${pedidos.length})`],
           ["estoque", `Estoque & Preços (${produtos.length})`],
           ["fornecedores", `Fornecedores (${fornecedores.length})`],
+          ["cupons", `Cupons (${cupons.length})`],
         ].map(([k, label]) => (
           <button key={k} type="button" className="adm-tab" aria-pressed={tab === k} onClick={() => setTab(k as AdminTab)}>
             {label}
@@ -537,6 +541,101 @@ export default function AdminPage() {
                 <div className="field"><label htmlFor="s-pz">Prazo postagem (dias)</label><input id="s-pz" type="number" min="1" max="30" value={novoSup.prazoDias} onChange={(e) => setNovoSup({ ...novoSup, prazoDias: e.target.value })} /></div>
               </div>
               <button className="btn pri" type="submit">Salvar fornecedor</button>
+            </form>
+          </section>
+        </div>
+      )}
+
+      {/* ---------- ABA 5: CUPONS ---------- */}
+      {tab === "cupons" && (
+        <div className="adm-two">
+          <section className="cartao" style={{ marginBottom: 0 }}>
+            <h2 style={{ fontSize: 18, marginBottom: 14 }}>Cupons cadastrados</h2>
+            {cupons.length === 0 ? (
+              <p className="muted" style={{ margin: 0 }}>Nenhum cupom cadastrado no PostgreSQL ainda. Crie o primeiro ao lado.</p>
+            ) : (
+              <div className="adm-stack">
+                {cupons.map((c) => (
+                  <div className="adm-ship-row" key={c.id}>
+                    <div>
+                      <b>{c.codigo}</b>
+                      <div className="muted" style={{ fontSize: 12.5 }}>
+                        {c.tipo === "frete" ? "Frete grátis" : `${c.valor}% de desconto`}
+                        {c.minimoCents > 0 ? ` · Mínimo ${brlc(c.minimoCents)}` : ""}
+                        {c.validoAte ? ` · Até ${c.validoAte}` : ""}
+                      </div>
+                    </div>
+                    <div className="linha" style={{ gap: 6 }}>
+                      <button
+                        className="mini"
+                        type="button"
+                        onClick={() => postAdmin({ acao: "cupom", id: c.id, ativo: !c.ativo }, `Cupom ${c.codigo} ${c.ativo ? "pausado" : "ativado"}.`)}
+                      >
+                        {c.ativo ? "Ativo" : "Pausado"}
+                      </button>
+                      <button
+                        className="mini"
+                        type="button"
+                        style={{ color: "var(--danger)", borderColor: "rgba(248,113,113,0.4)" }}
+                        onClick={() => postAdmin({ acao: "cupom", id: c.id, excluir: true }, `Cupom ${c.codigo} excluído.`)}
+                      >
+                        Excluir
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+
+          <section className="cartao" style={{ marginBottom: 0 }}>
+            <h2 style={{ fontSize: 18, marginBottom: 14 }}>Cadastrar cupom</h2>
+            <form
+              className="adm-stack"
+              onSubmit={(e) => {
+                e.preventDefault();
+                postAdmin(
+                  {
+                    acao: "cupom",
+                    codigo: novoCupom.codigo.trim().toUpperCase(),
+                    tipo: novoCupom.tipo,
+                    valor: Number(novoCupom.valor) || 0,
+                    minimoCents: Math.round((Number(novoCupom.minimo) || 0) * 100),
+                    validoAte: novoCupom.validoAte || undefined,
+                  },
+                  `Cupom ${novoCupom.codigo.trim().toUpperCase()} salvo.`
+                );
+                setNovoCupom({ codigo: "", tipo: "pct", valor: "10", minimo: "0", validoAte: "" });
+              }}
+            >
+              <div className="field">
+                <label htmlFor="c-cod">Código do cupom</label>
+                <input id="c-cod" required placeholder="Ex.: BEMVINDO10" style={{ textTransform: "uppercase" }} value={novoCupom.codigo} onChange={(e) => setNovoCupom({ ...novoCupom, codigo: e.target.value.toUpperCase() })} />
+              </div>
+              <div className="auth-grid">
+                <div className="field">
+                  <label htmlFor="c-tipo">Tipo</label>
+                  <select id="c-tipo" value={novoCupom.tipo} onChange={(e) => setNovoCupom({ ...novoCupom, tipo: e.target.value })}>
+                    <option value="pct">Desconto (%)</option>
+                    <option value="frete">Frete grátis</option>
+                  </select>
+                </div>
+                {novoCupom.tipo === "pct" && (
+                  <div className="field">
+                    <label htmlFor="c-val">Desconto (%)</label>
+                    <input id="c-val" type="number" min="1" max="90" required value={novoCupom.valor} onChange={(e) => setNovoCupom({ ...novoCupom, valor: e.target.value })} />
+                  </div>
+                )}
+                <div className="field">
+                  <label htmlFor="c-min">Pedido mínimo (R$)</label>
+                  <input id="c-min" type="number" min="0" step="1" value={novoCupom.minimo} onChange={(e) => setNovoCupom({ ...novoCupom, minimo: e.target.value })} />
+                </div>
+                <div className="field">
+                  <label htmlFor="c-ate">Válido até (opcional)</label>
+                  <input id="c-ate" type="date" value={novoCupom.validoAte} onChange={(e) => setNovoCupom({ ...novoCupom, validoAte: e.target.value })} />
+                </div>
+              </div>
+              <button className="btn pri" type="submit">Salvar cupom</button>
             </form>
           </section>
         </div>

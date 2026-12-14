@@ -278,3 +278,50 @@ export async function salvarFornecedorAdmin(input: {
   }
   return prisma.supplier.upsert({ where: { nome: data.nome }, update: data, create: data });
 }
+
+export async function listarCuponsAdmin() {
+  if (!dbDisponivel()) return [];
+  const rows = await getPrisma().coupon.findMany({ orderBy: { createdAt: "desc" } });
+  return rows.map((c) => ({
+    id: c.id,
+    codigo: c.codigo,
+    tipo: c.tipo,
+    valor: c.valor,
+    minimoCents: c.minimoCents,
+    validoAte: c.validoAte ? c.validoAte.toISOString().slice(0, 10) : "",
+    ativo: c.ativo,
+  }));
+}
+
+export async function salvarCupomAdmin(input: {
+  id?: string;
+  codigo?: string;
+  tipo?: string;
+  valor?: number;
+  minimoCents?: number;
+  validoAte?: string;
+  ativo?: boolean;
+}) {
+  if (!dbDisponivel()) return { id: input.id || "cupom-local", ...input };
+  const prisma = getPrisma();
+  if (input.id && input.codigo === undefined && typeof input.ativo === "boolean") {
+    return prisma.coupon.update({ where: { id: input.id }, data: { ativo: input.ativo } });
+  }
+  const codigo = String(input.codigo || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 30);
+  if (codigo.length < 3) throw new Error("Código do cupom deve ter ao menos 3 caracteres.");
+  const tipo = input.tipo === "frete" ? "frete" : "pct";
+  const valor = tipo === "pct" ? Math.max(1, Math.min(90, Math.round(Number(input.valor) || 0))) : 0;
+  const minimoCents = Math.max(0, Math.round(Number(input.minimoCents) || 0));
+  const validoAte = input.validoAte && /^\d{4}-\d{2}-\d{2}$/.test(input.validoAte) ? new Date(`${input.validoAte}T23:59:59-03:00`) : null;
+
+  return prisma.coupon.upsert({
+    where: { codigo },
+    update: { tipo, valor, minimoCents, validoAte, ativo: input.ativo !== false },
+    create: { codigo, tipo, valor, minimoCents, validoAte, ativo: input.ativo !== false },
+  });
+}
+
+export async function excluirCupomAdmin(id: string) {
+  if (!dbDisponivel()) return;
+  await getPrisma().coupon.delete({ where: { id } }).catch(() => {});
+}
