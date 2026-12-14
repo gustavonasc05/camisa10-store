@@ -233,6 +233,14 @@ await teste("admin atualiza status e rastreio e avisa o cliente", async () => {
   assert.equal(chamadas.emails.length, 1);
   assert.match(chamadas.emails[0].text, /AA123456789BR/);
   assert.equal((await admin(req("/api/admin", { metodo: "POST", headers: auth, corpo: { id: pedidoId, status: "voando" } }))).status, 400);
+
+  // Dashboard completo (Fase 4): métricas de margem, produtos e fornecedores
+  const dash = await lerJ(await admin(req("/api/admin?tab=full", { headers: auth })));
+  assert.equal(dash.http, 200);
+  assert.ok(dash.metricas.faturamentoBrutoCents > 0);
+  assert.ok(dash.metricas.margemContribuicaoCents < dash.metricas.faturamentoBrutoCents);
+  assert.equal(dash.produtos.length, 60);
+  assert.ok(dash.fornecedores.length >= 3);
 });
 await teste("avaliação só depois de entregue, só de item comprado, uma por pedido", async () => {
   const post = (extra: Record<string, any> = {}) => avaliacoes(req("/api/avaliacoes", { metodo: "POST", ip: "8.8.8.8", corpo: { pedido: pedidoId, email: "maria@exemplo.com", produto: 1, nota: 5, texto: "Chegou rápido e serviu bem", ...extra } }));

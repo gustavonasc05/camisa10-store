@@ -1,13 +1,20 @@
-// /api/admin — painel simples do dono. Protegido pela variável ADMIN_TOKEN (senha).
-//   GET            → lista os pedidos
-//   POST {id, status?, rastreio?} → atualiza status/código de rastreio (avisa o cliente por e-mail)
+// /api/admin — painel completo da Fase 4 (Dashboard de Margem, Pedidos & Remessas, Estoque/Preços e Fornecedores).
+// Protegido pela variável ADMIN_TOKEN (senha mínima de 12 caracteres).
 import { contagem, erro, iguais, ipHash, json, lerJson, limitar, limpar } from "../lib/http.ts";
 import { LIMITES, STATUS_PEDIDO } from "../lib/config.ts";
 import { idValido } from "../lib/pedidos.ts";
 import { atualizarPedidoAdmin, listarPedidosAdmin } from "../lib/fulfillment.ts";
+import {
+  ajustarEstoqueVariante,
+  atualizarProdutoAdmin,
+  calcularDashboard,
+  listarCatalogoAdmin,
+  listarFornecedoresAdmin,
+  salvarFornecedorAdmin,
+} from "../lib/admin-ops.ts";
 import { enviarEmail } from "../lib/mail.ts";
 
-export default async (req) => {
+export default async (req: Request) => {
   const senha = process.env.ADMIN_TOKEN;
   if (!senha || senha.length < 12) return erro("Defina ADMIN_TOKEN (mínimo 12 caracteres) nas variáveis de ambiente.", 503);
 
@@ -20,21 +27,77 @@ export default async (req) => {
   }
 
   if (req.method === "GET") {
-    return json({ pedidos: await listarPedidosAdmin() });
+    const url = new URL(req.url);
+    const tab = url.searchParams.get("tab");
+    const pedidos = await listarPedidosAdmin();
+    if (tab === "full") {
+      const [metricas, produtos, fornecedores] = await Promise.all([
+        calcularDashboard(pedidos),
+        listarCatalogoAdmin(),
+        listarFornecedoresAdmin(),
+      ]);
+      return json({ pedidos, metricas, produtos, fornecedores });
+    }
+    return json({ pedidos });
   }
 
   if (req.method !== "POST") return erro("Método não permitido.", 405);
   const b = await lerJson(req);
-  const id = String(b?.id ?? "").toUpperCase();
+  if (!b) return erro("Requisição inválida.");
+
+  const acao = String(b.acao || "pedido");
+
+  if (acao === "produto") {
+    const productId = Number(b.productId);
+    if (!Number.isInteger(productId) || productId <= 0) return erro("Produto inválido.");
+    const atualizado = await atualizarProdutoAdmin({
+      productId,
+      precoCents: b.precoCents !== undefined ? Number(b.precoCents) : undefined,
+      descontoPct: b.descontoPct !== undefined ? Number(b.descontoPct) : undefined,
+      origem: b.origem,
+      ativo: b.ativo,
+    });
+    return json({ ok: true, produto: atualizado });
+  }
+
+  if (acao === "estoque") {
+    const variantId = String(b.variantId || "").trim();
+    if (!variantId) return erro("Variante inválida.");
+    const r = await ajustarEstoqueVariante({
+      variantId,
+      quantidade: b.quantidade !== undefined ? Number(b.quantidade) : undefined,
+      custoCents: b.custoCents !== undefined ? Number(b.custoCents) : undefined,
+      motivo: b.motivo ? String(b.motivo) : undefined,
+    });
+    if (!r) return erro("Variante não encontrada.", 404);
+    return json({ ok: true });
+  }
+
+  if (acao === "fornecedor") {
+    const nome = String(b.nome || "").trim();
+    if (nome.length < 2) return erro("Informe o nome do fornecedor.");
+    const fornecedor = await salvarFornecedorAdmin({
+      id: b.id ? String(b.id) : undefined,
+      nome,
+      cnpj: b.cnpj ? String(b.cnpj) : undefined,
+      modelo: b.modelo ? String(b.modelo) : undefined,
+      prazoDias: b.prazoDias !== undefined ? Number(b.prazoDias) : undefined,
+      ativo: b.ativo,
+    });
+    return json({ ok: true, fornecedor });
+  }
+
+  // Ação padrão: atualizar pedido / remessa
+  const id = String(b.id ?? "").toUpperCase();
   if (!idValido(id)) return erro("Pedido inválido.");
-  if (b?.status !== undefined && !STATUS_PEDIDO.includes(b.status)) return erro("Status inválido.");
+  if (b.status !== undefined && !STATUS_PEDIDO.includes(b.status)) return erro("Status inválido.");
 
   const res = await atualizarPedidoAdmin({
     id,
-    status: b?.status,
-    rastreio: b?.rastreio !== undefined ? (limpar(b.rastreio, 40).toUpperCase() || null) : undefined,
-    shipmentId: b?.shipmentId ? String(b.shipmentId) : undefined,
-    shipmentStatus: b?.shipmentStatus ? String(b.shipmentStatus) : undefined,
+    status: b.status,
+    rastreio: b.rastreio !== undefined ? (limpar(b.rastreio, 40).toUpperCase() || null) : undefined,
+    shipmentId: b.shipmentId ? String(b.shipmentId) : undefined,
+    shipmentStatus: b.shipmentStatus ? String(b.shipmentStatus) : undefined,
   });
   if (!res) return erro("Pedido não encontrado.", 404);
   const { pedido, aviso } = res;
